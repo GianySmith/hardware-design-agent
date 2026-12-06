@@ -1,0 +1,47 @@
+[
+  {
+    "id": "84daa1b0-3866-4ca2-9199-19371d4c0f10",
+    "model": "deepseek-flash",
+    "created": 1796574333,
+    "usage": {
+      "prompt_tokens": 1041,
+      "completion_tokens": 32,
+      "total_tokens": 1073,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1041
+    }
+  },
+  {
+    "id": "3e250a07-0b93-4ced-8b5f-72a84293e44c",
+    "model": "deepseek-flash",
+    "created": 1796574333,
+    "usage": {
+      "prompt_tokens": 1434,
+      "completion_tokens": 101,
+      "total_tokens": 1535,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 410
+    }
+  },
+  {
+    "id": "6f2708ca-218f-42ad-8370-d6d04b7f5ea1",
+    "model": "deepseek-flash",
+    "created": 1796574337,
+    "usage": {
+      "prompt_tokens": 2331,
+      "completion_tokens": 234,
+      "total_tokens": 2565,
+      "prompt_tokens_details": {
+        "cached_tokens": 1408
+      },
+      "prompt_cache_hit_tokens": 1408,
+      "prompt_cache_miss_tokens": 923
+    }
+  }
+]

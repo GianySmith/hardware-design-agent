@@ -5,6 +5,7 @@ export type PartInfo = {
   lcsc: string;
   name: string;
   properties: Record<string, string>;
+  footprint?: { name: string; uuid: string; libraryUuid: string };
   pins: { pinNumber: string; pinName: string; x: number; y: number }[];
 };
 export type LibraryTools = {

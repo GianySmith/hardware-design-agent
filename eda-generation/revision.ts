@@ -23,7 +23,8 @@ export function parseRevision(input: unknown, baseline: CircuitPlan): RevisionRe
     assert.ok(baseline.components.find(part => part.ref === item.ref)!.lcsc !== item.lcsc, '新旧料号相同，无需替换');
     refs.add(item.ref);
   }
-  if (value.rcLowPass) {
+  if ('rcLowPass' in value) {
+    assert.ok(value.rcLowPass && typeof value.rcLowPass === 'object' && !Array.isArray(value.rcLowPass), 'RC 指标配置须为对象');
     const config = value.rcLowPass;
     assert.ok(Object.keys(config).sort().join(',') === 'capacitor,ground,input,output,resistor', 'RC 指标配置字段不完整');
     assert.ok(['resistor', 'capacitor'].every(key => baseline.components.some(part => part.ref === config[key as 'resistor'])), 'RC 器件不存在');

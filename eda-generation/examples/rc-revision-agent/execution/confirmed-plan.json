@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "baselineDigest": "e08e91f93f65d0258b609e69af9441ac8c9c9f3d7a7fd815b86259aa1b8ea4fc",
+  "requirement": "在已经布线的 RC 滤波板上，将 R1 从 1kΩ（C176465）替换为 20kΩ（C58594）。保持电容、接口、原连接、原理图位置、PCB 布局、板框和已有铜线不变，核对新 BOM，并按理想空载 RC 模型计算改版前后的截止频率。",
+  "proposal": {
+    "request": {
+      "requirement": "在已经布线的 RC 滤波板上，将 R1 从 1kΩ（C176465）替换为 20kΩ（C58594）。保持电容、接口、原连接、原理图位置、PCB 布局、板框和已有铜线不变，核对新 BOM，并按理想空载 RC 模型计算改版前后的截止频率。",
+      "replacements": [
+        {
+          "ref": "R1",
+          "lcsc": "C58594",
+          "expectedValue": "20kΩ"
+        }
+      ],
+      "rcLowPass": {
+        "resistor": "R1",
+        "capacitor": "C1",
+        "input": "P1.1",
+        "output": "P2.1",
+        "ground": "P1.2"
+      }
+    },
+    "sources": [
+      "在已经布线的 RC 滤波板上，将 R1 从 1kΩ（C176465）替换为 20kΩ（C58594）。",
+      "保持电容、接口、原连接、原理图位置、PCB 布局、板框和已有铜线不变，核对新 BOM，并按理想空载 RC 模型计算改版前后的截止频率。"
+    ],
+    "questions": []
+  },
+  "digest": "fb09dd6d3a9b4cd95090f007e137f5a6488b82513c2210c426286d1396d94458",
+  "confirmedAt": "2026-12-06T16:27:44.371Z"
+}

@@ -3,8 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { configureModel } from '../eda-acceptance/agent.ts';
 import { runLceda } from '../eda-acceptance/lceda.ts';
 import { planGeneration } from './generation-planner.ts';
-import type { PartInfo } from './generation-planner.ts';
-import { deviceQuery } from './device-query.ts';
+import { libraryTools } from './library-tools.ts';
 
 async function main() {
   const input = process.argv[2];
@@ -20,23 +19,7 @@ async function main() {
   const session = runLceda('open', '--headless', 'true') as { sessionId: string };
   const invoke = (code: string) => runLceda('invoke', '--session', session.sessionId, '--ext-uuid', 'eda', '--code', code);
   try {
-    const result = await planGeneration(requirement, {
-      async lookup(lcsc) {
-        console.log('查询真实器件 '+lcsc);
-        return invoke(`
-          const {libraryUuid:lib,device:part}=${deviceQuery(lcsc)};
-          const geometry=await eda.lib_Symbol.getGeometry(part.symbolUuid||part.symbol?.uuid,lib);
-          return {lcsc:${JSON.stringify(lcsc)},name:part.name,properties:part.otherProperty,pins:geometry?.pins??[]};
-        `) as PartInfo;
-      },
-      async search(keyword) {
-        console.log('搜索候选器件 '+keyword);
-        return invoke(`
-          const results=await eda.lib_Device.search(${JSON.stringify(keyword)},undefined,undefined,undefined,5,1);
-          return results.map(part=>({name:part.name,description:part.description,lcsc:part.otherProperty?.['Supplier Part']}));
-        `);
-      },
-    }, async (messages, tools) => {
+    const result = await planGeneration(requirement, libraryTools(invoke), async (messages, tools) => {
       const request = structuredClone(messages);
       try {
         const reply = await complete(messages, tools);

@@ -12,13 +12,17 @@ import { pcbSnapshotCode, verifyPreservation } from './pcb-preservation.ts';
 import type { PcbSnapshot } from './pcb-preservation.ts';
 import { rcMetrics } from './rc-metrics.ts';
 import type { PartSpecification } from './rc-metrics.ts';
+import { parseArgs } from 'node:util';
+import { baselineFingerprint } from './revision-review.ts';
 
 class VerificationFailure extends Error {}
 
-const [sourceArg, requestArg, runArg, ...extra] = process.argv.slice(2);
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { 'baseline-digest': { type: 'string' } } });
+const [sourceArg, requestArg, runArg, ...extra] = positionals;
 if (!sourceArg || !requestArg || extra.length) throw Error('用法：revise-cli.ts <基准案例目录> <改版请求.json> [新输出目录]');
 const source = resolve(sourceArg), run = resolve(runArg ?? 'eda-generation/runs/revision-' + Date.now());
-const baseline = parseCircuit(JSON.parse(readFileSync(join(source, 'circuit.json'), 'utf8')));
+const baselineContents = readFileSync(join(source, 'circuit.json'));
+const baseline = parseCircuit(JSON.parse(baselineContents.toString('utf8')));
 const request = parseRevision(JSON.parse(readFileSync(resolve(requestArg), 'utf8')), baseline);
 const plan = revisionPlan(baseline, request);
 const indices = readdirSync(join(source, 'project')).filter(file => file.endsWith('.eprj3'));
@@ -42,6 +46,8 @@ async function main() {
   initialized = true;
   save('request.json', request); save('circuit.json', plan);
   cpSync(join(source, 'project'), join(run, 'project'), { recursive: true, errorOnExist: true, force: false });
+  if (values['baseline-digest'] && baselineFingerprint(run, baselineContents).digest !== values['baseline-digest'])
+    throw new VerificationFailure('执行副本与已确认的基准工程不符，请重新规划');
   const projectPath = join(run, 'project', indices[0]).replaceAll('\\', '/');
   const sheets = Object.keys(JSON.parse(readFileSync(projectPath, 'utf8')).profile?.sheets ?? {});
   if (sheets.length !== 1) throw Error('当前改版要求单张原理图');

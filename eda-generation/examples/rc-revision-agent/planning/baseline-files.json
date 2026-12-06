@@ -1,0 +1,29 @@
+{
+  "digest": "e08e91f93f65d0258b609e69af9441ac8c9c9f3d7a7fd815b86259aa1b8ea4fc",
+  "files": [
+    [
+      "circuit.json",
+      "13401b99b9486f8806df0eb9b68b89bff4110ce9e1db19a86140068922bcdd7c"
+    ],
+    [
+      "project/eprj3-intro.md",
+      "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+    ],
+    [
+      "project/pcb/PCB1.epcb2",
+      "b94e03651e9b267914d0875c382a41ee1e90beeb7eca6f727e2bab98d1a2e369"
+    ],
+    [
+      "project/rc-lowpass-filter-1796572408454.eprj3",
+      "cd7714d94b2b0dcd32e14ad3884520dd7046125d6413ca16c5a397a3750500ce"
+    ],
+    [
+      "project/sch/Schematic1/P1.esch2",
+      "7cdfa6ac3d4584f288d725903001e4b65c55a3a7a858847efd457509484360a2"
+    ],
+    [
+      "project/sch/Schematic1/Schematic1.ecfg",
+      "3e354ad9d5df41636972c476422acf3acca8cbb60e32b99a3f43b82d4d649e0d"
+    ]
+  ]
+}

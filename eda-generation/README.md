@@ -46,7 +46,32 @@ node eda-generation/plan-cli.ts eda-generation/examples/incomplete-filter.txt ed
 
 ## 在已布线工程上增量换料
 
-目前支持明确指定料号和值的器件替换，并锁定原连接、原理图引脚几何、PCB 布局、板框和已有铜线。本阶段的改版请求是可核对的 JSON；自然语言修改需求到请求的模型转换、需要重新连接或重新布线的改版仍待实现。
+目前支持自然语言生成换料计划，核对后执行明确指定料号和值的器件替换，并锁定原连接、原理图引脚几何、PCB 布局、板框和已有铜线。需要重新连接或重新布线的改版仍待实现。
+
+先从实际基准工程副本读取网表与 BOM，由模型只读查询位号和正式器件库，生成计划：
+
+```powershell
+node eda-generation/revision-plan-cli.ts eda-generation/examples/rc-generated eda-generation/examples/rc-revision.txt eda-generation/runs/my-revision-plan
+```
+
+退出码 3 表示待核对或待补充。打开新目录中的 review.md，核对原文、当前值、新料号、新值和保留约束。存在未支持条件时只返回问题，不产生可执行 review.json。计划完整时，从该次 review.json 读取 digest，核对后执行：
+
+```powershell
+$revisionReview = Get-Content eda-generation/runs/my-revision-plan/review.json -Raw | ConvertFrom-Json
+node eda-generation/revision-apply-cli.ts eda-generation/examples/rc-generated eda-generation/runs/my-revision-plan eda-generation/runs/my-revised-board --confirm $revisionReview.digest
+```
+
+确认绑定原始需求、完整计划及基准工程全部文件；内容变化后确认失效，执行副本也会再次核对摘要。原文引用帮助发现漏句，语义仍须人工核对。执行阶段不再向模型请求操作或判定。
+
+真实 DeepSeek Flash 调用了 get_baseline、get_component 和 lookup_part，提出 R1 换料及 RC 指标计算，核对后执行通过；模型别名、用量、完整对话、确认摘要、实际工程及制造资料已保存。 [真实模型计划](examples/rc-revision-agent/planning/review.md) · [模型记录](examples/rc-revision-agent/planning/planning-record.json) · [执行结果](examples/rc-revision-agent/execution/result.json) · [最终工程目录](examples/rc-revision-agent/execution/pcb/project)
+
+对“换电阻，同时移动 P2、重新布线并保证 100MHz 信号完整性”的真实测试，模型明确说明后几项不受当前执行器支持，返回待确认，无执行请求与新工程。 [实际问题及调用记录](examples/unsupported-revision-agent/planning-record.json)
+
+```powershell
+node eda-generation/revision-plan-cli.ts eda-generation/examples/rc-generated eda-generation/examples/unsupported-revision.txt eda-generation/runs/my-unsupported-plan
+```
+
+开发时也可直接使用手写、已核对的 JSON 执行换料：
 
 ```powershell
 node eda-generation/revise-cli.ts eda-generation/examples/rc-generated eda-generation/examples/rc-revision.json eda-generation/runs/my-rc-revision
@@ -67,7 +92,7 @@ node eda-generation/revise-cli.ts eda-generation/examples/rc-generated eda-gener
 | 案例 | 运行入口 | 预期结果 |
 | --- | --- | --- |
 | 从需求新建 RC 板 | plan-cli.ts + generate-cli.ts，见上文 | 规划待核对后生成可编辑工程，网表、ERC 和 PCB 复验通过，导出制造文件 |
-| 已布线 RC 板增量换料 | revise-cli.ts，见上文 | R1 与 BOM 更新为 20kΩ / C58594，保留布局和 21 段铜线，重开后连接及 DRC 通过 |
+| 已布线 RC 板增量换料 | revision-plan-cli.ts + revision-apply-cli.ts，见上文 | 自然语言计划核对后执行，R1 与 BOM 更新为 20kΩ / C58594，保留布局和 21 段铜线，重开后连接及 DRC 通过 |
 | 缺失关键参数 | plan-cli.ts + incomplete-filter.txt，见上文 | 退出码 3，返回具体问题，无可执行 circuit.json，不继续生成工程 |
 
 模型规划结果可能随服务版本变化。真实模型记录与程序检查分别留存；最终提交时仍需以同一作品版本重跑统一案例。
