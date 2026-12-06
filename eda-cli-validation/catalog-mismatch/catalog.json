@@ -1,0 +1,18 @@
+[
+  {
+    "supplier": "LCSC",
+    "supplierPart": "C169112",
+    "manufacturerPart": "CT4-0805B103K500F1",
+    "capacitance": "10nF",
+    "package": "直插，脚距 2.54 mm",
+    "source": "https://item.szlcsc.com/180497.html"
+  },
+  {
+    "supplier": "LCSC",
+    "supplierPart": "C168753",
+    "manufacturerPart": "CT4-0805B104K500F1",
+    "capacitance": "100nF",
+    "package": "直插，脚距 2.54 mm",
+    "source": "https://item.szlcsc.com/180136.html"
+  }
+]

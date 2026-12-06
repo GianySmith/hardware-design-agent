@@ -1,0 +1,768 @@
+{
+  "editorVersion": "4.1.117",
+  "source": "Bundled Quick Start sample, one schematic sheet",
+  "operation": "Bulk designator changes through SCH_PrimitiveComponent.modify, then save, close, and reopen",
+  "matchingBasis": "Schematic position, subpart and supplier ID",
+  "sourceCopiesSha256": "83ff1fe75592f6f4c65d686fb03fe167444160911f021087b133d4bc3a585291",
+  "baselineAfterSessionSha256": "83ff1fe75592f6f4c65d686fb03fe167444160911f021087b133d4bc3a585291",
+  "revisedAfterSaveSha256": "5536974fae7fc75c0a28dd407dff552781cb1b1fe6ff6ba978424f26459be9ff",
+  "physicalComponents": 33,
+  "primitiveRecords": 34,
+  "stablePrimitiveIds": 34,
+  "stableUniqueIds": 34,
+  "netGroups": 16,
+  "pinEndpoints": 79,
+  "normalizedTopologyEqual": true,
+  "bomRows": 33,
+  "normalizedBomEqual": true,
+  "comparisons": [
+    {
+      "before": {
+        "designator": "DC1",
+        "primitiveId": "e4213",
+        "uniqueId": "gge1",
+        "subPart": "DC005-2.0MM.1",
+        "x": 1005,
+        "y": 1080,
+        "supplierId": "C111567"
+      },
+      "after": {
+        "designator": "DC1001",
+        "primitiveId": "e4213",
+        "uniqueId": "gge1",
+        "subPart": "DC005-2.0MM.1",
+        "x": 1005,
+        "y": 1080,
+        "supplierId": "C111567"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "D1",
+        "primitiveId": "e4390",
+        "uniqueId": "gge2",
+        "subPart": "1N4148TR.1",
+        "x": 1070,
+        "y": 1090,
+        "supplierId": "C84410"
+      },
+      "after": {
+        "designator": "D1001",
+        "primitiveId": "e4390",
+        "uniqueId": "gge2",
+        "subPart": "1N4148TR.1",
+        "x": 1070,
+        "y": 1090,
+        "supplierId": "C84410"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "D3",
+        "primitiveId": "e8666",
+        "uniqueId": "gge22",
+        "subPart": "1N4148TR.1",
+        "x": 1145,
+        "y": 800,
+        "supplierId": "C84410"
+      },
+      "after": {
+        "designator": "D1003",
+        "primitiveId": "e8666",
+        "uniqueId": "gge22",
+        "subPart": "1N4148TR.1",
+        "x": 1145,
+        "y": 800,
+        "supplierId": "C84410"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "D2",
+        "primitiveId": "e10820",
+        "uniqueId": "gge24",
+        "subPart": "1N4148TR.1",
+        "x": 1110,
+        "y": 720,
+        "supplierId": "C84410"
+      },
+      "after": {
+        "designator": "D1002",
+        "primitiveId": "e10820",
+        "uniqueId": "gge24",
+        "subPart": "1N4148TR.1",
+        "x": 1110,
+        "y": 720,
+        "supplierId": "C84410"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "U1",
+        "primitiveId": "e4682",
+        "uniqueId": "gge3",
+        "subPart": "DB301V-5.0-2P-BU-P.1",
+        "x": 990,
+        "y": 1005,
+        "supplierId": "C430621"
+      },
+      "after": {
+        "designator": "U1001",
+        "primitiveId": "e4682",
+        "uniqueId": "gge3",
+        "subPart": "DB301V-5.0-2P-BU-P.1",
+        "x": 990,
+        "y": 1005,
+        "supplierId": "C430621"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R1",
+        "primitiveId": "e4807",
+        "uniqueId": "gge4",
+        "subPart": "MFR-25JT-52-1K.1",
+        "x": 1040,
+        "y": 1010,
+        "supplierId": "C176465"
+      },
+      "after": {
+        "designator": "R1001",
+        "primitiveId": "e4807",
+        "uniqueId": "gge4",
+        "subPart": "MFR-25JT-52-1K.1",
+        "x": 1040,
+        "y": 1010,
+        "supplierId": "C176465"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R9",
+        "primitiveId": "e17465",
+        "uniqueId": "gge31",
+        "subPart": "MFR-25JT-52-1K.1",
+        "x": 1430,
+        "y": 325,
+        "supplierId": "C176465"
+      },
+      "after": {
+        "designator": "R1009",
+        "primitiveId": "e17465",
+        "uniqueId": "gge31",
+        "subPart": "MFR-25JT-52-1K.1",
+        "x": 1430,
+        "y": 325,
+        "supplierId": "C176465"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R2",
+        "primitiveId": "e4916",
+        "uniqueId": "gge5",
+        "subPart": "MFR0W4F2002A50.1",
+        "x": 1050,
+        "y": 400,
+        "supplierId": "C58594"
+      },
+      "after": {
+        "designator": "R1002",
+        "primitiveId": "e4916",
+        "uniqueId": "gge5",
+        "subPart": "MFR0W4F2002A50.1",
+        "x": 1050,
+        "y": 400,
+        "supplierId": "C58594"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R3",
+        "primitiveId": "e5028",
+        "uniqueId": "gge6",
+        "subPart": "MFR0W4F1003A50.1",
+        "x": 1050,
+        "y": 330,
+        "supplierId": "C58597"
+      },
+      "after": {
+        "designator": "R1003",
+        "primitiveId": "e5028",
+        "uniqueId": "gge6",
+        "subPart": "MFR0W4F1003A50.1",
+        "x": 1050,
+        "y": 330,
+        "supplierId": "C58597"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R6",
+        "primitiveId": "e5370",
+        "uniqueId": "gge7",
+        "subPart": "MFR-25FTE52-47K.1",
+        "x": 1220,
+        "y": 420,
+        "supplierId": "C173021"
+      },
+      "after": {
+        "designator": "R1006",
+        "primitiveId": "e5370",
+        "uniqueId": "gge7",
+        "subPart": "MFR-25FTE52-47K.1",
+        "x": 1220,
+        "y": 420,
+        "supplierId": "C173021"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R4",
+        "primitiveId": "e15928",
+        "uniqueId": "gge29",
+        "subPart": "MFR-25FTE52-47K.1",
+        "x": 1280,
+        "y": 420,
+        "supplierId": "C173021"
+      },
+      "after": {
+        "designator": "R1004",
+        "primitiveId": "e15928",
+        "uniqueId": "gge29",
+        "subPart": "MFR-25FTE52-47K.1",
+        "x": 1280,
+        "y": 420,
+        "supplierId": "C173021"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R7",
+        "primitiveId": "e5483",
+        "uniqueId": "gge8",
+        "subPart": "MF1/4W ±1% 16K STB5.1",
+        "x": 1225,
+        "y": 325,
+        "supplierId": "C337151"
+      },
+      "after": {
+        "designator": "R1007",
+        "primitiveId": "e5483",
+        "uniqueId": "gge8",
+        "subPart": "MF1/4W ±1% 16K STB5.1",
+        "x": 1225,
+        "y": 325,
+        "supplierId": "C337151"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R8",
+        "primitiveId": "e5598",
+        "uniqueId": "gge9",
+        "subPart": "3296W-1-103_C330432.1",
+        "x": 1110,
+        "y": 820,
+        "supplierId": "C330432"
+      },
+      "after": {
+        "designator": "R1008",
+        "primitiveId": "e5598",
+        "uniqueId": "gge9",
+        "subPart": "3296W-1-103_C330432.1",
+        "x": 1110,
+        "y": 820,
+        "supplierId": "C330432"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R5",
+        "primitiveId": "e10302",
+        "uniqueId": "gge23",
+        "subPart": "3296W-1-103_C330432.1",
+        "x": 1110,
+        "y": 770,
+        "supplierId": "C330432"
+      },
+      "after": {
+        "designator": "R1005",
+        "primitiveId": "e10302",
+        "uniqueId": "gge23",
+        "subPart": "3296W-1-103_C330432.1",
+        "x": 1110,
+        "y": 770,
+        "supplierId": "C330432"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R10",
+        "primitiveId": "e5839",
+        "uniqueId": "gge10",
+        "subPart": "3296W-1-101LF.1",
+        "x": 1140,
+        "y": 330,
+        "supplierId": "C83688"
+      },
+      "after": {
+        "designator": "R1010",
+        "primitiveId": "e5839",
+        "uniqueId": "gge10",
+        "subPart": "3296W-1-101LF.1",
+        "x": 1140,
+        "y": 330,
+        "supplierId": "C83688"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "LED1",
+        "primitiveId": "e5968",
+        "uniqueId": "gge11",
+        "subPart": "204-10SDRD/S530-A3-L.1",
+        "x": 1090,
+        "y": 1015,
+        "supplierId": "C84774"
+      },
+      "after": {
+        "designator": "LED1001",
+        "primitiveId": "e5968",
+        "uniqueId": "gge11",
+        "subPart": "204-10SDRD/S530-A3-L.1",
+        "x": 1090,
+        "y": 1015,
+        "supplierId": "C84774"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "P2",
+        "primitiveId": "e6389",
+        "uniqueId": "gge12",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1185,
+        "y": 1005,
+        "supplierId": "C49661"
+      },
+      "after": {
+        "designator": "P1002",
+        "primitiveId": "e6389",
+        "uniqueId": "gge12",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1185,
+        "y": 1005,
+        "supplierId": "C49661"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "P1",
+        "primitiveId": "e6866",
+        "uniqueId": "gge13",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1185,
+        "y": 1085,
+        "supplierId": "C49661"
+      },
+      "after": {
+        "designator": "P1001",
+        "primitiveId": "e6866",
+        "uniqueId": "gge13",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1185,
+        "y": 1085,
+        "supplierId": "C49661"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "P5",
+        "primitiveId": "e7318",
+        "uniqueId": "gge14",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1370,
+        "y": 1025,
+        "supplierId": "C49661"
+      },
+      "after": {
+        "designator": "P1005",
+        "primitiveId": "e7318",
+        "uniqueId": "gge14",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1370,
+        "y": 1025,
+        "supplierId": "C49661"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "P3",
+        "primitiveId": "e7337",
+        "uniqueId": "gge15",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1370,
+        "y": 1075,
+        "supplierId": "C49661"
+      },
+      "after": {
+        "designator": "P1003",
+        "primitiveId": "e7337",
+        "uniqueId": "gge15",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1370,
+        "y": 1075,
+        "supplierId": "C49661"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "P6",
+        "primitiveId": "e7521",
+        "uniqueId": "gge16",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1525,
+        "y": 1025,
+        "supplierId": "C49661"
+      },
+      "after": {
+        "designator": "P1006",
+        "primitiveId": "e7521",
+        "uniqueId": "gge16",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1525,
+        "y": 1025,
+        "supplierId": "C49661"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "P4",
+        "primitiveId": "e7540",
+        "uniqueId": "gge17",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1525,
+        "y": 1075,
+        "supplierId": "C49661"
+      },
+      "after": {
+        "designator": "P1004",
+        "primitiveId": "e7540",
+        "uniqueId": "gge17",
+        "subPart": "Header-Female-2.54_1x2.1",
+        "x": 1525,
+        "y": 1075,
+        "supplierId": "C49661"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "C1",
+        "primitiveId": "e8053",
+        "uniqueId": "gge18",
+        "subPart": "CD1H473KC9BER1E000.1",
+        "x": 1145,
+        "y": 670,
+        "supplierId": "C263197"
+      },
+      "after": {
+        "designator": "C1001",
+        "primitiveId": "e8053",
+        "uniqueId": "gge18",
+        "subPart": "CD1H473KC9BER1E000.1",
+        "x": 1145,
+        "y": 670,
+        "supplierId": "C263197"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "C2",
+        "primitiveId": "e8169",
+        "uniqueId": "gge19",
+        "subPart": "CT4-0805B103K500F1.1",
+        "x": 1300,
+        "y": 700,
+        "supplierId": "C169112"
+      },
+      "after": {
+        "designator": "C1002",
+        "primitiveId": "e8169",
+        "uniqueId": "gge19",
+        "subPart": "CT4-0805B103K500F1.1",
+        "x": 1300,
+        "y": 700,
+        "supplierId": "C169112"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "C4",
+        "primitiveId": "e8407",
+        "uniqueId": "gge20",
+        "subPart": "DCS104M26Y5UF6FJ5A0.1",
+        "x": 1340,
+        "y": 700,
+        "supplierId": "C2896063"
+      },
+      "after": {
+        "designator": "C1004",
+        "primitiveId": "e8407",
+        "uniqueId": "gge20",
+        "subPart": "DCS104M26Y5UF6FJ5A0.1",
+        "x": 1340,
+        "y": 700,
+        "supplierId": "C2896063"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "C3",
+        "primitiveId": "e15108",
+        "uniqueId": "gge27",
+        "subPart": "DCS104M26Y5UF6FJ5A0.1",
+        "x": 1190,
+        "y": 370,
+        "supplierId": "C2896063"
+      },
+      "after": {
+        "designator": "C1003",
+        "primitiveId": "e15108",
+        "uniqueId": "gge27",
+        "subPart": "DCS104M26Y5UF6FJ5A0.1",
+        "x": 1190,
+        "y": 370,
+        "supplierId": "C2896063"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "C7",
+        "primitiveId": "e15340",
+        "uniqueId": "gge28",
+        "subPart": "DCS104M26Y5UF6FJ5A0.1",
+        "x": 1180,
+        "y": 290,
+        "supplierId": "C2896063"
+      },
+      "after": {
+        "designator": "C1007",
+        "primitiveId": "e15340",
+        "uniqueId": "gge28",
+        "subPart": "DCS104M26Y5UF6FJ5A0.1",
+        "x": 1180,
+        "y": 290,
+        "supplierId": "C2896063"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "C5",
+        "primitiveId": "e8531",
+        "uniqueId": "gge21",
+        "subPart": "RF063M101LO8*16TA-1A1E.1",
+        "x": 1340,
+        "y": 830,
+        "supplierId": "C516329"
+      },
+      "after": {
+        "designator": "C1005",
+        "primitiveId": "e8531",
+        "uniqueId": "gge21",
+        "subPart": "RF063M101LO8*16TA-1A1E.1",
+        "x": 1340,
+        "y": 830,
+        "supplierId": "C516329"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "C6",
+        "primitiveId": "e12918",
+        "uniqueId": "gge25",
+        "subPart": "LW100M2501017PV4.1",
+        "x": 1050,
+        "y": 450,
+        "supplierId": "C2847239"
+      },
+      "after": {
+        "designator": "C1006",
+        "primitiveId": "e12918",
+        "uniqueId": "gge25",
+        "subPart": "LW100M2501017PV4.1",
+        "x": 1050,
+        "y": 450,
+        "supplierId": "C2847239"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "C8",
+        "primitiveId": "e17050",
+        "uniqueId": "gge30",
+        "subPart": "LW100M2501017PV4.1",
+        "x": 1395,
+        "y": 360,
+        "supplierId": "C2847239"
+      },
+      "after": {
+        "designator": "C1008",
+        "primitiveId": "e17050",
+        "uniqueId": "gge30",
+        "subPart": "LW100M2501017PV4.1",
+        "x": 1395,
+        "y": 360,
+        "supplierId": "C2847239"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "U3",
+        "primitiveId": "e14117",
+        "uniqueId": "gge33",
+        "subPart": "TL072CP.1",
+        "x": 1310,
+        "y": 360,
+        "supplierId": "C7236"
+      },
+      "after": {
+        "designator": "U1003",
+        "primitiveId": "e14117",
+        "uniqueId": "gge33",
+        "subPart": "TL072CP.1",
+        "x": 1310,
+        "y": 360,
+        "supplierId": "C7236"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "U3",
+        "primitiveId": "e21050",
+        "uniqueId": "gge33",
+        "subPart": "TL072CP.2",
+        "x": 1410,
+        "y": 425,
+        "supplierId": "C7236"
+      },
+      "after": {
+        "designator": "U1003",
+        "primitiveId": "e21050",
+        "uniqueId": "gge33",
+        "subPart": "TL072CP.2",
+        "x": 1410,
+        "y": 425,
+        "supplierId": "C7236"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "R11",
+        "primitiveId": "e14369",
+        "uniqueId": "gge26",
+        "subPart": "MF1/4W-8.2KΩ±1%T52.1",
+        "x": 1100,
+        "y": 370,
+        "supplierId": "C714014"
+      },
+      "after": {
+        "designator": "R1011",
+        "primitiveId": "e14369",
+        "uniqueId": "gge26",
+        "subPart": "MF1/4W-8.2KΩ±1%T52.1",
+        "x": 1100,
+        "y": 370,
+        "supplierId": "C714014"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    },
+    {
+      "before": {
+        "designator": "U4",
+        "primitiveId": "e21567",
+        "uniqueId": "gge32",
+        "subPart": "NE555DR.1",
+        "x": 1240,
+        "y": 770,
+        "supplierId": "C7593"
+      },
+      "after": {
+        "designator": "U1004",
+        "primitiveId": "e21567",
+        "uniqueId": "gge32",
+        "subPart": "NE555DR.1",
+        "x": 1240,
+        "y": 770,
+        "supplierId": "C7593"
+      },
+      "primitiveIdStable": true,
+      "uniqueIdStable": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "requirement": "先查基准版 C2。把 C2 的标称容值从 10 nF 改为 100 nF，明确允许 C2 换成 100 nF 且保留原封装的物料。全板的其他器件和所有原理图连线保持不变。",
+  "plan": {
+    "checks": [
+      {
+        "type": "set_value",
+        "designator": "C2",
+        "expected": "100nF",
+        "previous": "10nF"
+      },
+      {
+        "type": "allow_material_replacement",
+        "designator": "C2"
+      },
+      {
+        "type": "keep_connectivity",
+        "networks": "all"
+      }
+    ],
+    "questions": []
+  }
+}

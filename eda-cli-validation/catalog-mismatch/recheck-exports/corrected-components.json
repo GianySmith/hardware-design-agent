@@ -1,0 +1,32 @@
+{
+  "page": {
+    "id": "c4dd14729e2cdd91",
+    "name": "P1"
+  },
+  "parts": [
+    {
+      "designator": "P1",
+      "primitiveId": "3dada7ffa0f0dcfa",
+      "uniqueId": "gge1",
+      "schematicValue": null
+    },
+    {
+      "designator": "P2",
+      "primitiveId": "93803effb2bd98d5",
+      "uniqueId": "gge2",
+      "schematicValue": null
+    },
+    {
+      "designator": "P3",
+      "primitiveId": "f997a745addab1b1",
+      "uniqueId": "gge3",
+      "schematicValue": null
+    },
+    {
+      "designator": "C2",
+      "primitiveId": "f55f0f2486407ba6",
+      "uniqueId": "gge4",
+      "schematicValue": "100nF"
+    }
+  ]
+}

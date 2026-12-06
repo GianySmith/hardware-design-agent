@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+node_modules/
+*.approval.json
+eda-generation/runs/
+*.log

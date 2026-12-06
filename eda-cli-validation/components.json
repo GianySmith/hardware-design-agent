@@ -1,0 +1,282 @@
+{
+  "version": "4.1.117",
+  "source": "Bundled Quick Start example (copy)",
+  "sheet": {
+    "name": "P1",
+    "uuid": "1a9f744ca59348a3bb31b1ffbdf8c491"
+  },
+  "components": [
+    {
+      "designator": "DC1",
+      "primitiveId": "e4213",
+      "uniqueId": "gge1",
+      "supplierId": "C111567",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "D1",
+      "primitiveId": "e4390",
+      "uniqueId": "gge2",
+      "supplierId": "C84410",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "D3",
+      "primitiveId": "e8666",
+      "uniqueId": "gge22",
+      "supplierId": "C84410",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "D2",
+      "primitiveId": "e10820",
+      "uniqueId": "gge24",
+      "supplierId": "C84410",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "U1",
+      "primitiveId": "e4682",
+      "uniqueId": "gge3",
+      "supplierId": "C430621",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R1",
+      "primitiveId": "e4807",
+      "uniqueId": "gge4",
+      "supplierId": "C176465",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R9",
+      "primitiveId": "e17465",
+      "uniqueId": "gge31",
+      "supplierId": "C176465",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R2",
+      "primitiveId": "e4916",
+      "uniqueId": "gge5",
+      "supplierId": "C58594",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R3",
+      "primitiveId": "e5028",
+      "uniqueId": "gge6",
+      "supplierId": "C58597",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R6",
+      "primitiveId": "e5370",
+      "uniqueId": "gge7",
+      "supplierId": "C173021",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R4",
+      "primitiveId": "e15928",
+      "uniqueId": "gge29",
+      "supplierId": "C173021",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R7",
+      "primitiveId": "e5483",
+      "uniqueId": "gge8",
+      "supplierId": "C337151",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R8",
+      "primitiveId": "e5598",
+      "uniqueId": "gge9",
+      "supplierId": "C330432",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R5",
+      "primitiveId": "e10302",
+      "uniqueId": "gge23",
+      "supplierId": "C330432",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R10",
+      "primitiveId": "e5839",
+      "uniqueId": "gge10",
+      "supplierId": "C83688",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "LED1",
+      "primitiveId": "e5968",
+      "uniqueId": "gge11",
+      "supplierId": "C84774",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "P2",
+      "primitiveId": "e6389",
+      "uniqueId": "gge12",
+      "supplierId": "C49661",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "P1",
+      "primitiveId": "e6866",
+      "uniqueId": "gge13",
+      "supplierId": "C49661",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "P5",
+      "primitiveId": "e7318",
+      "uniqueId": "gge14",
+      "supplierId": "C49661",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "P3",
+      "primitiveId": "e7337",
+      "uniqueId": "gge15",
+      "supplierId": "C49661",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "P6",
+      "primitiveId": "e7521",
+      "uniqueId": "gge16",
+      "supplierId": "C49661",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "P4",
+      "primitiveId": "e7540",
+      "uniqueId": "gge17",
+      "supplierId": "C49661",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "C1",
+      "primitiveId": "e8053",
+      "uniqueId": "gge18",
+      "supplierId": "C263197",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "C2",
+      "primitiveId": "e8169",
+      "uniqueId": "gge19",
+      "supplierId": "C169112",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "C4",
+      "primitiveId": "e8407",
+      "uniqueId": "gge20",
+      "supplierId": "C2896063",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "C3",
+      "primitiveId": "e15108",
+      "uniqueId": "gge27",
+      "supplierId": "C2896063",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "C7",
+      "primitiveId": "e15340",
+      "uniqueId": "gge28",
+      "supplierId": "C2896063",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "C5",
+      "primitiveId": "e8531",
+      "uniqueId": "gge21",
+      "supplierId": "C516329",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "C6",
+      "primitiveId": "e12918",
+      "uniqueId": "gge25",
+      "supplierId": "C2847239",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "C8",
+      "primitiveId": "e17050",
+      "uniqueId": "gge30",
+      "supplierId": "C2847239",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "U3",
+      "primitiveId": "e14117",
+      "uniqueId": "gge33",
+      "supplierId": "C7236",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "U3",
+      "primitiveId": "e21050",
+      "uniqueId": "gge33",
+      "supplierId": "C7236",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "R11",
+      "primitiveId": "e14369",
+      "uniqueId": "gge26",
+      "supplierId": "C714014",
+      "name": "",
+      "includeInBom": true
+    },
+    {
+      "designator": "U4",
+      "primitiveId": "e21567",
+      "uniqueId": "gge32",
+      "supplierId": "C7593",
+      "name": "",
+      "includeInBom": true
+    }
+  ]
+}

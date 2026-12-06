@@ -1,0 +1,111 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+P101
+FOOTPRINT
+HDR-TH_2P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x2P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x2P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x2
+Designator
+P101
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Supplier Part
+C49661
+Supplier Footprint
+插件
+Description
+
+Unique ID
+gge1
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+3D Model Title
+HDR-TH_2P-P2.54-F-LI-1X2P
+
+*
+]
+[
+DESIGNATOR
+P102
+FOOTPRINT
+HDR-TH_2P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x2P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x2P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x2
+Designator
+P102
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Supplier Part
+C49661
+Supplier Footprint
+插件
+Description
+
+Unique ID
+gge2
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+3D Model Title
+HDR-TH_2P-P2.54-F-LI-1X2P
+
+*
+]
+(
+SDA 
+P101-1 HDR-F_2.54_1x2P-1 Input   
+P102-1 HDR-F_2.54_1x2P-1 Input   
+)
+(
+SCL 
+P101-2 HDR-F_2.54_1x2P-2 Input   
+P102-2 HDR-F_2.54_1x2P-2 Input   
+)

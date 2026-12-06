@@ -1,0 +1,237 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+P1
+FOOTPRINT
+HDR-TH_2P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x2P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x2P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x2
+Designator
+P1
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+Supplier Part
+C49661
+Supplier Footprint
+插件
+Description
+
+Unique ID
+gge1
+3D Model Title
+HDR-TH_2P-P2.54-F-LI-1X2P
+
+*
+]
+[
+DESIGNATOR
+P2
+FOOTPRINT
+HDR-TH_2P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x2P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x2P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x2
+Designator
+P2
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+Supplier Part
+C49661
+Supplier Footprint
+插件
+Description
+
+Unique ID
+gge2
+3D Model Title
+HDR-TH_2P-P2.54-F-LI-1X2P
+
+*
+]
+[
+DESIGNATOR
+P3
+FOOTPRINT
+HDR-TH_2P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x2P
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-F_2.54_1x2P
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x2
+Designator
+P3
+Supplier Part
+C49661
+Supplier Footprint
+插件
+3D Model Title
+HDR-TH_2P-P2.54-F-LI-1X2P
+Description
+
+Name
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+
+Manufacturer Part
+
+Supplier
+
+Unique ID
+gge3
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+CAP-TH_L4.2-W3.8-P2.54-D0.5
+PARTTYPE
+CT4-0805B103K500F1
+DESCRIPTION
+容值:10nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CT4-0805B103K500F1
+PCB Layer
+Default
+Symbol
+CT4-0805B103K500F1
+Designator
+C2
+Name
+10nF
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer
+FH(风华)
+Manufacturer Part
+CT4-0805B103K500F1
+Supplier
+LCSC
+Supplier Part
+C169112
+LCSC Part Name
+10nF ±10% 50V
+Supplier Footprint
+插件,P=2.54mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/CT4-0805B103K500F1/180497.html
+Value
+10nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Pin Spacing
+2.54mm
+Description
+容值:10nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+gge4
+3D Model Title
+CAP-TH-2P-L4.2-W3.8-H7.3-P2.54
+
+*
+]
+(
+SDA 
+P1-1 HDR-F_2.54_1x2P-1 Input   
+P2-1 HDR-F_2.54_1x2P-1 Input   
+)
+(
+SCL 
+P1-2 HDR-F_2.54_1x2P-2 Input   
+P2-2 HDR-F_2.54_1x2P-2 Input   
+)
+(
+VCC 
+P3-1 HDR-F_2.54_1x2P-1 Input   
+C2-1 CT4-0805B103K500F1-1 Passive 
+)
+(
+GND 
+P3-2 HDR-F_2.54_1x2P-2 Input   
+C2-2 CT4-0805B103K500F1-2 Passive 
+)
