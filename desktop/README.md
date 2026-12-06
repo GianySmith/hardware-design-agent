@@ -1,0 +1,55 @@
+# 独立 Windows 应用
+
+桌面应用使用 Windows 原生 WPF 界面，随包携带 Node v24.18.0。最终用户无需安装 Codex、Node、Python 或开发工具。需要 Windows 10/11 x64、系统 .NET Framework 4.8，以及支持 CLI 的嘉立创 EDA 专业版；本机实测 EDA V4.1.117。
+
+## 使用
+
+使用安装包选择新的安装目录，或解压便携 ZIP，双击 HardwareDesignAgent.exe。打开“模型与环境”，配置 DeepSeek 或兼容 API、嘉立创程序位置和设计保存位置。密钥默认仅在本次会话使用；选择记住时以当前 Windows 账户的 DPAPI 加密形式保存。
+
+输入新建设计需求，或选择已有设计填写改版需求。模型只读查询真实器件与工程，计划页列出器件、目标值、连接或保留约束。核对后勾选确认再执行，右侧显示实际步骤。完成后可预览图纸、打开嘉立创工程及制造文件。模型 API 按用户账户计费，程序在本机运行工程操作，不附带模型 Token。
+
+每个完成的设计保存为独立 design 文件夹，包含 design.json、circuit.json、可编辑 project、图纸预览、BOM、Gerber 和 verification.json。后续在“选择已有设计”中打开 design.json。用户在 EDA 中改动文件后，原检查状态会显示为待核对，并明确标为上次检查记录。
+
+“打开计划”可以继续查看已保存的 desktop-plan.json，仍需再次勾选核对。计划摘要覆盖展示的器件规格、原文、实际执行定义和基准工程；修改后须重新规划。“停止任务”会等待当前 API 或 EDA 调用返回，再停止后续操作、清理本次会话并保留工程。可恢复的生成任务显示“继续上次生成”；部分连接写入后的精细恢复仍受引擎限制。
+
+“查看示例成品”读取随包的历史 RC 实测结果，界面会标为已保存记录。它不代表本次新执行。
+
+当前真实覆盖为无源 RC 双层板生成，以及保留连接与铜线的同封装换料。移动器件、改连线、重新布线的增量需求和复杂功能指标会返回待确认。RC 指标为理想空载计算，未做仿真或实物频响测量。
+
+## 实际界面运行
+
+已通过桌面按钮载入公开 RC 需求、真实调用 DeepSeek Flash、展示并核对计划、生成空工程、布局布线和关闭重开复验。实际结果为 4 个器件、3 个网络、21 段铜线，ERC 错误与警告、飞线和 DRC 违规均为 0。该次规划与执行使用随包 Node 运行；API 凭据从启动进程环境读取，没有写入安装包或模型记录。
+
+[模型记录](examples/ui-smoke/planning/planning-record.json) · [独立应用运行说明](examples/ui-smoke/run.json) · [可编辑工程](examples/ui-smoke/design/project) · [复验证据](examples/ui-smoke/design/verification.json)
+
+![真实独立应用运行结果](examples/ui-smoke/desktop-preview.jpg)
+
+## 从源码构建
+
+在 Windows 开发环境安装 Node v24.18.0，系统须有 .NET Framework C# 编译器及 WPF 引用程序集。本仓库已保存该 Node 版本的完整许可，来源及组件说明见 [THIRD-PARTY.md](THIRD-PARTY.md)。更新运行时版本时需同步核对许可。
+
+```powershell
+./desktop/build-desktop.ps1 -Output desktop/dist/my-build
+./desktop/package-desktop.ps1 -ApplicationFolder desktop/dist/my-build
+```
+
+构建不会覆盖现有输出目录。生成原生 EXE、随包运行环境、便携 ZIP 与自解包安装程序。安装程序只写入新选择的目录，不覆盖已有安装；源码和运行组件许可随包提供。
+
+build-info.json 记录源码基准提交、工作区是否有未提交修改，以及实际分发文件的 SHA-256。打包前会核对完整文件清单；文件变化、增加或缺失时要求重新构建。
+
+可在新的工作区目录验证安装包，不写入系统安装位置：
+
+```powershell
+./desktop/verify-package.ps1 -ApplicationFolder desktop/dist/my-build -Target desktop/runs/install-test -Report desktop/runs/install-test.json
+```
+
+开发测试可将配置与设计数据隔离在工作区：
+
+```powershell
+./desktop/dist/my-build/HardwareDesignAgent.exe --profile "$PWD/desktop/runs/profile" --workspace "$PWD/desktop/runs/workspace"
+node --test desktop/*.test.ts eda-generation/*.test.ts eda-acceptance/*.test.ts
+```
+
+配置默认保存在本机 LocalAppData/HardwareDesignAgent，设计默认保存在 Documents/HardwareDesignAgent。安装目录中不保存用户密钥或生成任务。
+
+#嘉立创EDA AI生态热身赛

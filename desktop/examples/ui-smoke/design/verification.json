@@ -1,0 +1,1454 @@
+{
+  "engineResult": {
+    "startedAt": "2026-12-06T17:03:20.994Z",
+    "plan": {
+      "name": "rc-lowpass-filter",
+      "requirement": "生成一块无源 RC 低通滤波板。输入 P1 与输出 P2 均为 2.54 mm 双针插座，第 1 脚为信号，第 2 脚为公共地。输入信号经 1 kΩ 电阻 R1 接输出，输出经 100 nF 电容 C1 接地。电阻使用 C176465，电容使用 C168753，插座使用 C49661，均采用所给料号的直插封装。双层板，30 mm × 25 mm，所有器件顶层放置。连接器及其他器件的位置和朝向由你在板框内安排。请先查询实际器件和引脚，再生成连接定义与合理布局。运行后的电路和制造规则需由嘉立创检查。",
+      "board": {
+        "widthMm": 30,
+        "heightMm": 25,
+        "layers": 2
+      },
+      "components": [
+        {
+          "ref": "P1",
+          "lcsc": "C49661",
+          "schematic": {
+            "x": 300,
+            "y": 500,
+            "rotation": 0
+          },
+          "pcb": {
+            "xMm": 5,
+            "yMm": 12.5,
+            "rotation": 0
+          }
+        },
+        {
+          "ref": "R1",
+          "lcsc": "C176465",
+          "schematic": {
+            "x": 500,
+            "y": 500,
+            "rotation": 90
+          },
+          "pcb": {
+            "xMm": 15,
+            "yMm": 12.5,
+            "rotation": 90
+          }
+        },
+        {
+          "ref": "C1",
+          "lcsc": "C168753",
+          "schematic": {
+            "x": 700,
+            "y": 600,
+            "rotation": 0
+          },
+          "pcb": {
+            "xMm": 22,
+            "yMm": 17.5,
+            "rotation": 0
+          }
+        },
+        {
+          "ref": "P2",
+          "lcsc": "C49661",
+          "schematic": {
+            "x": 900,
+            "y": 500,
+            "rotation": 0
+          },
+          "pcb": {
+            "xMm": 25,
+            "yMm": 12.5,
+            "rotation": 0
+          }
+        }
+      ],
+      "nets": [
+        {
+          "name": "SIG_IN",
+          "pins": [
+            "P1.1",
+            "R1.1"
+          ]
+        },
+        {
+          "name": "SIG_OUT",
+          "pins": [
+            "R1.2",
+            "C1.1",
+            "P2.1"
+          ]
+        },
+        {
+          "name": "GND",
+          "pins": [
+            "P1.2",
+            "C1.2",
+            "P2.2"
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "createdProject": "<user-home>/Documents\\LCEDA-Pro\\projects\\rc-lowpass-filter-1796576602505",
+    "target": {
+      "projectId": "ed1a2a82b8384471ac5940cc07523020c43bbb3c43d35fd9624316444dc5d32f",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "pageId": "2a4edaed9fd6eae3"
+    },
+    "parts": [
+      {
+        "ref": "P1",
+        "lcsc": "C49661",
+        "device": {
+          "uuid": "7ae76943e7ac41e999b8d2ac980cae08",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "ordinal": 1,
+          "name": "2.54-1*2P母",
+          "symbolName": "",
+          "symbolUuid": "454b86b735ef4c9eb58937fa59491299",
+          "symbol": {
+            "name": "Header-Female-2.54_1x2",
+            "uuid": "454b86b735ef4c9eb58937fa59491299",
+            "libraryUuid": ""
+          },
+          "footprintUuid": "b62899a8137c4e7a995565f9824cf212",
+          "footprint": {
+            "name": "HDR-TH_2P-P2.54-V-F",
+            "uuid": "b62899a8137c4e7a995565f9824cf212",
+            "libraryUuid": ""
+          },
+          "model3DUuid": "",
+          "model3D": {
+            "name": "HDR-TH_2P-P2.54-F-LI-1X2P",
+            "uuid": "a9450ef445564560a104363b9aacde4e",
+            "libraryUuid": ""
+          },
+          "imageUuid": [
+            "https://alimg.szlcsc.com/upload/public/product/middle/20251009/0C5F2D9527C0AC670DEB36D34D576C6B.jpg"
+          ],
+          "description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;",
+          "otherProperty": {
+            "LCSC Part Name": "1x2P 间距:2.54mm 直插",
+            "Supplier Part": "C49661",
+            "Manufacturer": "BOOMELE(博穆精密)",
+            "Manufacturer Part": "2.54-1*2P母",
+            "Supplier Footprint": "插件,P=2.54mm",
+            "JLCPCB Part Class": "Extended Part",
+            "Datasheet": "https://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html",
+            "Supplier": "LCSC",
+            "Add into BOM": "yes",
+            "Convert to PCB": "yes",
+            "Symbol": "454b86b735ef4c9eb58937fa59491299",
+            "Designator": "P?",
+            "Footprint": "b62899a8137c4e7a995565f9824cf212",
+            "3D Model": "a9450ef445564560a104363b9aacde4e",
+            "3D Model Title": "HDR-TH_2P-P2.54-F-LI-1X2P",
+            "3D Model Transform": "215.7476,98.425,0,0,0,0,0,0,-129.921",
+            "Holes Structure": "1x2P",
+            "Pitch": "2.54mm",
+            "Row Spacing": "-",
+            "Circular Hole / Square Hole": "方孔",
+            "Mounting Type": "直插",
+            "Number of Rows": "单排",
+            "Number of Positions": "2P",
+            "Current Rating": "3A",
+            "Voltage Rating (Max)": "-",
+            "Holes Direction": "顶部",
+            "Insulation Height": "-",
+            "Contact Material": "黄铜",
+            "Contact Plating": "金；锡",
+            "Operating Temperature": "-40℃~+105℃",
+            "Supplementary Features": "-",
+            "PIN Length": "3.3mm",
+            "Name": "={Manufacturer Part}",
+            "Description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;"
+          },
+          "libraryType": "3",
+          "classification": [
+            "连接器",
+            "排母"
+          ],
+          "association": {
+            "symbolType": 2,
+            "symbolUuid": "454b86b735ef4c9eb58937fa59491299",
+            "symbol": {
+              "type": 2,
+              "uuid": "454b86b735ef4c9eb58937fa59491299",
+              "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+            },
+            "footprintUuid": "b62899a8137c4e7a995565f9824cf212",
+            "footprint": {
+              "uuid": "b62899a8137c4e7a995565f9824cf212",
+              "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+            },
+            "images": [
+              "https://alimg.szlcsc.com/upload/public/product/middle/20251009/0C5F2D9527C0AC670DEB36D34D576C6B.jpg"
+            ]
+          },
+          "property": {
+            "name": "2.54-1*2P母",
+            "designator": "P?",
+            "addIntoBom": true,
+            "addIntoPcb": true,
+            "manufacturer": "BOOMELE(博穆精密)",
+            "manufacturerId": "2.54-1*2P母",
+            "supplier": "LCSC",
+            "supplierId": "C49661",
+            "otherProperty": {
+              "LCSC Part Name": "1x2P 间距:2.54mm 直插",
+              "Supplier Part": "C49661",
+              "Manufacturer": "BOOMELE(博穆精密)",
+              "Manufacturer Part": "2.54-1*2P母",
+              "Supplier Footprint": "插件,P=2.54mm",
+              "JLCPCB Part Class": "Extended Part",
+              "Datasheet": "https://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html",
+              "Supplier": "LCSC",
+              "Add into BOM": "yes",
+              "Convert to PCB": "yes",
+              "Symbol": "454b86b735ef4c9eb58937fa59491299",
+              "Designator": "P?",
+              "Footprint": "b62899a8137c4e7a995565f9824cf212",
+              "3D Model": "a9450ef445564560a104363b9aacde4e",
+              "3D Model Title": "HDR-TH_2P-P2.54-F-LI-1X2P",
+              "3D Model Transform": "215.7476,98.425,0,0,0,0,0,0,-129.921",
+              "Holes Structure": "1x2P",
+              "Pitch": "2.54mm",
+              "Row Spacing": "-",
+              "Circular Hole / Square Hole": "方孔",
+              "Mounting Type": "直插",
+              "Number of Rows": "单排",
+              "Number of Positions": "2P",
+              "Current Rating": "3A",
+              "Voltage Rating (Max)": "-",
+              "Holes Direction": "顶部",
+              "Insulation Height": "-",
+              "Contact Material": "黄铜",
+              "Contact Plating": "金；锡",
+              "Operating Temperature": "-40℃~+105℃",
+              "Supplementary Features": "-",
+              "PIN Length": "3.3mm",
+              "Name": "={Manufacturer Part}",
+              "Description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;"
+            }
+          },
+          "subPartNames": [
+            "Header-Female-2.54_1x2.1"
+          ]
+        },
+        "result": {
+          "primitiveId": "b13912fcff62e3dd",
+          "designator": "P1"
+        }
+      },
+      {
+        "ref": "R1",
+        "lcsc": "C176465",
+        "device": {
+          "uuid": "90d29c6d199b4921bffd932de8b54901",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "ordinal": 1,
+          "name": "MFR-25JT-52-1K",
+          "symbolName": "",
+          "symbolUuid": "e0c95c298d7e4f7b8e6235353104330d",
+          "symbol": {
+            "name": "MFR-25JT-52-1K",
+            "uuid": "e0c95c298d7e4f7b8e6235353104330d",
+            "libraryUuid": ""
+          },
+          "footprintUuid": "794508fa38eb406e9150e3d104122638",
+          "footprint": {
+            "name": "RES-TH_BD2.2-L6.5-P10.50-D0.6",
+            "uuid": "794508fa38eb406e9150e3d104122638",
+            "libraryUuid": ""
+          },
+          "model3DUuid": "",
+          "model3D": {
+            "name": "RES-TH_BD2.2-L6.5-P10.50-D0.6",
+            "uuid": "3e17a0f8c3ff4e63adeaec060de38216",
+            "libraryUuid": ""
+          },
+          "imageUuid": [
+            "https://alimg.szlcsc.com/upload/public/product/middle/20230110/62BA1666E3E2D2006C216CF1424EB9E0.jpg"
+          ],
+          "description": "电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;",
+          "otherProperty": {
+            "LCSC Part Name": "金属膜电阻 1kΩ ±5% 250mW 铜脚，圆柱状直插",
+            "Supplier Part": "C176465",
+            "Manufacturer": "YAGEO(国巨)",
+            "Manufacturer Part": "MFR-25JT-52-1K",
+            "Supplier Footprint": "插件,D2.4xL6.3mm",
+            "JLCPCB Part Class": "Extended Part",
+            "Datasheet": "https://item.szlcsc.com/datasheet/MFR-25JT-52-1K/187855.html",
+            "Supplier": "LCSC",
+            "Add into BOM": "yes",
+            "Convert to PCB": "yes",
+            "Symbol": "e0c95c298d7e4f7b8e6235353104330d",
+            "Designator": "R?",
+            "Footprint": "794508fa38eb406e9150e3d104122638",
+            "3D Model": "3e17a0f8c3ff4e63adeaec060de38216",
+            "3D Model Title": "RES-TH_BD2.2-L6.5-P10.50-D0.6",
+            "3D Model Transform": "437.007,91.18383,0,0,0,0,0,0,-137.795",
+            "Type": "金属膜电阻",
+            "Value": "1kΩ",
+            "Tolerance": "±5%",
+            "Power(Watts)": "250mW",
+            "Operating Temperature": "-55℃~+155℃",
+            "Name": "={Value}",
+            "Description": "电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;"
+          },
+          "libraryType": "3",
+          "classification": [
+            "电阻",
+            "插件电阻"
+          ],
+          "association": {
+            "symbolType": 2,
+            "symbolUuid": "e0c95c298d7e4f7b8e6235353104330d",
+            "symbol": {
+              "type": 2,
+              "uuid": "e0c95c298d7e4f7b8e6235353104330d",
+              "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+            },
+            "footprintUuid": "794508fa38eb406e9150e3d104122638",
+            "footprint": {
+              "uuid": "794508fa38eb406e9150e3d104122638",
+              "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+            },
+            "images": [
+              "https://alimg.szlcsc.com/upload/public/product/middle/20230110/62BA1666E3E2D2006C216CF1424EB9E0.jpg"
+            ]
+          },
+          "property": {
+            "name": "MFR-25JT-52-1K",
+            "designator": "R?",
+            "addIntoBom": true,
+            "addIntoPcb": true,
+            "manufacturer": "YAGEO(国巨)",
+            "manufacturerId": "MFR-25JT-52-1K",
+            "supplier": "LCSC",
+            "supplierId": "C176465",
+            "otherProperty": {
+              "LCSC Part Name": "金属膜电阻 1kΩ ±5% 250mW 铜脚，圆柱状直插",
+              "Supplier Part": "C176465",
+              "Manufacturer": "YAGEO(国巨)",
+              "Manufacturer Part": "MFR-25JT-52-1K",
+              "Supplier Footprint": "插件,D2.4xL6.3mm",
+              "JLCPCB Part Class": "Extended Part",
+              "Datasheet": "https://item.szlcsc.com/datasheet/MFR-25JT-52-1K/187855.html",
+              "Supplier": "LCSC",
+              "Add into BOM": "yes",
+              "Convert to PCB": "yes",
+              "Symbol": "e0c95c298d7e4f7b8e6235353104330d",
+              "Designator": "R?",
+              "Footprint": "794508fa38eb406e9150e3d104122638",
+              "3D Model": "3e17a0f8c3ff4e63adeaec060de38216",
+              "3D Model Title": "RES-TH_BD2.2-L6.5-P10.50-D0.6",
+              "3D Model Transform": "437.007,91.18383,0,0,0,0,0,0,-137.795",
+              "Type": "金属膜电阻",
+              "Value": "1kΩ",
+              "Tolerance": "±5%",
+              "Power(Watts)": "250mW",
+              "Operating Temperature": "-55℃~+155℃",
+              "Name": "={Value}",
+              "Description": "电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;"
+            }
+          },
+          "subPartNames": [
+            "MFR-25JT-52-1K.1"
+          ]
+        },
+        "result": {
+          "primitiveId": "d5b7e9ce72538496",
+          "designator": "R1"
+        }
+      },
+      {
+        "ref": "C1",
+        "lcsc": "C168753",
+        "device": {
+          "uuid": "d5285ef3ef9d4de6aa80958b2b562e8a",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "ordinal": 1,
+          "name": "CT4-0805B104K500F1",
+          "symbolName": "",
+          "symbolUuid": "cb9ab0a7ad264489a76c21f04274387f",
+          "symbol": {
+            "name": "CT4-0805B104K500F1",
+            "uuid": "cb9ab0a7ad264489a76c21f04274387f",
+            "libraryUuid": ""
+          },
+          "footprintUuid": "80321964474142ee8c02d08067b26a98",
+          "footprint": {
+            "name": "CAP-TH_L4.2-W3.8-P2.54-D0.5",
+            "uuid": "80321964474142ee8c02d08067b26a98",
+            "libraryUuid": ""
+          },
+          "model3DUuid": "",
+          "model3D": {
+            "name": "CAP-TH-2P-L4.2-W3.8-H7.3-P2.54",
+            "uuid": "76c0b64ca43147cc9fc28442aae4b3bf",
+            "libraryUuid": ""
+          },
+          "imageUuid": [
+            "https://alimg.szlcsc.com/upload/public/product/middle/20230110/400A80D2ACC7A495C7DA08CE6BEBB9B9.jpg"
+          ],
+          "description": "容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;",
+          "otherProperty": {
+            "LCSC Part Name": "100nF ±10% 50V",
+            "Supplier Part": "C168753",
+            "Manufacturer": "FH(风华)",
+            "Manufacturer Part": "CT4-0805B104K500F1",
+            "Supplier Footprint": "插件,P=2.54mm",
+            "JLCPCB Part Class": "Extended Part",
+            "Datasheet": "https://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html",
+            "Supplier": "LCSC",
+            "Add into BOM": "yes",
+            "Convert to PCB": "yes",
+            "Symbol": "cb9ab0a7ad264489a76c21f04274387f",
+            "Designator": "C?",
+            "Footprint": "80321964474142ee8c02d08067b26a98",
+            "3D Model": "76c0b64ca43147cc9fc28442aae4b3bf",
+            "3D Model Title": "CAP-TH-2P-L4.2-W3.8-H7.3-P2.54",
+            "3D Model Transform": "170,149.606,0,0,0,0,0,0,-393.701",
+            "Value": "100nF",
+            "Tolerance": "±10%",
+            "Voltage Rating": "50V",
+            "Temperature Coefficient": "X7R",
+            "Pin Spacing": "2.54mm",
+            "Name": "={Value}",
+            "Description": "容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;"
+          },
+          "libraryType": "3",
+          "classification": [
+            "电容",
+            "直插独石电容(MLCC)"
+          ],
+          "association": {
+            "symbolType": 2,
+            "symbolUuid": "cb9ab0a7ad264489a76c21f04274387f",
+            "symbol": {
+              "type": 2,
+              "uuid": "cb9ab0a7ad264489a76c21f04274387f",
+              "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+            },
+            "footprintUuid": "80321964474142ee8c02d08067b26a98",
+            "footprint": {
+              "uuid": "80321964474142ee8c02d08067b26a98",
+              "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+            },
+            "images": [
+              "https://alimg.szlcsc.com/upload/public/product/middle/20230110/400A80D2ACC7A495C7DA08CE6BEBB9B9.jpg"
+            ]
+          },
+          "property": {
+            "name": "CT4-0805B104K500F1",
+            "designator": "C?",
+            "addIntoBom": true,
+            "addIntoPcb": true,
+            "manufacturer": "FH(风华)",
+            "manufacturerId": "CT4-0805B104K500F1",
+            "supplier": "LCSC",
+            "supplierId": "C168753",
+            "otherProperty": {
+              "LCSC Part Name": "100nF ±10% 50V",
+              "Supplier Part": "C168753",
+              "Manufacturer": "FH(风华)",
+              "Manufacturer Part": "CT4-0805B104K500F1",
+              "Supplier Footprint": "插件,P=2.54mm",
+              "JLCPCB Part Class": "Extended Part",
+              "Datasheet": "https://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html",
+              "Supplier": "LCSC",
+              "Add into BOM": "yes",
+              "Convert to PCB": "yes",
+              "Symbol": "cb9ab0a7ad264489a76c21f04274387f",
+              "Designator": "C?",
+              "Footprint": "80321964474142ee8c02d08067b26a98",
+              "3D Model": "76c0b64ca43147cc9fc28442aae4b3bf",
+              "3D Model Title": "CAP-TH-2P-L4.2-W3.8-H7.3-P2.54",
+              "3D Model Transform": "170,149.606,0,0,0,0,0,0,-393.701",
+              "Value": "100nF",
+              "Tolerance": "±10%",
+              "Voltage Rating": "50V",
+              "Temperature Coefficient": "X7R",
+              "Pin Spacing": "2.54mm",
+              "Name": "={Value}",
+              "Description": "容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;"
+            }
+          },
+          "subPartNames": [
+            "CT4-0805B104K500F1.1"
+          ]
+        },
+        "result": {
+          "primitiveId": "0edc20563a575e32",
+          "designator": "C1"
+        }
+      },
+      {
+        "ref": "P2",
+        "lcsc": "C49661",
+        "device": {
+          "uuid": "7ae76943e7ac41e999b8d2ac980cae08",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "ordinal": 1,
+          "name": "2.54-1*2P母",
+          "symbolName": "",
+          "symbolUuid": "454b86b735ef4c9eb58937fa59491299",
+          "symbol": {
+            "name": "Header-Female-2.54_1x2",
+            "uuid": "454b86b735ef4c9eb58937fa59491299",
+            "libraryUuid": ""
+          },
+          "footprintUuid": "b62899a8137c4e7a995565f9824cf212",
+          "footprint": {
+            "name": "HDR-TH_2P-P2.54-V-F",
+            "uuid": "b62899a8137c4e7a995565f9824cf212",
+            "libraryUuid": ""
+          },
+          "model3DUuid": "",
+          "model3D": {
+            "name": "HDR-TH_2P-P2.54-F-LI-1X2P",
+            "uuid": "a9450ef445564560a104363b9aacde4e",
+            "libraryUuid": ""
+          },
+          "imageUuid": [
+            "https://alimg.szlcsc.com/upload/public/product/middle/20251009/0C5F2D9527C0AC670DEB36D34D576C6B.jpg"
+          ],
+          "description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;",
+          "otherProperty": {
+            "LCSC Part Name": "1x2P 间距:2.54mm 直插",
+            "Supplier Part": "C49661",
+            "Manufacturer": "BOOMELE(博穆精密)",
+            "Manufacturer Part": "2.54-1*2P母",
+            "Supplier Footprint": "插件,P=2.54mm",
+            "JLCPCB Part Class": "Extended Part",
+            "Datasheet": "https://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html",
+            "Supplier": "LCSC",
+            "Add into BOM": "yes",
+            "Convert to PCB": "yes",
+            "Symbol": "454b86b735ef4c9eb58937fa59491299",
+            "Designator": "P?",
+            "Footprint": "b62899a8137c4e7a995565f9824cf212",
+            "3D Model": "a9450ef445564560a104363b9aacde4e",
+            "3D Model Title": "HDR-TH_2P-P2.54-F-LI-1X2P",
+            "3D Model Transform": "215.7476,98.425,0,0,0,0,0,0,-129.921",
+            "Holes Structure": "1x2P",
+            "Pitch": "2.54mm",
+            "Row Spacing": "-",
+            "Circular Hole / Square Hole": "方孔",
+            "Mounting Type": "直插",
+            "Number of Rows": "单排",
+            "Number of Positions": "2P",
+            "Current Rating": "3A",
+            "Voltage Rating (Max)": "-",
+            "Holes Direction": "顶部",
+            "Insulation Height": "-",
+            "Contact Material": "黄铜",
+            "Contact Plating": "金；锡",
+            "Operating Temperature": "-40℃~+105℃",
+            "Supplementary Features": "-",
+            "PIN Length": "3.3mm",
+            "Name": "={Manufacturer Part}",
+            "Description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;"
+          },
+          "libraryType": "3",
+          "classification": [
+            "连接器",
+            "排母"
+          ],
+          "association": {
+            "symbolType": 2,
+            "symbolUuid": "454b86b735ef4c9eb58937fa59491299",
+            "symbol": {
+              "type": 2,
+              "uuid": "454b86b735ef4c9eb58937fa59491299",
+              "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+            },
+            "footprintUuid": "b62899a8137c4e7a995565f9824cf212",
+            "footprint": {
+              "uuid": "b62899a8137c4e7a995565f9824cf212",
+              "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+            },
+            "images": [
+              "https://alimg.szlcsc.com/upload/public/product/middle/20251009/0C5F2D9527C0AC670DEB36D34D576C6B.jpg"
+            ]
+          },
+          "property": {
+            "name": "2.54-1*2P母",
+            "designator": "P?",
+            "addIntoBom": true,
+            "addIntoPcb": true,
+            "manufacturer": "BOOMELE(博穆精密)",
+            "manufacturerId": "2.54-1*2P母",
+            "supplier": "LCSC",
+            "supplierId": "C49661",
+            "otherProperty": {
+              "LCSC Part Name": "1x2P 间距:2.54mm 直插",
+              "Supplier Part": "C49661",
+              "Manufacturer": "BOOMELE(博穆精密)",
+              "Manufacturer Part": "2.54-1*2P母",
+              "Supplier Footprint": "插件,P=2.54mm",
+              "JLCPCB Part Class": "Extended Part",
+              "Datasheet": "https://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html",
+              "Supplier": "LCSC",
+              "Add into BOM": "yes",
+              "Convert to PCB": "yes",
+              "Symbol": "454b86b735ef4c9eb58937fa59491299",
+              "Designator": "P?",
+              "Footprint": "b62899a8137c4e7a995565f9824cf212",
+              "3D Model": "a9450ef445564560a104363b9aacde4e",
+              "3D Model Title": "HDR-TH_2P-P2.54-F-LI-1X2P",
+              "3D Model Transform": "215.7476,98.425,0,0,0,0,0,0,-129.921",
+              "Holes Structure": "1x2P",
+              "Pitch": "2.54mm",
+              "Row Spacing": "-",
+              "Circular Hole / Square Hole": "方孔",
+              "Mounting Type": "直插",
+              "Number of Rows": "单排",
+              "Number of Positions": "2P",
+              "Current Rating": "3A",
+              "Voltage Rating (Max)": "-",
+              "Holes Direction": "顶部",
+              "Insulation Height": "-",
+              "Contact Material": "黄铜",
+              "Contact Plating": "金；锡",
+              "Operating Temperature": "-40℃~+105℃",
+              "Supplementary Features": "-",
+              "PIN Length": "3.3mm",
+              "Name": "={Manufacturer Part}",
+              "Description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;"
+            }
+          },
+          "subPartNames": [
+            "Header-Female-2.54_1x2.1"
+          ]
+        },
+        "result": {
+          "primitiveId": "11c8d1c87d4986f0",
+          "designator": "P2"
+        }
+      }
+    ],
+    "geometry": [
+      {
+        "ref": "P1",
+        "part": {
+          "primitiveId": "b13912fcff62e3dd",
+          "designator": "P1",
+          "x": 300,
+          "y": 500,
+          "rotation": 0,
+          "mirror": false,
+          "subPartName": "Header-Female-2.54_1x2.1",
+          "properties": {
+            "LCSC Part Name": "1x2P 间距:2.54mm 直插",
+            "Supplier Part": "C49661",
+            "Manufacturer": "BOOMELE(博穆精密)",
+            "Manufacturer Part": "2.54-1*2P母",
+            "Supplier Footprint": "插件,P=2.54mm",
+            "JLCPCB Part Class": "Extended Part",
+            "Datasheet": "https://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html",
+            "Supplier": "LCSC",
+            "Add into BOM": "yes",
+            "Convert to PCB": "yes",
+            "Symbol": "0bde1b4b28c11360",
+            "Designator": "P1",
+            "Footprint": "0be93e8b39d472a2",
+            "3D Model": "a9450ef445564560a104363b9aacde4e",
+            "3D Model Title": "HDR-TH_2P-P2.54-F-LI-1X2P",
+            "3D Model Transform": "215.7476,98.425,0,0,0,0,0,0,-129.921",
+            "Holes Structure": "1x2P",
+            "Pitch": "2.54mm",
+            "Row Spacing": "-",
+            "Circular Hole / Square Hole": "方孔",
+            "Mounting Type": "直插",
+            "Number of Rows": "单排",
+            "Number of Positions": "2P",
+            "Current Rating": "3A",
+            "Voltage Rating (Max)": "-",
+            "Holes Direction": "顶部",
+            "Insulation Height": "-",
+            "Contact Material": "黄铜",
+            "Contact Plating": "金；锡",
+            "Operating Temperature": "-40℃~+105℃",
+            "Supplementary Features": "-",
+            "PIN Length": "3.3mm",
+            "Name": "={Manufacturer Part}",
+            "Description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;",
+            "Device": "e88f5218b8b31894",
+            "Unique ID": "gge1",
+            "Reuse Block": "",
+            "Group ID": "",
+            "Channel ID": ""
+          },
+          "pins": [
+            {
+              "pinId": "b13912fcff62e3dd-e4",
+              "pinNumber": "1",
+              "pinName": "1",
+              "x": 285,
+              "y": 505
+            },
+            {
+              "pinId": "b13912fcff62e3dd-e8",
+              "pinNumber": "2",
+              "pinName": "2",
+              "x": 285,
+              "y": 495
+            }
+          ]
+        },
+        "pins": [
+          {
+            "pinId": "b13912fcff62e3dd-e4",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": 285,
+            "y": 505,
+            "side": "left",
+            "length": 10,
+            "direction": "IN",
+            "bodyBBox": {
+              "minX": 295,
+              "minY": 485,
+              "maxX": 315,
+              "maxY": 515
+            }
+          },
+          {
+            "pinId": "b13912fcff62e3dd-e8",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 285,
+            "y": 495,
+            "side": "left",
+            "length": 10,
+            "direction": "IN",
+            "bodyBBox": {
+              "minX": 295,
+              "minY": 485,
+              "maxX": 315,
+              "maxY": 515
+            }
+          }
+        ]
+      },
+      {
+        "ref": "R1",
+        "part": {
+          "primitiveId": "d5b7e9ce72538496",
+          "designator": "R1",
+          "x": 500,
+          "y": 500,
+          "rotation": 90,
+          "mirror": false,
+          "subPartName": "MFR-25JT-52-1K.1",
+          "properties": {
+            "LCSC Part Name": "金属膜电阻 1kΩ ±5% 250mW 铜脚，圆柱状直插",
+            "Supplier Part": "C176465",
+            "Manufacturer": "YAGEO(国巨)",
+            "Manufacturer Part": "MFR-25JT-52-1K",
+            "Supplier Footprint": "插件,D2.4xL6.3mm",
+            "JLCPCB Part Class": "Extended Part",
+            "Datasheet": "https://item.szlcsc.com/datasheet/MFR-25JT-52-1K/187855.html",
+            "Supplier": "LCSC",
+            "Add into BOM": "yes",
+            "Convert to PCB": "yes",
+            "Symbol": "ce0f408fff1feb46",
+            "Designator": "R1",
+            "Footprint": "6657764c763e77f1",
+            "3D Model": "3e17a0f8c3ff4e63adeaec060de38216",
+            "3D Model Title": "RES-TH_BD2.2-L6.5-P10.50-D0.6",
+            "3D Model Transform": "437.007,91.18383,0,0,0,0,0,0,-137.795",
+            "Type": "金属膜电阻",
+            "Value": "1kΩ",
+            "Tolerance": "±5%",
+            "Power(Watts)": "250mW",
+            "Operating Temperature": "-55℃~+155℃",
+            "Name": "={Value}",
+            "Description": "电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;",
+            "Device": "ebac7263a92ccdc7",
+            "Unique ID": "gge2",
+            "Reuse Block": "",
+            "Group ID": "",
+            "Channel ID": ""
+          },
+          "pins": [
+            {
+              "pinId": "d5b7e9ce72538496-e4",
+              "pinNumber": "2",
+              "pinName": "2",
+              "x": 500,
+              "y": 520
+            },
+            {
+              "pinId": "d5b7e9ce72538496-e8",
+              "pinNumber": "1",
+              "pinName": "1",
+              "x": 500,
+              "y": 480
+            }
+          ]
+        },
+        "pins": [
+          {
+            "pinId": "d5b7e9ce72538496-e4",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 500,
+            "y": 520,
+            "side": "top",
+            "length": 10,
+            "direction": "Undefined",
+            "bodyBBox": {
+              "minX": 496,
+              "minY": 490,
+              "maxX": 504,
+              "maxY": 510
+            }
+          },
+          {
+            "pinId": "d5b7e9ce72538496-e8",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": 500,
+            "y": 480,
+            "side": "bottom",
+            "length": 10,
+            "direction": "Undefined",
+            "bodyBBox": {
+              "minX": 496,
+              "minY": 490,
+              "maxX": 504,
+              "maxY": 510
+            }
+          }
+        ]
+      },
+      {
+        "ref": "C1",
+        "part": {
+          "primitiveId": "0edc20563a575e32",
+          "designator": "C1",
+          "x": 700,
+          "y": 600,
+          "rotation": 0,
+          "mirror": false,
+          "subPartName": "CT4-0805B104K500F1.1",
+          "properties": {
+            "LCSC Part Name": "100nF ±10% 50V",
+            "Supplier Part": "C168753",
+            "Manufacturer": "FH(风华)",
+            "Manufacturer Part": "CT4-0805B104K500F1",
+            "Supplier Footprint": "插件,P=2.54mm",
+            "JLCPCB Part Class": "Extended Part",
+            "Datasheet": "https://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html",
+            "Supplier": "LCSC",
+            "Add into BOM": "yes",
+            "Convert to PCB": "yes",
+            "Symbol": "e5d46b06e1b0bae2",
+            "Designator": "C1",
+            "Footprint": "85ee588a8ead3eb7",
+            "3D Model": "76c0b64ca43147cc9fc28442aae4b3bf",
+            "3D Model Title": "CAP-TH-2P-L4.2-W3.8-H7.3-P2.54",
+            "3D Model Transform": "170,149.606,0,0,0,0,0,0,-393.701",
+            "Value": "100nF",
+            "Tolerance": "±10%",
+            "Voltage Rating": "50V",
+            "Temperature Coefficient": "X7R",
+            "Pin Spacing": "2.54mm",
+            "Name": "={Value}",
+            "Description": "容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;",
+            "Device": "dc47b0df56430b31",
+            "Unique ID": "gge3",
+            "Reuse Block": "",
+            "Group ID": "",
+            "Channel ID": ""
+          },
+          "pins": [
+            {
+              "pinId": "0edc20563a575e32-e4",
+              "pinNumber": "1",
+              "pinName": "1",
+              "x": 680,
+              "y": 600
+            },
+            {
+              "pinId": "0edc20563a575e32-e10",
+              "pinNumber": "2",
+              "pinName": "2",
+              "x": 720,
+              "y": 600
+            }
+          ]
+        },
+        "pins": [
+          {
+            "pinId": "0edc20563a575e32-e4",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": 680,
+            "y": 600,
+            "side": "left",
+            "length": 10,
+            "direction": "Undefined",
+            "bodyBBox": {
+              "minX": 689.5,
+              "minY": 591.5,
+              "maxX": 710.5,
+              "maxY": 608.5
+            }
+          },
+          {
+            "pinId": "0edc20563a575e32-e10",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 720,
+            "y": 600,
+            "side": "right",
+            "length": 10,
+            "direction": "Undefined",
+            "bodyBBox": {
+              "minX": 689.5,
+              "minY": 591.5,
+              "maxX": 710.5,
+              "maxY": 608.5
+            }
+          }
+        ]
+      },
+      {
+        "ref": "P2",
+        "part": {
+          "primitiveId": "11c8d1c87d4986f0",
+          "designator": "P2",
+          "x": 900,
+          "y": 500,
+          "rotation": 0,
+          "mirror": false,
+          "subPartName": "Header-Female-2.54_1x2.1",
+          "properties": {
+            "LCSC Part Name": "1x2P 间距:2.54mm 直插",
+            "Supplier Part": "C49661",
+            "Manufacturer": "BOOMELE(博穆精密)",
+            "Manufacturer Part": "2.54-1*2P母",
+            "Supplier Footprint": "插件,P=2.54mm",
+            "JLCPCB Part Class": "Extended Part",
+            "Datasheet": "https://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html",
+            "Supplier": "LCSC",
+            "Add into BOM": "yes",
+            "Convert to PCB": "yes",
+            "Symbol": "0bde1b4b28c11360",
+            "Designator": "P2",
+            "Footprint": "0be93e8b39d472a2",
+            "3D Model": "a9450ef445564560a104363b9aacde4e",
+            "3D Model Title": "HDR-TH_2P-P2.54-F-LI-1X2P",
+            "3D Model Transform": "215.7476,98.425,0,0,0,0,0,0,-129.921",
+            "Holes Structure": "1x2P",
+            "Pitch": "2.54mm",
+            "Row Spacing": "-",
+            "Circular Hole / Square Hole": "方孔",
+            "Mounting Type": "直插",
+            "Number of Rows": "单排",
+            "Number of Positions": "2P",
+            "Current Rating": "3A",
+            "Voltage Rating (Max)": "-",
+            "Holes Direction": "顶部",
+            "Insulation Height": "-",
+            "Contact Material": "黄铜",
+            "Contact Plating": "金；锡",
+            "Operating Temperature": "-40℃~+105℃",
+            "Supplementary Features": "-",
+            "PIN Length": "3.3mm",
+            "Name": "={Manufacturer Part}",
+            "Description": "插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;",
+            "Device": "e88f5218b8b31894",
+            "Unique ID": "gge4",
+            "Reuse Block": "",
+            "Group ID": "",
+            "Channel ID": ""
+          },
+          "pins": [
+            {
+              "pinId": "11c8d1c87d4986f0-e4",
+              "pinNumber": "1",
+              "pinName": "1",
+              "x": 885,
+              "y": 505
+            },
+            {
+              "pinId": "11c8d1c87d4986f0-e8",
+              "pinNumber": "2",
+              "pinName": "2",
+              "x": 885,
+              "y": 495
+            }
+          ]
+        },
+        "pins": [
+          {
+            "pinId": "11c8d1c87d4986f0-e4",
+            "pinNumber": "1",
+            "pinName": "1",
+            "x": 885,
+            "y": 505,
+            "side": "left",
+            "length": 10,
+            "direction": "IN",
+            "bodyBBox": {
+              "minX": 895,
+              "minY": 485,
+              "maxX": 915,
+              "maxY": 515
+            }
+          },
+          {
+            "pinId": "11c8d1c87d4986f0-e8",
+            "pinNumber": "2",
+            "pinName": "2",
+            "x": 885,
+            "y": 495,
+            "side": "left",
+            "length": 10,
+            "direction": "IN",
+            "bodyBBox": {
+              "minX": 895,
+              "minY": 485,
+              "maxX": 915,
+              "maxY": 515
+            }
+          }
+        ]
+      }
+    ],
+    "renderedComponents": [
+      {
+        "ref": "P1",
+        "x": 300,
+        "y": 500
+      },
+      {
+        "ref": "P2",
+        "x": 900,
+        "y": 500
+      },
+      {
+        "ref": "R1",
+        "x": 500,
+        "y": 500
+      },
+      {
+        "ref": "C1",
+        "x": 700,
+        "y": 600
+      }
+    ],
+    "schematic": {
+      "netlist": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nP1\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\n2.54-1*2P母\r\nDESCRIPTION\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n2.54-1*2P母\r\nPCB Layer\r\nDefault\r\nSymbol\r\nHeader-Female-2.54_1x2\r\nDesignator\r\nP1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nName\r\n2.54-1*2P母\r\nPIN Length\r\n3.3mm\r\nSupplementary Features\r\n-\r\nOperating Temperature\r\n-40℃~+105℃\r\nContact Plating\r\n金；锡\r\nContact Material\r\n黄铜\r\nInsulation Height\r\n-\r\nHoles Direction\r\n顶部\r\nVoltage Rating (Max)\r\n-\r\nCurrent Rating\r\n3A\r\nNumber of Positions\r\n2P\r\nNumber of Rows\r\n单排\r\nMounting Type\r\n直插\r\nCircular Hole / Square Hole\r\n方孔\r\nRow Spacing\r\n-\r\nPitch\r\n2.54mm\r\nHoles Structure\r\n1x2P\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nManufacturer Part\r\n2.54-1*2P母\r\nManufacturer\r\nBOOMELE(博穆精密)\r\nSupplier Part\r\nC49661\r\nLCSC Part Name\r\n1x2P 间距:2.54mm 直插\r\nUnique ID\r\ngge1\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR1\r\nFOOTPRINT\r\nRES-TH_BD2.2-L6.5-P10.50-D0.6\r\nPARTTYPE\r\nMFR-25JT-52-1K\r\nDESCRIPTION\r\n电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nMFR-25JT-52-1K\r\nPCB Layer\r\nDefault\r\nSymbol\r\nMFR-25JT-52-1K\r\nDesignator\r\nR1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;\r\nName\r\n1kΩ\r\nOperating Temperature\r\n-55℃~+155℃\r\nPower(Watts)\r\n250mW\r\nTolerance\r\n±5%\r\nValue\r\n1kΩ\r\nType\r\n金属膜电阻\r\n3D Model Title\r\nRES-TH_BD2.2-L6.5-P10.50-D0.6\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/MFR-25JT-52-1K/187855.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n插件,D2.4xL6.3mm\r\nManufacturer Part\r\nMFR-25JT-52-1K\r\nManufacturer\r\nYAGEO(国巨)\r\nSupplier Part\r\nC176465\r\nLCSC Part Name\r\n金属膜电阻 1kΩ ±5% 250mW 铜脚，圆柱状直插\r\nUnique ID\r\ngge2\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC1\r\nFOOTPRINT\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nPARTTYPE\r\nCT4-0805B104K500F1\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCT4-0805B104K500F1\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCT4-0805B104K500F1\r\nDesignator\r\nC1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n100nF\r\nPin Spacing\r\n2.54mm\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n100nF\r\n3D Model Title\r\nCAP-TH-2P-L4.2-W3.8-H7.3-P2.54\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nManufacturer Part\r\nCT4-0805B104K500F1\r\nManufacturer\r\nFH(风华)\r\nSupplier Part\r\nC168753\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nUnique ID\r\ngge3\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP2\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\n2.54-1*2P母\r\nDESCRIPTION\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n2.54-1*2P母\r\nPCB Layer\r\nDefault\r\nSymbol\r\nHeader-Female-2.54_1x2\r\nDesignator\r\nP2\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nName\r\n2.54-1*2P母\r\nPIN Length\r\n3.3mm\r\nSupplementary Features\r\n-\r\nOperating Temperature\r\n-40℃~+105℃\r\nContact Plating\r\n金；锡\r\nContact Material\r\n黄铜\r\nInsulation Height\r\n-\r\nHoles Direction\r\n顶部\r\nVoltage Rating (Max)\r\n-\r\nCurrent Rating\r\n3A\r\nNumber of Positions\r\n2P\r\nNumber of Rows\r\n单排\r\nMounting Type\r\n直插\r\nCircular Hole / Square Hole\r\n方孔\r\nRow Spacing\r\n-\r\nPitch\r\n2.54mm\r\nHoles Structure\r\n1x2P\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nManufacturer Part\r\n2.54-1*2P母\r\nManufacturer\r\nBOOMELE(博穆精密)\r\nSupplier Part\r\nC49661\r\nLCSC Part Name\r\n1x2P 间距:2.54mm 直插\r\nUnique ID\r\ngge4\r\n\r\n*\r\n]\r\n(\r\nSIG_IN \r\nP1-1 2.54-1*2P母-1 Input   \r\nR1-1 MFR-25JT-52-1K-1 Passive \r\n)\r\n(\r\nGND \r\nP1-2 2.54-1*2P母-2 Input   \r\nC1-2 CT4-0805B104K500F1-2 Passive \r\nP2-2 2.54-1*2P母-2 Input   \r\n)\r\n(\r\nSIG_OUT \r\nR1-2 MFR-25JT-52-1K-2 Passive \r\nC1-1 CT4-0805B104K500F1-1 Passive \r\nP2-1 2.54-1*2P母-1 Input   \r\n)\r\n",
+      "bom": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t1\t100nF\tC1\tCAP-TH_L4.2-W3.8-P2.54-D0.5\t100nF\tCT4-0805B104K500F1\tFH(风华)\tC168753\tLCSC\n2\t2\t2.54-1*2P母\tP1,P2\tHDR-TH_2P-P2.54-V-F\t\t2.54-1*2P母\tBOOMELE(博穆精密)\tC49661\tLCSC\n3\t1\t1kΩ\tR1\tRES-TH_BD2.2-L6.5-P10.50-D0.6\t1kΩ\tMFR-25JT-52-1K\tYAGEO(国巨)\tC176465\tLCSC\n",
+      "erc": []
+    },
+    "verification": {
+      "status": "pass",
+      "expectedNetworks": 3,
+      "actualNetworks": 3
+    },
+    "erc": {
+      "errors": 0,
+      "warnings": 0,
+      "unknown": 0
+    },
+    "status": "pass",
+    "routingFolder": "pcb",
+    "routingExitCode": 0
+  },
+  "pcbResult": {
+    "source": "<workspace>/desktop\\runs\\workspace-1\\runs\\2026-12-06T17-03-20-765Z-execute-f19068\\engineering\\project",
+    "run": "<workspace>/desktop\\runs\\workspace-1\\runs\\2026-12-06T17-03-20-765Z-execute-f19068\\engineering\\pcb",
+    "startedAt": "2026-12-06T17:04:06.367Z",
+    "schematic": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nP1\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\n2.54-1*2P母\r\nDESCRIPTION\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n2.54-1*2P母\r\nPCB Layer\r\nDefault\r\nSymbol\r\nHeader-Female-2.54_1x2\r\nDesignator\r\nP1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nName\r\n2.54-1*2P母\r\nPIN Length\r\n3.3mm\r\nSupplementary Features\r\n-\r\nOperating Temperature\r\n-40℃~+105℃\r\nContact Plating\r\n金；锡\r\nContact Material\r\n黄铜\r\nInsulation Height\r\n-\r\nHoles Direction\r\n顶部\r\nVoltage Rating (Max)\r\n-\r\nCurrent Rating\r\n3A\r\nNumber of Positions\r\n2P\r\nNumber of Rows\r\n单排\r\nMounting Type\r\n直插\r\nCircular Hole / Square Hole\r\n方孔\r\nRow Spacing\r\n-\r\nPitch\r\n2.54mm\r\nHoles Structure\r\n1x2P\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nManufacturer Part\r\n2.54-1*2P母\r\nManufacturer\r\nBOOMELE(博穆精密)\r\nSupplier Part\r\nC49661\r\nLCSC Part Name\r\n1x2P 间距:2.54mm 直插\r\nUnique ID\r\ngge1\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR1\r\nFOOTPRINT\r\nRES-TH_BD2.2-L6.5-P10.50-D0.6\r\nPARTTYPE\r\nMFR-25JT-52-1K\r\nDESCRIPTION\r\n电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nMFR-25JT-52-1K\r\nPCB Layer\r\nDefault\r\nSymbol\r\nMFR-25JT-52-1K\r\nDesignator\r\nR1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;\r\nName\r\n1kΩ\r\nOperating Temperature\r\n-55℃~+155℃\r\nPower(Watts)\r\n250mW\r\nTolerance\r\n±5%\r\nValue\r\n1kΩ\r\nType\r\n金属膜电阻\r\n3D Model Title\r\nRES-TH_BD2.2-L6.5-P10.50-D0.6\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/MFR-25JT-52-1K/187855.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n插件,D2.4xL6.3mm\r\nManufacturer Part\r\nMFR-25JT-52-1K\r\nManufacturer\r\nYAGEO(国巨)\r\nSupplier Part\r\nC176465\r\nLCSC Part Name\r\n金属膜电阻 1kΩ ±5% 250mW 铜脚，圆柱状直插\r\nUnique ID\r\ngge2\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC1\r\nFOOTPRINT\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nPARTTYPE\r\nCT4-0805B104K500F1\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCT4-0805B104K500F1\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCT4-0805B104K500F1\r\nDesignator\r\nC1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n100nF\r\nPin Spacing\r\n2.54mm\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n100nF\r\n3D Model Title\r\nCAP-TH-2P-L4.2-W3.8-H7.3-P2.54\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nManufacturer Part\r\nCT4-0805B104K500F1\r\nManufacturer\r\nFH(风华)\r\nSupplier Part\r\nC168753\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nUnique ID\r\ngge3\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP2\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\n2.54-1*2P母\r\nDESCRIPTION\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n2.54-1*2P母\r\nPCB Layer\r\nDefault\r\nSymbol\r\nHeader-Female-2.54_1x2\r\nDesignator\r\nP2\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nName\r\n2.54-1*2P母\r\nPIN Length\r\n3.3mm\r\nSupplementary Features\r\n-\r\nOperating Temperature\r\n-40℃~+105℃\r\nContact Plating\r\n金；锡\r\nContact Material\r\n黄铜\r\nInsulation Height\r\n-\r\nHoles Direction\r\n顶部\r\nVoltage Rating (Max)\r\n-\r\nCurrent Rating\r\n3A\r\nNumber of Positions\r\n2P\r\nNumber of Rows\r\n单排\r\nMounting Type\r\n直插\r\nCircular Hole / Square Hole\r\n方孔\r\nRow Spacing\r\n-\r\nPitch\r\n2.54mm\r\nHoles Structure\r\n1x2P\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nManufacturer Part\r\n2.54-1*2P母\r\nManufacturer\r\nBOOMELE(博穆精密)\r\nSupplier Part\r\nC49661\r\nLCSC Part Name\r\n1x2P 间距:2.54mm 直插\r\nUnique ID\r\ngge4\r\n\r\n*\r\n]\r\n(\r\nSIG_IN \r\nP1-1 2.54-1*2P母-1 Input   \r\nR1-1 MFR-25JT-52-1K-1 Passive \r\n)\r\n(\r\nGND \r\nP1-2 2.54-1*2P母-2 Input   \r\nC1-2 CT4-0805B104K500F1-2 Passive \r\nP2-2 2.54-1*2P母-2 Input   \r\n)\r\n(\r\nSIG_OUT \r\nR1-2 MFR-25JT-52-1K-2 Passive \r\nC1-1 CT4-0805B104K500F1-1 Passive \r\nP2-1 2.54-1*2P母-1 Input   \r\n)\r\n",
+    "designVerification": {
+      "status": "pass",
+      "expectedNetworks": 3,
+      "actualNetworks": 3
+    },
+    "placement": [
+      {
+        "designator": "C1",
+        "x": 866.1417322834645,
+        "y": -688.9763779527559,
+        "rotation": 0
+      },
+      {
+        "designator": "P1",
+        "x": 196.8503937007874,
+        "y": -492.12598425196853,
+        "rotation": 0
+      },
+      {
+        "designator": "P2",
+        "x": 984.2519685039371,
+        "y": -492.12598425196853,
+        "rotation": 0
+      },
+      {
+        "designator": "R1",
+        "x": 590.5511811023622,
+        "y": -492.12598425196853,
+        "rotation": 90
+      }
+    ],
+    "job": {
+      "jobId": "fe-auto-mxc3d2p7-518rnb"
+    },
+    "routing": {
+      "jobId": "fe-auto-mxc3d2p7-518rnb",
+      "state": "completed",
+      "progress": 100,
+      "partial": false
+    },
+    "inspection": {
+      "copper": [
+        {
+          "id": "44f388ee868d0f95",
+          "net": "GND",
+          "layer": 2
+        },
+        {
+          "id": "678edd95f4a3e10c",
+          "net": "GND",
+          "layer": 2
+        },
+        {
+          "id": "9e7fb1d415a968ec",
+          "net": "GND",
+          "layer": 2
+        },
+        {
+          "id": "33b73274836ed9a4",
+          "net": "GND",
+          "layer": 1
+        },
+        {
+          "id": "872e909ca32bb846",
+          "net": "GND",
+          "layer": 1
+        },
+        {
+          "id": "4151c00eb0018299",
+          "net": "GND",
+          "layer": 1
+        },
+        {
+          "id": "efe081264d8c3c88",
+          "net": "SIG_IN",
+          "layer": 1
+        },
+        {
+          "id": "bf0c731c8344c100",
+          "net": "SIG_IN",
+          "layer": 1
+        },
+        {
+          "id": "4637739829319f30",
+          "net": "SIG_IN",
+          "layer": 1
+        },
+        {
+          "id": "921e925a214978e3",
+          "net": "SIG_IN",
+          "layer": 1
+        },
+        {
+          "id": "6cfb5180c5964cac",
+          "net": "SIG_IN",
+          "layer": 1
+        },
+        {
+          "id": "519d159e67ab793a",
+          "net": "SIG_OUT",
+          "layer": 2
+        },
+        {
+          "id": "a0315cda3b89d5ab",
+          "net": "SIG_OUT",
+          "layer": 2
+        },
+        {
+          "id": "4b2626d1d7660ed8",
+          "net": "SIG_OUT",
+          "layer": 2
+        },
+        {
+          "id": "e4dc2d2dac322411",
+          "net": "SIG_OUT",
+          "layer": 2
+        },
+        {
+          "id": "3907af269da5828a",
+          "net": "SIG_OUT",
+          "layer": 2
+        },
+        {
+          "id": "af91061107bd9f66",
+          "net": "SIG_OUT",
+          "layer": 1
+        },
+        {
+          "id": "37fbae32cc4e1506",
+          "net": "SIG_OUT",
+          "layer": 1
+        },
+        {
+          "id": "9cdfadd0ffd171b3",
+          "net": "SIG_OUT",
+          "layer": 1
+        },
+        {
+          "id": "fb52976a37557c92",
+          "net": "SIG_OUT",
+          "layer": 1
+        },
+        {
+          "id": "a287fadbff1bf3c9",
+          "net": "SIG_OUT",
+          "layer": 1
+        }
+      ],
+      "viaCount": 0,
+      "ratlines": {
+        "items": [],
+        "hasMore": false,
+        "total": 0
+      },
+      "drc": {
+        "state": "passed",
+        "totalCount": 0,
+        "failedItems": 0,
+        "violations": [],
+        "checkedAt": 1796576674809,
+        "groups": [
+          {
+            "name": "Clearance Error",
+            "count": 0
+          },
+          {
+            "name": "Clearance Error in the same footprint",
+            "count": 0
+          },
+          {
+            "name": "Physical Error",
+            "count": 0
+          },
+          {
+            "name": "Differential Pair Error",
+            "count": 0
+          },
+          {
+            "name": "Connection Error",
+            "count": 0
+          },
+          {
+            "name": "Netlist Error",
+            "count": 0
+          },
+          {
+            "name": "Panel Interference",
+            "count": 0
+          },
+          {
+            "name": "Creepage Error",
+            "count": 0
+          }
+        ]
+      },
+      "netlist": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nC1\r\nFOOTPRINT\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nPARTTYPE\r\nCT4-0805B104K500F1\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nDesignator\r\nC1\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Part\r\nC168753\r\nManufacturer\r\nFH(风华)\r\nManufacturer Part\r\nCT4-0805B104K500F1\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nCAP-TH-2P-L4.2-W3.8-H7.3-P2.54\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nPin Spacing\r\n2.54mm\r\nName\r\n100nF\r\nDescription\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge3\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I3\r\nDevice\r\nCT4-0805B104K500F1\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP1\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\n2.54-1*2P母\r\nDESCRIPTION\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nHDR-TH_2P-P2.54-V-F\r\nDesignator\r\nP1\r\nLCSC Part Name\r\n1x2P 间距:2.54mm 直插\r\nSupplier Part\r\nC49661\r\nManufacturer\r\nBOOMELE(博穆精密)\r\nManufacturer Part\r\n2.54-1*2P母\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nHoles Structure\r\n1x2P\r\nPitch\r\n2.54mm\r\nRow Spacing\r\n-\r\nCircular Hole / Square Hole\r\n方孔\r\nMounting Type\r\n直插\r\nNumber of Rows\r\n单排\r\nNumber of Positions\r\n2P\r\nCurrent Rating\r\n3A\r\nVoltage Rating (Max)\r\n-\r\nHoles Direction\r\n顶部\r\nInsulation Height\r\n-\r\nContact Material\r\n黄铜\r\nContact Plating\r\n金；锡\r\nOperating Temperature\r\n-40℃~+105℃\r\nSupplementary Features\r\n-\r\nPIN Length\r\n3.3mm\r\nName\r\n2.54-1*2P母\r\nDescription\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nUnique ID\r\ngge1\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I1\r\nDevice\r\n2.54-1*2P母\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP2\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\n2.54-1*2P母\r\nDESCRIPTION\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nHDR-TH_2P-P2.54-V-F\r\nDesignator\r\nP2\r\nLCSC Part Name\r\n1x2P 间距:2.54mm 直插\r\nSupplier Part\r\nC49661\r\nManufacturer\r\nBOOMELE(博穆精密)\r\nManufacturer Part\r\n2.54-1*2P母\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nHoles Structure\r\n1x2P\r\nPitch\r\n2.54mm\r\nRow Spacing\r\n-\r\nCircular Hole / Square Hole\r\n方孔\r\nMounting Type\r\n直插\r\nNumber of Rows\r\n单排\r\nNumber of Positions\r\n2P\r\nCurrent Rating\r\n3A\r\nVoltage Rating (Max)\r\n-\r\nHoles Direction\r\n顶部\r\nInsulation Height\r\n-\r\nContact Material\r\n黄铜\r\nContact Plating\r\n金；锡\r\nOperating Temperature\r\n-40℃~+105℃\r\nSupplementary Features\r\n-\r\nPIN Length\r\n3.3mm\r\nName\r\n2.54-1*2P母\r\nDescription\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nUnique ID\r\ngge4\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I4\r\nDevice\r\n2.54-1*2P母\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR1\r\nFOOTPRINT\r\nRES-TH_BD2.2-L6.5-P10.50-D0.6\r\nPARTTYPE\r\nMFR-25JT-52-1K\r\nDESCRIPTION\r\n电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;\r\nComponent Kind\r\nStandard\r\nName\r\n1kΩ\r\nDesignator\r\nR1\r\nFootprint\r\nRES-TH_BD2.2-L6.5-P10.50-D0.6\r\nLCSC Part Name\r\n金属膜电阻 1kΩ ±5% 250mW 铜脚，圆柱状直插\r\nSupplier Part\r\nC176465\r\nManufacturer\r\nYAGEO(国巨)\r\nManufacturer Part\r\nMFR-25JT-52-1K\r\nSupplier Footprint\r\n插件,D2.4xL6.3mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/MFR-25JT-52-1K/187855.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nRES-TH_BD2.2-L6.5-P10.50-D0.6\r\nType\r\n金属膜电阻\r\nValue\r\n1kΩ\r\nTolerance\r\n±5%\r\nPower(Watts)\r\n250mW\r\nOperating Temperature\r\n-55℃~+155℃\r\nDescription\r\n电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;\r\nUnique ID\r\ngge2\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I2\r\nDevice\r\nMFR-25JT-52-1K\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n(\r\nSIG_OUT \r\nC1-1 CT4-0805B104K500F1-1 Passive \r\nP2-1 2.54-1*2P母-1 Passive \r\nR1-2 MFR-25JT-52-1K-2 Passive \r\n)\r\n(\r\nGND \r\nC1-2 CT4-0805B104K500F1-2 Passive \r\nP1-2 2.54-1*2P母-2 Passive \r\nP2-2 2.54-1*2P母-2 Passive \r\n)\r\n(\r\nSIG_IN \r\nP1-1 2.54-1*2P母-1 Passive \r\nR1-1 MFR-25JT-52-1K-1 Passive \r\n)\r\n"
+    },
+    "verification": {
+      "status": "pass",
+      "sameNetlist": true,
+      "fullyConnected": true,
+      "drcPassed": true,
+      "hasCopper": true,
+      "networkCount": 3
+    },
+    "reopenedInspection": {
+      "copper": [
+        {
+          "id": "44f388ee868d0f95",
+          "net": "GND",
+          "layer": 2
+        },
+        {
+          "id": "678edd95f4a3e10c",
+          "net": "GND",
+          "layer": 2
+        },
+        {
+          "id": "9e7fb1d415a968ec",
+          "net": "GND",
+          "layer": 2
+        },
+        {
+          "id": "33b73274836ed9a4",
+          "net": "GND",
+          "layer": 1
+        },
+        {
+          "id": "872e909ca32bb846",
+          "net": "GND",
+          "layer": 1
+        },
+        {
+          "id": "4151c00eb0018299",
+          "net": "GND",
+          "layer": 1
+        },
+        {
+          "id": "efe081264d8c3c88",
+          "net": "SIG_IN",
+          "layer": 1
+        },
+        {
+          "id": "bf0c731c8344c100",
+          "net": "SIG_IN",
+          "layer": 1
+        },
+        {
+          "id": "4637739829319f30",
+          "net": "SIG_IN",
+          "layer": 1
+        },
+        {
+          "id": "921e925a214978e3",
+          "net": "SIG_IN",
+          "layer": 1
+        },
+        {
+          "id": "6cfb5180c5964cac",
+          "net": "SIG_IN",
+          "layer": 1
+        },
+        {
+          "id": "519d159e67ab793a",
+          "net": "SIG_OUT",
+          "layer": 2
+        },
+        {
+          "id": "a0315cda3b89d5ab",
+          "net": "SIG_OUT",
+          "layer": 2
+        },
+        {
+          "id": "4b2626d1d7660ed8",
+          "net": "SIG_OUT",
+          "layer": 2
+        },
+        {
+          "id": "e4dc2d2dac322411",
+          "net": "SIG_OUT",
+          "layer": 2
+        },
+        {
+          "id": "3907af269da5828a",
+          "net": "SIG_OUT",
+          "layer": 2
+        },
+        {
+          "id": "af91061107bd9f66",
+          "net": "SIG_OUT",
+          "layer": 1
+        },
+        {
+          "id": "37fbae32cc4e1506",
+          "net": "SIG_OUT",
+          "layer": 1
+        },
+        {
+          "id": "9cdfadd0ffd171b3",
+          "net": "SIG_OUT",
+          "layer": 1
+        },
+        {
+          "id": "fb52976a37557c92",
+          "net": "SIG_OUT",
+          "layer": 1
+        },
+        {
+          "id": "a287fadbff1bf3c9",
+          "net": "SIG_OUT",
+          "layer": 1
+        }
+      ],
+      "viaCount": 0,
+      "ratlines": {
+        "items": [],
+        "hasMore": false,
+        "total": 0
+      },
+      "drc": {
+        "state": "passed",
+        "totalCount": 0,
+        "failedItems": 0,
+        "violations": [],
+        "checkedAt": 1796576691327,
+        "groups": [
+          {
+            "name": "Clearance Error",
+            "count": 0
+          },
+          {
+            "name": "Clearance Error in the same footprint",
+            "count": 0
+          },
+          {
+            "name": "Physical Error",
+            "count": 0
+          },
+          {
+            "name": "Differential Pair Error",
+            "count": 0
+          },
+          {
+            "name": "Connection Error",
+            "count": 0
+          },
+          {
+            "name": "Netlist Error",
+            "count": 0
+          },
+          {
+            "name": "Panel Interference",
+            "count": 0
+          },
+          {
+            "name": "Creepage Error",
+            "count": 0
+          }
+        ]
+      },
+      "netlist": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nC1\r\nFOOTPRINT\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nPARTTYPE\r\nCT4-0805B104K500F1\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nDesignator\r\nC1\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Part\r\nC168753\r\nManufacturer\r\nFH(风华)\r\nManufacturer Part\r\nCT4-0805B104K500F1\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nCAP-TH-2P-L4.2-W3.8-H7.3-P2.54\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nPin Spacing\r\n2.54mm\r\nName\r\n100nF\r\nDescription\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge3\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I3\r\nDevice\r\nCT4-0805B104K500F1\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP1\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\n2.54-1*2P母\r\nDESCRIPTION\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nHDR-TH_2P-P2.54-V-F\r\nDesignator\r\nP1\r\nLCSC Part Name\r\n1x2P 间距:2.54mm 直插\r\nSupplier Part\r\nC49661\r\nManufacturer\r\nBOOMELE(博穆精密)\r\nManufacturer Part\r\n2.54-1*2P母\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nHoles Structure\r\n1x2P\r\nPitch\r\n2.54mm\r\nRow Spacing\r\n-\r\nCircular Hole / Square Hole\r\n方孔\r\nMounting Type\r\n直插\r\nNumber of Rows\r\n单排\r\nNumber of Positions\r\n2P\r\nCurrent Rating\r\n3A\r\nVoltage Rating (Max)\r\n-\r\nHoles Direction\r\n顶部\r\nInsulation Height\r\n-\r\nContact Material\r\n黄铜\r\nContact Plating\r\n金；锡\r\nOperating Temperature\r\n-40℃~+105℃\r\nSupplementary Features\r\n-\r\nPIN Length\r\n3.3mm\r\nName\r\n2.54-1*2P母\r\nDescription\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nUnique ID\r\ngge1\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I1\r\nDevice\r\n2.54-1*2P母\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP2\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\n2.54-1*2P母\r\nDESCRIPTION\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nHDR-TH_2P-P2.54-V-F\r\nDesignator\r\nP2\r\nLCSC Part Name\r\n1x2P 间距:2.54mm 直插\r\nSupplier Part\r\nC49661\r\nManufacturer\r\nBOOMELE(博穆精密)\r\nManufacturer Part\r\n2.54-1*2P母\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nHoles Structure\r\n1x2P\r\nPitch\r\n2.54mm\r\nRow Spacing\r\n-\r\nCircular Hole / Square Hole\r\n方孔\r\nMounting Type\r\n直插\r\nNumber of Rows\r\n单排\r\nNumber of Positions\r\n2P\r\nCurrent Rating\r\n3A\r\nVoltage Rating (Max)\r\n-\r\nHoles Direction\r\n顶部\r\nInsulation Height\r\n-\r\nContact Material\r\n黄铜\r\nContact Plating\r\n金；锡\r\nOperating Temperature\r\n-40℃~+105℃\r\nSupplementary Features\r\n-\r\nPIN Length\r\n3.3mm\r\nName\r\n2.54-1*2P母\r\nDescription\r\n插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;\r\nUnique ID\r\ngge4\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I4\r\nDevice\r\n2.54-1*2P母\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR1\r\nFOOTPRINT\r\nRES-TH_BD2.2-L6.5-P10.50-D0.6\r\nPARTTYPE\r\nMFR-25JT-52-1K\r\nDESCRIPTION\r\n电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;\r\nComponent Kind\r\nStandard\r\nName\r\n1kΩ\r\nDesignator\r\nR1\r\nFootprint\r\nRES-TH_BD2.2-L6.5-P10.50-D0.6\r\nLCSC Part Name\r\n金属膜电阻 1kΩ ±5% 250mW 铜脚，圆柱状直插\r\nSupplier Part\r\nC176465\r\nManufacturer\r\nYAGEO(国巨)\r\nManufacturer Part\r\nMFR-25JT-52-1K\r\nSupplier Footprint\r\n插件,D2.4xL6.3mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/MFR-25JT-52-1K/187855.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nRES-TH_BD2.2-L6.5-P10.50-D0.6\r\nType\r\n金属膜电阻\r\nValue\r\n1kΩ\r\nTolerance\r\n±5%\r\nPower(Watts)\r\n250mW\r\nOperating Temperature\r\n-55℃~+155℃\r\nDescription\r\n电阻类型:金属膜电阻;阻值:1kΩ;精度:±5%;功率:250mW;\r\nUnique ID\r\ngge2\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I2\r\nDevice\r\nMFR-25JT-52-1K\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n(\r\nSIG_OUT \r\nC1-1 CT4-0805B104K500F1-1 Passive \r\nP2-1 2.54-1*2P母-1 Passive \r\nR1-2 MFR-25JT-52-1K-2 Passive \r\n)\r\n(\r\nGND \r\nC1-2 CT4-0805B104K500F1-2 Passive \r\nP1-2 2.54-1*2P母-2 Passive \r\nP2-2 2.54-1*2P母-2 Passive \r\n)\r\n(\r\nSIG_IN \r\nP1-1 2.54-1*2P母-1 Passive \r\nR1-1 MFR-25JT-52-1K-1 Passive \r\n)\r\n"
+    },
+    "reopenedVerification": {
+      "status": "pass",
+      "sameNetlist": true,
+      "fullyConnected": true,
+      "drcPassed": true,
+      "hasCopper": true,
+      "networkCount": 3
+    },
+    "status": "pass",
+    "artifacts": [
+      "gerber.zip",
+      "pcb.png",
+      "bom.tsv"
+    ],
+    "finishedAt": "2026-12-06T17:04:54.287Z"
+  }
+}

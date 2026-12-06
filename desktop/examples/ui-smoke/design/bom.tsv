@@ -1,0 +1,4 @@
+No.	Quantity	Comment	Designator	Footprint	Value	Manufacturer Part	Manufacturer	Supplier Part	Supplier
+1	1	100nF	C1	CAP-TH_L4.2-W3.8-P2.54-D0.5	100nF	CT4-0805B104K500F1	FH(风华)	C168753	LCSC
+2	2	2.54-1*2P母	P1,P2	HDR-TH_2P-P2.54-V-F		2.54-1*2P母	BOOMELE(博穆精密)	C49661	LCSC
+3	1	1kΩ	R1	RES-TH_BD2.2-L6.5-P10.50-D0.6	1kΩ	MFR-25JT-52-1K	YAGEO(国巨)	C176465	LCSC

@@ -1,4 +1,5 @@
 import type { Design } from './exports.ts';
+import { existsSync } from 'node:fs';
 import { parseRequirements } from './requirements.ts';
 
 export type ToolCall = { id: string; type: 'function'; function: { name: string; arguments: string } };
@@ -100,6 +101,7 @@ export function configureModel(env = process.env, options: {
   }
   const endpoint = new URL(base.href.replace(/\/+$/, '') + '/chat/completions');
   const complete: Complete = async (messages, toolDefinitions) => {
+    if (env.EDA_AGENT_CANCEL_FILE && existsSync(env.EDA_AGENT_CANCEL_FILE)) throw new Error('任务已停止');
     const response = await fetch(endpoint, {
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000),
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key.trim()}` },
@@ -112,6 +114,7 @@ export function configureModel(env = process.env, options: {
     if (!response.ok) throw new Error(`模型接口请求失败（HTTP ${response.status}）`);
     const payload = await response.json();
     options.onResponse?.({ id: payload?.id, model: payload?.model, created: payload?.created, usage: payload?.usage });
+    if (env.EDA_AGENT_CANCEL_FILE && existsSync(env.EDA_AGENT_CANCEL_FILE)) throw new Error('任务已停止');
     const choice = payload?.choices?.[0];
     const reply = choice?.message;
     if (!reply || (choice.finish_reason !== 'stop' && choice.finish_reason !== 'tool_calls') ||

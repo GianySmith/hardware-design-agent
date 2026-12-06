@@ -1,0 +1,116 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="硬件设计 Agent" Width="1240" Height="860" MinWidth="1060" MinHeight="730" WindowStartupLocation="CenterScreen"
+ Background="#F3F6FA" FontFamily="Microsoft YaHei UI" FontSize="13" UseLayoutRounding="True">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Ink" Color="#14213B"/>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#243550"/><Setter Property="Background" Value="#EEF2F8"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="14,9"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="MinHeight" Value="36"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border><ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.85"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+    </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="#245BE3"/><Setter Property="Foreground" Value="White"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style TargetType="TextBox"><Setter Property="Padding" Value="9"/><Setter Property="BorderBrush" Value="#DCE3ED"/>
+   <Setter Property="Foreground" Value="#243550"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="TabItem"><Setter Property="Padding" Value="17,11"/><Setter Property="Foreground" Value="#34435C"/></Style>
+  <Style TargetType="DataGrid"><Setter Property="AutoGenerateColumns" Value="False"/><Setter Property="IsReadOnly" Value="True"/>
+   <Setter Property="CanUserAddRows" Value="False"/><Setter Property="HeadersVisibility" Value="Column"/>
+   <Setter Property="GridLinesVisibility" Value="Horizontal"/><Setter Property="HorizontalGridLinesBrush" Value="#EBEFF5"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="RowHeight" Value="38"/><Setter Property="ColumnHeaderHeight" Value="34"/>
+   <Setter Property="Background" Value="White"/>
+  </Style>
+ </Window.Resources>
+ <Grid><Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="*"/><RowDefinition Height="30"/></Grid.RowDefinitions>
+  <Border Background="White" BorderBrush="#E2E8F1" BorderThickness="0,0,0,1" Padding="24,0">
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Border Background="#245BE3" Width="40" Height="40" CornerRadius="10" Margin="0,0,13,0"><TextBlock Text="电" FontSize="23" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+     <StackPanel><TextBlock Text="硬件设计 Agent" Foreground="{StaticResource Ink}" FontSize="21" FontWeight="SemiBold"/>
+      <TextBlock Text="可编辑工程 · 实际布线 · 可复核检查" Foreground="#758198" FontSize="11" Margin="0,3,0,0"/>
+     </StackPanel>
+    </StackPanel>
+    <Button x:Name="SettingsButton" Grid.Column="1" Content="模型与环境" VerticalAlignment="Center"/>
+   </Grid>
+  </Border>
+  <Grid Grid.Row="1" Margin="22,20,22,12"><Grid.ColumnDefinitions><ColumnDefinition Width="350"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Background="White" CornerRadius="12" Padding="20">
+    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <StackPanel>
+      <TextBlock Text="设计任务" FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+      <ComboBox x:Name="KindBox" Margin="0,14,0,10" Padding="9" SelectedIndex="0">
+       <ComboBoxItem Content="新建电路与 PCB"/><ComboBoxItem Content="修改已有设计"/>
+      </ComboBox>
+      <StackPanel x:Name="BaselinePanel" Visibility="Collapsed" Margin="0,0,0,12">
+       <Button x:Name="ChooseBaselineButton" Content="选择已有设计" HorizontalAlignment="Left"/>
+       <TextBlock x:Name="BaselineLabel" Text="选择本应用保存的设计，或载入 RC 示例。" TextWrapping="Wrap" Foreground="#758198" FontSize="11" Margin="0,7,0,0"/>
+      </StackPanel>
+      <TextBlock Text="描述功能、器件、接口和尺寸" FontWeight="Medium" Foreground="#34435C" Margin="0,4,0,8"/>
+     </StackPanel>
+     <Grid Grid.Row="1"><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <TextBox x:Name="RequirementBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" MinHeight="160" FontSize="13"/>
+      <WrapPanel Grid.Row="1" Margin="0,11,0,14">
+       <Button x:Name="ExampleButton" Content="RC 示例需求" FontSize="11" Padding="10,6" MinHeight="30" Margin="0,0,6,6"/>
+       <Button x:Name="MissingButton" Content="缺参数示例" FontSize="11" Padding="10,6" MinHeight="30" Margin="0,0,6,6"/>
+       <Button x:Name="ViewExampleButton" Content="查看示例成品" FontSize="11" Padding="10,6" MinHeight="30" Margin="0,0,0,6"/>
+      </WrapPanel>
+     </Grid>
+     <StackPanel Grid.Row="2">
+      <TextBlock Text="规划时会向所选模型服务发送需求及必要器件、连线信息。调用费用由你的模型账户承担。" TextWrapping="Wrap" Foreground="#8792A4" FontSize="10" Margin="0,0,0,14"/>
+      <Button x:Name="PlanButton" Content="生成设计计划" Style="{StaticResource Primary}"/>
+      <Button x:Name="CancelButton" Content="停止任务并保留工程" Margin="0,8,0,0" IsEnabled="False"/>
+      <TextBlock x:Name="EnvironmentText" Text="在“模型与环境”中配置服务和嘉立创客户端。" TextWrapping="Wrap" FontSize="10" Foreground="#758198" Margin="0,12,0,0"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <Grid Grid.Column="2"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Background="White" CornerRadius="12" Padding="20,15" Margin="0,0,0,13">
+     <StackPanel><TextBlock x:Name="StageTitle" Text="从一个明确的需求开始" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+      <TextBlock x:Name="StageText" Text="先生成并核对计划，再执行工程操作和检查。" TextWrapping="Wrap" Foreground="#758198" Margin="0,7,0,0"/>
+      <ProgressBar x:Name="BusyBar" Height="3" Margin="0,12,0,0" IsIndeterminate="True" Visibility="Collapsed" Foreground="#245BE3" Background="#EAF0FC"/>
+     </StackPanel>
+    </Border>
+    <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="12">
+     <TabControl x:Name="WorkTabs" Background="White" BorderThickness="0">
+      <TabItem Header="设计计划"><Grid><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="12,16,12,8">
+       <TextBlock x:Name="PlanRequirement" Text="计划将在此列出器件、目标值、连接与保留约束。" TextWrapping="Wrap" Foreground="#34435C" Margin="0,0,0,15"/>
+       <DataGrid x:Name="PartsGrid" MaxHeight="220" Margin="0,0,0,14"><DataGrid.Columns>
+        <DataGridTextColumn Header="位号" Binding="{Binding Reference}" Width="65"/>
+        <DataGridTextColumn Header="当前规格 / 料号" Binding="{Binding Current}" Width="180"/>
+        <DataGridTextColumn Header="目标规格 / 料号" Binding="{Binding Target}" Width="*"/>
+       </DataGrid.Columns></DataGrid>
+       <TextBox x:Name="PlanDetails" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="#F7F9FD" MinHeight="120" VerticalScrollBarVisibility="Auto"/>
+      </StackPanel></ScrollViewer><StackPanel Grid.Row="1" Margin="12,0,12,10">
+       <CheckBox x:Name="ApprovalBox" Content="我已核对目标、连接及需要保留的约束" Margin="0,12,0,10" IsEnabled="False"/>
+       <Button x:Name="ExecuteButton" Content="确认计划并生成工程" Style="{StaticResource Primary}" HorizontalAlignment="Left" IsEnabled="False"/>
+       <Button x:Name="ResumeButton" Content="继续上次生成" HorizontalAlignment="Left" Visibility="Collapsed" Margin="0,8,0,0"/>
+      </StackPanel></Grid></TabItem>
+      <TabItem Header="原理图"><Grid Background="#FAFBFD"><Image x:Name="SchematicImage" Stretch="Uniform" Margin="8"/></Grid></TabItem>
+      <TabItem Header="PCB"><Grid Background="#10151C"><Image x:Name="PcbImage" Stretch="Uniform" Margin="8"/></Grid></TabItem>
+      <TabItem Header="运行记录"><TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" FontFamily="Consolas, Microsoft YaHei UI" FontSize="11" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" BorderThickness="0" Margin="8"/></TabItem>
+     </TabControl>
+    </Border>
+    <Border Grid.Row="2" Background="White" CornerRadius="12" Padding="17,13" Margin="0,13,0,0">
+     <StackPanel>
+      <TextBlock x:Name="ResultSummary" Text="结果将包含实际工程、检查证据和制造资料。" Foreground="#53627A" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,11"/>
+      <WrapPanel><Button x:Name="LoadPlanButton" Content="打开计划" FontSize="11" Padding="11,7" Margin="0,0,7,0"/>
+       <Button x:Name="LoadButton" Content="打开已有设计" FontSize="11" Padding="11,7" Margin="0,0,7,0"/>
+       <Button x:Name="OpenEdaButton" Content="用嘉立创打开" FontSize="11" Padding="11,7" Margin="0,0,7,0" IsEnabled="False"/>
+       <Button x:Name="FolderButton" Content="打开运行记录" FontSize="11" Padding="11,7" IsEnabled="False"/>
+      </WrapPanel>
+     </StackPanel>
+    </Border>
+   </Grid>
+  </Grid>
+  <TextBlock x:Name="FooterText" Grid.Row="2" Text="嘉立创 EDA 自然语言硬件设计与复验 Agent · 开发预览版" Margin="25,4,0,0" FontSize="10" Foreground="#8C97A9"/>
+ </Grid>
+</Window>

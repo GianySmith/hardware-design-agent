@@ -10,6 +10,17 @@ const projectFolders = ['sch', 'pcb', 'panel'];
 class PageLookupTimeout extends Error {}
 
 export function runLceda(command: string, ...args: string[]): unknown {
+  if (process.env.EDA_AGENT_CANCEL_FILE && existsSync(process.env.EDA_AGENT_CANCEL_FILE) &&
+      !(command === 'session' && args[0] === 'close')) throw new Error('任务已停止，当前工程和进度已保留');
+  return executeLceda(command, args);
+}
+
+// Used only to cancel the caller's known job during cleanup after a stop request.
+export function cleanupLceda(command: string, ...args: string[]): unknown {
+  return executeLceda(command, args);
+}
+
+function executeLceda(command: string, args: string[]): unknown {
   const executable = process.env.LCEDA_CLI?.trim() || 'lceda-pro.exe';
   const proc = spawnSync(executable, [command, ...args], {
     encoding: 'utf8', windowsHide: true, timeout: 75000, maxBuffer: 16 * 1024 * 1024,

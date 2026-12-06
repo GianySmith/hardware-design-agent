@@ -1,0 +1,9 @@
+{
+  "observedAt": "2026-12-06T17:06:39.829Z",
+  "interaction": "Windows application buttons via computer-use",
+  "build": "preview-2",
+  "sourcePlanningRun": "2026-12-06T16-57-50-720Z-plan-bdedce",
+  "sourceExecutionRun": "2026-12-06T17-03-20-765Z-execute-f19068",
+  "status": "pass",
+  "scope": "RC generation through the standalone desktop UI; 4 components, 3 nets, 21 copper segments, reopened ERC/DRC and ratlines zero"
+}

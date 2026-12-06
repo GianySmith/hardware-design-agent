@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'nod
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { runLceda } from '../eda-acceptance/lceda.ts';
+import { runLceda, cleanupLceda } from '../eda-acceptance/lceda.ts';
 import { verifyRouting } from './verify-routing.ts';
 import type { Inspection } from './verify-routing.ts';
 import { parseCircuit, verifySchematic } from './circuit.ts';
@@ -41,6 +41,7 @@ const board = circuit ? { width: circuit.board.widthMm / 0.0254, height: circuit
 const evidence: Record<string, unknown> = { source: fixtures, run, startedAt: new Date().toISOString() };
 let session: string | undefined;
 let initialized = false;
+let activeJob: string | undefined;
 const inspectionCode = `
   await eda.pcb_Document.save();
   const copper=(await eda.pcb_PrimitiveLine.getAll()).filter(p=>[1,2].includes(p.getState_Layer()));
@@ -141,6 +142,7 @@ async function main() {
         classes:[{name:'signals',nets:${JSON.stringify(netNames)},width:10}]}});
   `) as { jobId: string };
   if (!job?.jobId) throw new Error('没有返回布线任务');
+  activeJob = job.jobId;
   evidence.job = job;
   save('routing-started.json', evidence);
   let completed = false;
@@ -159,6 +161,7 @@ async function main() {
     invoke('取消超时任务', `return await eda.pcb_Document.cancelAutoJob(${JSON.stringify(job.jobId)});`);
     throw new Error('布线超过等待上限，保留工程和任务证据');
   }
+  activeJob = undefined;
   }
   const inspection = invoke('检查布线和 DRC', inspectionCode) as Inspection;
   evidence.inspection = inspection;
@@ -228,6 +231,12 @@ main().catch(error => {
   process.exitCode = error instanceof VerificationFailure ? 2 : 1;
 }).finally(() => {
   if (session) {
+    if (activeJob) {
+      try { evidence.cleanup = cleanupLceda('invoke', '--session', session, '--ext-uuid', 'eda', '--code',
+        `return await eda.pcb_Document.cancelAutoJob(${JSON.stringify(activeJob)});`); }
+      catch (error) { evidence.cleanupError = error instanceof Error ? error.message : String(error); }
+      if (initialized) save('result.json', evidence);
+    }
     try { runLceda('session', 'close', '--session', session, '--destroy'); }
     catch (error) { console.error(error); process.exitCode = 1; }
   }

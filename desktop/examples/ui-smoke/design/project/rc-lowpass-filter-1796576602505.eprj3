@@ -1,0 +1,68 @@
+{
+  "name": "rc-lowpass-filter-1796576602505",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-07 01:03:25",
+  "updated_at": "2026-12-07 01:03:25",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "Generated from circuit definition",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "a7f01ac16ab3f7fc": {
+        "uuid": "a7f01ac16ab3f7fc",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "2e3ba467e3a595bc": {
+        "uuid": "2e3ba467e3a595bc",
+        "name": "Schematic1",
+        "board": "a7f01ac16ab3f7fc",
+        "source": "",
+        "version": "1796576629381",
+        "updateTime": 1796576629381
+      }
+    },
+    "sheets": {
+      "2a4edaed9fd6eae3": {
+        "uuid": "2a4edaed9fd6eae3",
+        "title": "P1",
+        "schematic_uuid": "2e3ba467e3a595bc",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796576629381",
+        "updateTime": 1796576629381
+      }
+    },
+    "pcbs": {
+      "15bf893fc9717861": {
+        "uuid": "15bf893fc9717861",
+        "title": "PCB1",
+        "board": "a7f01ac16ab3f7fc",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796576671920",
+        "updateTime": 1796576671920
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

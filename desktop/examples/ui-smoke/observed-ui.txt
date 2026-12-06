@@ -1,0 +1,60 @@
+Window: "硬件设计 Agent", App: HardwareDesignAgent.exe.
+	0 window (窗口) 硬件设计 Agent Secondary Actions: Raise
+		1 title bar (标题栏) (settable, string) Value: 硬件设计 Agent
+			2 menu bar (菜单栏) 系统 ID: MenuBar
+				3 menu item (菜单项) 系统
+			4 button (按钮) 最小化
+			5 button (按钮) 最大化
+			6 button (按钮) 关闭
+		7 text (文本) 电
+		8 text (文本) 硬件设计 Agent
+		9 text (文本) 可编辑工程 · 实际布线 · 可复核检查
+		10 button (按钮) 模型与环境 ID: SettingsButton
+			11 text (文本) 模型与环境
+		12 text (文本) 设计任务
+		13 combo box (组合框) ID: KindBox
+		14 button (按钮) 选择已有设计 ID: ChooseBaselineButton
+		15 text (文本) <workspace>/desktop\runs\workspace-1\runs\2026-12-06T17-03-20-765Z-execute-f19068\engineering\design ID: BaselineLabel
+		16 text (文本) 描述功能、器件、接口和尺寸
+		17 text field (编辑) (settable, string) Value: 生成一块无源 RC 低通滤波板。输入 P1 与输出 P2 均为 2.54 mm 双针插座，第 1 脚为信号，第 2 脚为公共地。输入信号经 1 kΩ 电阻 R1 接输出，输出经 100 nF 电容 C1 接地。电阻使用 C176465，电容使用 C168753，插座使用 C49661，均采用所给料号的直插封装。双层板，30 mm × 25 mm，所有器件顶层放置。连接器及其他器件的位置和朝向由你在板框内安排。请先查询实际器件和引脚，再生成连接定义与合理布局。运行后的电路和制造规则需由嘉立创检查。 ID: RequirementBox
+			18 scroll bar (滚动条) (disabled) Value: 0 ID: VerticalScrollBar
+			19 scroll bar (滚动条) (disabled) Value: 0 ID: HorizontalScrollBar
+		20 button (按钮) RC 示例需求 ID: ExampleButton
+			21 text (文本) RC 示例需求
+		22 button (按钮) 缺参数示例 ID: MissingButton
+			23 text (文本) 缺参数示例
+		24 button (按钮) 查看示例成品 ID: ViewExampleButton
+			25 text (文本) 查看示例成品
+		26 text (文本) 规划时会向所选模型服务发送需求及必要器件、连线信息。调用费用由你的模型账户承担。
+		27 button (按钮) 生成设计计划 ID: PlanButton
+			28 text (文本) 生成设计计划
+		29 button (按钮) (disabled) 停止任务并保留工程 ID: CancelButton
+			30 text (文本) (disabled) 停止任务并保留工程
+		31 text (文本) 模型凭据已配置，首次规划时验证服务 嘉立创 CLI 已响应 ID: EnvironmentText
+		32 text (文本) 本例检查通过 ID: StageTitle
+		33 text (文本) 可查看图纸、制造资料和逐项检查记录。 ID: StageText
+		34 progress bar (进度栏) ID: BusyBar
+		35 tab (选项卡) ID: WorkTabs
+			36 tab item (选项卡项) (selectable) 设计计划
+				37 text (文本) 设计计划
+			64 tab item (选项卡项) (selectable) 原理图
+				65 text (文本) 原理图
+			66 tab item (选项卡项) (selectable) PCB
+				67 text (文本) PCB
+				263 image (图像) ID: PcbImage
+			68 tab item (选项卡项) (selectable) 运行记录
+				69 text (文本) 运行记录
+		70 text (文本) 4 个器件 · 3 个网络 · 30 × 25 mm 双层板 ERC 错误 0，警告 0；PCB 飞线 0，DRC 违规 0 实际铜线 21 段；保存后关闭重开检查 pass ID: ResultSummary
+		71 button (按钮) 打开计划 ID: LoadPlanButton
+			72 text (文本) 打开计划
+		73 button (按钮) 打开已有设计 ID: LoadButton
+			74 text (文本) 打开已有设计
+		75 button (按钮) 用嘉立创打开 ID: OpenEdaButton
+			76 text (文本) 用嘉立创打开
+		77 button (按钮) 打开运行记录 ID: FolderButton
+			78 text (文本) 打开运行记录
+		79 text (文本) 嘉立创 EDA 自然语言硬件设计与复验 Agent · 开发预览版 ID: FooterText
+
+Document text: ```
+生成一块无源 RC 低通滤波板。输入 P1 与输出 P2 均为 2.54 mm 双针插座，第 1 脚为信号，第 2 脚为公共地。输入信号经 1 kΩ 电阻 R1 接输出，输出经 100 nF 电容 C1 接地。电阻使用 C176465，电容使用 C168753，插座使用 C49661，均采用所给料号的直插封装。双层板，30 mm × 25 mm，所有器件顶层放置。连接器及其他器件的位置和朝向由你在板框内安排。请先查询实际器件和引脚，再生成连接定义与合理布局。运行后的电路和制造规则需由嘉立创检查。
+```

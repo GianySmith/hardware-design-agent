@@ -4,4 +4,6 @@
 node_modules/
 *.approval.json
 eda-generation/runs/
+desktop/dist/
+desktop/runs/
 *.log

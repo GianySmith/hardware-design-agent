@@ -1,0 +1,62 @@
+[
+  {
+    "id": "6fbe7716-466e-424f-8262-958da25c9a36",
+    "model": "deepseek-flash",
+    "created": 1796576273,
+    "usage": {
+      "prompt_tokens": 962,
+      "completion_tokens": 116,
+      "total_tokens": 1078,
+      "prompt_tokens_details": {
+        "cached_tokens": 768
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 194
+    }
+  },
+  {
+    "id": "830b8ce6-3880-4833-8a59-5b7b8f6aefe0",
+    "model": "deepseek-flash",
+    "created": 1796576281,
+    "usage": {
+      "prompt_tokens": 2718,
+      "completion_tokens": 432,
+      "total_tokens": 3150,
+      "prompt_tokens_details": {
+        "cached_tokens": 1280
+      },
+      "prompt_cache_hit_tokens": 1280,
+      "prompt_cache_miss_tokens": 1438
+    }
+  },
+  {
+    "id": "34d99b5c-77ac-4deb-96d2-3effa4a18ced",
+    "model": "deepseek-flash",
+    "created": 1796576283,
+    "usage": {
+      "prompt_tokens": 3176,
+      "completion_tokens": 431,
+      "total_tokens": 3607,
+      "prompt_tokens_details": {
+        "cached_tokens": 2944
+      },
+      "prompt_cache_hit_tokens": 2944,
+      "prompt_cache_miss_tokens": 232
+    }
+  },
+  {
+    "id": "43e3cac4-3f65-4057-b997-c3bf62ad85b7",
+    "model": "deepseek-flash",
+    "created": 1796576284,
+    "usage": {
+      "prompt_tokens": 3627,
+      "completion_tokens": 471,
+      "total_tokens": 4098,
+      "prompt_tokens_details": {
+        "cached_tokens": 3456
+      },
+      "prompt_cache_hit_tokens": 3456,
+      "prompt_cache_miss_tokens": 171
+    }
+  }
+]
