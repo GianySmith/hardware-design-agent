@@ -1,0 +1,348 @@
+{
+  "source": "<workspace>/eda-cli-validation\\catalog-mismatch\\projects\\corrected\\",
+  "run": "<workspace>/eda-generation\\runs\\pcb-1796569096524",
+  "startedAt": "2026-12-06T14:58:16.524Z",
+  "schematic": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nP1\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\nHDR-F_2.54_1x2P\r\nDESCRIPTION\r\n\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nHDR-F_2.54_1x2P\r\nPCB Layer\r\nDefault\r\nSymbol\r\nHeader-Female-2.54_1x2\r\nDesignator\r\nP1\r\nName\r\n\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nManufacturer\r\n\r\nManufacturer Part\r\n\r\nSupplier\r\n\r\nSupplier Part\r\nC49661\r\nSupplier Footprint\r\n插件\r\nDescription\r\n\r\nUnique ID\r\ngge1\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP2\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\nHDR-F_2.54_1x2P\r\nDESCRIPTION\r\n\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nHDR-F_2.54_1x2P\r\nPCB Layer\r\nDefault\r\nSymbol\r\nHeader-Female-2.54_1x2\r\nDesignator\r\nP2\r\nName\r\n\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nManufacturer\r\n\r\nManufacturer Part\r\n\r\nSupplier\r\n\r\nSupplier Part\r\nC49661\r\nSupplier Footprint\r\n插件\r\nDescription\r\n\r\nUnique ID\r\ngge2\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP3\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\nHDR-F_2.54_1x2P\r\nDESCRIPTION\r\n\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nHDR-F_2.54_1x2P\r\nPCB Layer\r\nDefault\r\nSymbol\r\nHeader-Female-2.54_1x2\r\nDesignator\r\nP3\r\nSupplier Part\r\nC49661\r\nSupplier Footprint\r\n插件\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nDescription\r\n\r\nName\r\n\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nManufacturer\r\n\r\nManufacturer Part\r\n\r\nSupplier\r\n\r\nUnique ID\r\ngge3\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC2\r\nFOOTPRINT\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nPARTTYPE\r\nCT4-0805B103K500F1\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCT4-0805B103K500F1\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCT4-0805B103K500F1\r\nDesignator\r\nC2\r\nName\r\n100nF\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nManufacturer\r\nFH(风华)\r\nSupplier\r\nLCSC\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nJLCPCB Part Class\r\nExtended Part\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nPin Spacing\r\n2.54mm\r\nValue\r\n100nF\r\nUnique ID\r\ngge4\r\nManufacturer Part\r\nCT4-0805B104K500F1\r\nSupplier Part\r\nC168753\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html\r\nDescription\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\n3D Model Title\r\nCAP-TH-2P-L4.2-W3.8-H7.3-P2.54\r\n\r\n*\r\n]\r\n(\r\nSDA \r\nP1-1 HDR-F_2.54_1x2P-1 Input   \r\nP2-1 HDR-F_2.54_1x2P-1 Input   \r\n)\r\n(\r\nSCL \r\nP1-2 HDR-F_2.54_1x2P-2 Input   \r\nP2-2 HDR-F_2.54_1x2P-2 Input   \r\n)\r\n(\r\nVCC \r\nP3-1 HDR-F_2.54_1x2P-1 Input   \r\nC2-1 CT4-0805B103K500F1-1 Passive \r\n)\r\n(\r\nGND \r\nP3-2 HDR-F_2.54_1x2P-2 Input   \r\nC2-2 CT4-0805B103K500F1-2 Passive \r\n)\r\n",
+  "placement": [
+    {
+      "designator": "C2",
+      "x": 850,
+      "y": -700,
+      "rotation": 0
+    },
+    {
+      "designator": "P1",
+      "x": 200,
+      "y": -250,
+      "rotation": 0
+    },
+    {
+      "designator": "P2",
+      "x": 950,
+      "y": -250,
+      "rotation": 0
+    },
+    {
+      "designator": "P3",
+      "x": 200,
+      "y": -700,
+      "rotation": 0
+    }
+  ],
+  "job": {
+    "jobId": "fe-auto-mxbyvepq-gjdqt8"
+  },
+  "routing": {
+    "jobId": "fe-auto-mxbyvepq-gjdqt8",
+    "state": "completed",
+    "progress": 100,
+    "partial": false
+  },
+  "inspection": {
+    "copper": [
+      {
+        "id": "9b251026fa483e89",
+        "net": "GND",
+        "layer": 1
+      },
+      {
+        "id": "9c9f844a6d08df55",
+        "net": "GND",
+        "layer": 1
+      },
+      {
+        "id": "5f86fb3e8218dd45",
+        "net": "GND",
+        "layer": 1
+      },
+      {
+        "id": "a59707557a6b10f6",
+        "net": "GND",
+        "layer": 1
+      },
+      {
+        "id": "b9671b3b4aaf348e",
+        "net": "SCL",
+        "layer": 1
+      },
+      {
+        "id": "241b8a2d6a63c5d5",
+        "net": "SCL",
+        "layer": 1
+      },
+      {
+        "id": "21d77744f3bd985d",
+        "net": "SCL",
+        "layer": 1
+      },
+      {
+        "id": "633d0305b1f19cff",
+        "net": "SCL",
+        "layer": 1
+      },
+      {
+        "id": "7fe2d3e9218721ee",
+        "net": "SCL",
+        "layer": 1
+      },
+      {
+        "id": "209991de47428a6e",
+        "net": "SDA",
+        "layer": 1
+      },
+      {
+        "id": "8e8b6e2f0d1ca17b",
+        "net": "SDA",
+        "layer": 1
+      },
+      {
+        "id": "6555b186189f0015",
+        "net": "SDA",
+        "layer": 1
+      },
+      {
+        "id": "e7c1bd6bb0ae8634",
+        "net": "SDA",
+        "layer": 1
+      },
+      {
+        "id": "b16b9608e921ba59",
+        "net": "SDA",
+        "layer": 1
+      },
+      {
+        "id": "5ba91a303cf8dc86",
+        "net": "VCC",
+        "layer": 1
+      },
+      {
+        "id": "7ffde92be69cf787",
+        "net": "VCC",
+        "layer": 1
+      },
+      {
+        "id": "2094954c945ded57",
+        "net": "VCC",
+        "layer": 1
+      },
+      {
+        "id": "97dd7b362528b285",
+        "net": "VCC",
+        "layer": 1
+      }
+    ],
+    "viaCount": 0,
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "drc": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": [],
+      "checkedAt": 1796569133409,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 0
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 0
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ]
+    },
+    "netlist": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nC2\r\nFOOTPRINT\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nPARTTYPE\r\nCT4-0805B103K500F1\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nDesignator\r\nC2\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Part\r\nC168753\r\nManufacturer\r\nFH(风华)\r\nManufacturer Part\r\nCT4-0805B104K500F1\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nCAP-TH-2P-L4.2-W3.8-H7.3-P2.54\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nPin Spacing\r\n2.54mm\r\nName\r\n100nF\r\nDescription\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge4\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I13\r\nDevice\r\nCT4-0805B103K500F1\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP1\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\nHDR-F_2.54_1x2P\r\nDESCRIPTION\r\n\r\nComponent Kind\r\nStandard\r\nFootprint\r\nHDR-TH_2P-P2.54-V-F\r\nDesignator\r\nP1\r\nAdd into BOM\r\nyes\r\nSupplier Part\r\nC49661\r\nSupplier Footprint\r\n插件\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nDescription\r\n\r\nName\r\n\r\nUnique ID\r\ngge1\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I2\r\nManufacturer\r\n\r\nManufacturer Part\r\n\r\nSupplier\r\n\r\nDevice\r\nHDR-F_2.54_1x2P\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP2\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\nHDR-F_2.54_1x2P\r\nDESCRIPTION\r\n\r\nComponent Kind\r\nStandard\r\nFootprint\r\nHDR-TH_2P-P2.54-V-F\r\nDesignator\r\nP2\r\nAdd into BOM\r\nyes\r\nSupplier Part\r\nC49661\r\nSupplier Footprint\r\n插件\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nDescription\r\n\r\nName\r\n\r\nUnique ID\r\ngge2\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I3\r\nManufacturer\r\n\r\nManufacturer Part\r\n\r\nSupplier\r\n\r\nDevice\r\nHDR-F_2.54_1x2P\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP3\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\nHDR-F_2.54_1x2P\r\nDESCRIPTION\r\n\r\nComponent Kind\r\nStandard\r\nFootprint\r\nHDR-TH_2P-P2.54-V-F\r\nDesignator\r\nP3\r\nAdd into BOM\r\nyes\r\nSupplier Part\r\nC49661\r\nSupplier Footprint\r\n插件\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nDescription\r\n\r\nName\r\n\r\nUnique ID\r\ngge3\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I8\r\nManufacturer\r\n\r\nManufacturer Part\r\n\r\nSupplier\r\n\r\nDevice\r\nHDR-F_2.54_1x2P\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n(\r\nVCC \r\nC2-1 CT4-0805B103K500F1-1 Passive \r\nP3-1 HDR-F_2.54_1x2P-1 Passive \r\n)\r\n(\r\nGND \r\nC2-2 CT4-0805B103K500F1-2 Passive \r\nP3-2 HDR-F_2.54_1x2P-2 Passive \r\n)\r\n(\r\nSDA \r\nP1-1 HDR-F_2.54_1x2P-1 Passive \r\nP2-1 HDR-F_2.54_1x2P-1 Passive \r\n)\r\n(\r\nSCL \r\nP1-2 HDR-F_2.54_1x2P-2 Passive \r\nP2-2 HDR-F_2.54_1x2P-2 Passive \r\n)\r\n"
+  },
+  "verification": {
+    "status": "pass",
+    "sameNetlist": true,
+    "fullyConnected": true,
+    "drcPassed": true,
+    "hasCopper": true,
+    "networkCount": 4
+  },
+  "reopenedInspection": {
+    "copper": [
+      {
+        "id": "9b251026fa483e89",
+        "net": "GND",
+        "layer": 1
+      },
+      {
+        "id": "9c9f844a6d08df55",
+        "net": "GND",
+        "layer": 1
+      },
+      {
+        "id": "5f86fb3e8218dd45",
+        "net": "GND",
+        "layer": 1
+      },
+      {
+        "id": "a59707557a6b10f6",
+        "net": "GND",
+        "layer": 1
+      },
+      {
+        "id": "b9671b3b4aaf348e",
+        "net": "SCL",
+        "layer": 1
+      },
+      {
+        "id": "241b8a2d6a63c5d5",
+        "net": "SCL",
+        "layer": 1
+      },
+      {
+        "id": "21d77744f3bd985d",
+        "net": "SCL",
+        "layer": 1
+      },
+      {
+        "id": "633d0305b1f19cff",
+        "net": "SCL",
+        "layer": 1
+      },
+      {
+        "id": "7fe2d3e9218721ee",
+        "net": "SCL",
+        "layer": 1
+      },
+      {
+        "id": "209991de47428a6e",
+        "net": "SDA",
+        "layer": 1
+      },
+      {
+        "id": "8e8b6e2f0d1ca17b",
+        "net": "SDA",
+        "layer": 1
+      },
+      {
+        "id": "6555b186189f0015",
+        "net": "SDA",
+        "layer": 1
+      },
+      {
+        "id": "e7c1bd6bb0ae8634",
+        "net": "SDA",
+        "layer": 1
+      },
+      {
+        "id": "b16b9608e921ba59",
+        "net": "SDA",
+        "layer": 1
+      },
+      {
+        "id": "5ba91a303cf8dc86",
+        "net": "VCC",
+        "layer": 1
+      },
+      {
+        "id": "7ffde92be69cf787",
+        "net": "VCC",
+        "layer": 1
+      },
+      {
+        "id": "2094954c945ded57",
+        "net": "VCC",
+        "layer": 1
+      },
+      {
+        "id": "97dd7b362528b285",
+        "net": "VCC",
+        "layer": 1
+      }
+    ],
+    "viaCount": 0,
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "drc": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": [],
+      "checkedAt": 1796569155363,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 0
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 0
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ]
+    },
+    "netlist": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nC2\r\nFOOTPRINT\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nPARTTYPE\r\nCT4-0805B103K500F1\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nCAP-TH_L4.2-W3.8-P2.54-D0.5\r\nDesignator\r\nC2\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Part\r\nC168753\r\nManufacturer\r\nFH(风华)\r\nManufacturer Part\r\nCT4-0805B104K500F1\r\nSupplier Footprint\r\n插件,P=2.54mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nCAP-TH-2P-L4.2-W3.8-H7.3-P2.54\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nPin Spacing\r\n2.54mm\r\nName\r\n100nF\r\nDescription\r\n容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge4\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I13\r\nDevice\r\nCT4-0805B103K500F1\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP1\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\nHDR-F_2.54_1x2P\r\nDESCRIPTION\r\n\r\nComponent Kind\r\nStandard\r\nFootprint\r\nHDR-TH_2P-P2.54-V-F\r\nDesignator\r\nP1\r\nAdd into BOM\r\nyes\r\nSupplier Part\r\nC49661\r\nSupplier Footprint\r\n插件\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nDescription\r\n\r\nName\r\n\r\nUnique ID\r\ngge1\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I2\r\nManufacturer\r\n\r\nManufacturer Part\r\n\r\nSupplier\r\n\r\nDevice\r\nHDR-F_2.54_1x2P\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP2\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\nHDR-F_2.54_1x2P\r\nDESCRIPTION\r\n\r\nComponent Kind\r\nStandard\r\nFootprint\r\nHDR-TH_2P-P2.54-V-F\r\nDesignator\r\nP2\r\nAdd into BOM\r\nyes\r\nSupplier Part\r\nC49661\r\nSupplier Footprint\r\n插件\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nDescription\r\n\r\nName\r\n\r\nUnique ID\r\ngge2\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I3\r\nManufacturer\r\n\r\nManufacturer Part\r\n\r\nSupplier\r\n\r\nDevice\r\nHDR-F_2.54_1x2P\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nP3\r\nFOOTPRINT\r\nHDR-TH_2P-P2.54-V-F\r\nPARTTYPE\r\nHDR-F_2.54_1x2P\r\nDESCRIPTION\r\n\r\nComponent Kind\r\nStandard\r\nFootprint\r\nHDR-TH_2P-P2.54-V-F\r\nDesignator\r\nP3\r\nAdd into BOM\r\nyes\r\nSupplier Part\r\nC49661\r\nSupplier Footprint\r\n插件\r\n3D Model Title\r\nHDR-TH_2P-P2.54-F-LI-1X2P\r\nDescription\r\n\r\nName\r\n\r\nUnique ID\r\ngge3\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I8\r\nManufacturer\r\n\r\nManufacturer Part\r\n\r\nSupplier\r\n\r\nDevice\r\nHDR-F_2.54_1x2P\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n(\r\nVCC \r\nC2-1 CT4-0805B103K500F1-1 Passive \r\nP3-1 HDR-F_2.54_1x2P-1 Passive \r\n)\r\n(\r\nGND \r\nC2-2 CT4-0805B103K500F1-2 Passive \r\nP3-2 HDR-F_2.54_1x2P-2 Passive \r\n)\r\n(\r\nSDA \r\nP1-1 HDR-F_2.54_1x2P-1 Passive \r\nP2-1 HDR-F_2.54_1x2P-1 Passive \r\n)\r\n(\r\nSCL \r\nP1-2 HDR-F_2.54_1x2P-2 Passive \r\nP2-2 HDR-F_2.54_1x2P-2 Passive \r\n)\r\n"
+  },
+  "reopenedVerification": {
+    "status": "pass",
+    "sameNetlist": true,
+    "fullyConnected": true,
+    "drcPassed": true,
+    "hasCopper": true,
+    "networkCount": 4
+  },
+  "status": "pass",
+  "artifacts": [
+    "gerber.zip",
+    "pcb.png",
+    "bom.tsv"
+  ],
+  "finishedAt": "2026-12-06T14:59:19.360Z"
+}

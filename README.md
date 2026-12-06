@@ -5,6 +5,7 @@
 - [立项目标与当前进度](eda-acceptance/立项目标.md)
 - [现有验收模块与运行方法](eda-acceptance/README.md)
 - [现有验收案例](eda-acceptance/验收表.md)
+- [PCB 布线首轮实测与运行方法](eda-generation/README.md)
 
 本地 Git 记录从本次迭代开始建立。首次提交包含此前在本工作区开发的验收原型与示例，其开发过程以已有实际材料说明。后续提交记录本次真实改动时间。
 

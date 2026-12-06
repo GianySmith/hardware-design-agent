@@ -9,7 +9,7 @@ const projectFolders = ['sch', 'pcb', 'panel'];
 
 class PageLookupTimeout extends Error {}
 
-function runLceda(command: string, ...args: string[]): unknown {
+export function runLceda(command: string, ...args: string[]): unknown {
   const executable = process.env.LCEDA_CLI?.trim() || 'lceda-pro.exe';
   const proc = spawnSync(executable, [command, ...args], {
     encoding: 'utf8', windowsHide: true, timeout: 75000, maxBuffer: 16 * 1024 * 1024,

@@ -1,0 +1,182 @@
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runLceda } from '../eda-acceptance/lceda.ts';
+import { verifyRouting } from './verify-routing.ts';
+import type { Inspection } from './verify-routing.ts';
+
+const fixtures = fileURLToPath(new URL('../eda-cli-validation/catalog-mismatch/projects/corrected/', import.meta.url));
+const run = resolve(process.argv[2] ?? fileURLToPath(new URL('./runs/pcb-' + Date.now(), import.meta.url)));
+const sourceFile = 'i2c-acceptance-1796449335781.eprj3';
+const placement = {
+  P1: { x: 200, y: -250, rotation: 0 },
+  P2: { x: 950, y: -250, rotation: 0 },
+  P3: { x: 200, y: -700, rotation: 0 },
+  C2: { x: 850, y: -700, rotation: 0 },
+};
+const evidence: Record<string, unknown> = { source: fixtures, run, startedAt: new Date().toISOString() };
+let session: string | undefined;
+let initialized = false;
+const inspectionCode = `
+  await eda.pcb_Document.save();
+  const copper=(await eda.pcb_PrimitiveLine.getAll()).filter(p=>[1,2].includes(p.getState_Layer()));
+  const vias=await eda.pcb_PrimitiveVia.getAll();
+  const ratlines=await eda.pcb_Document.getRatlines({limit:200});
+  const drc=await eda.pcb_Drc.checkDetailed({includeGroups:true});
+  const f=await eda.pcb_ManufactureData.getNetlistFile('pcb','Protel2');
+  if(!f)throw Error('PCB 网表导出失败');
+  return {copper:copper.map(p=>({id:p.getState_PrimitiveId(),net:p.getState_Net(),layer:p.getState_Layer()})),
+    viaCount:vias.length,ratlines,drc,netlist:await f.text()};
+`;
+
+function save(name: string, value: unknown) {
+  writeFileSync(join(run, name), JSON.stringify(value, null, 2) + '\n', 'utf8');
+}
+
+function invoke(step: string, code: string) {
+  process.stdout.write(step + '\n');
+  return runLceda('invoke', '--session', session!, '--ext-uuid', 'eda', '--code', code);
+}
+
+async function main() {
+  mkdirSync(dirname(run), { recursive: true });
+  mkdirSync(run, { recursive: false });
+  initialized = true;
+  cpSync(fixtures, join(run, 'project'), { recursive: true, errorOnExist: true, force: false });
+  const opened = runLceda('open', '--path', join(run, 'project', sourceFile).replaceAll('\\', '/'),
+    '--headless', 'true') as { sessionId: string };
+  session = opened.sessionId;
+  if (!session) throw new Error('EDA 没有返回会话');
+  const project = invoke('等待工程加载', `
+    for (let i = 0; i < 40; i++) {
+      const info = await eda.dmt_Project.getCurrentProjectInfo();
+      if(info?.data?.[0]?.pcb?.uuid) return info;
+      await new Promise(r=>setTimeout(r,500));
+    }
+    throw Error('工程未加载 PCB');
+  `) as { data: { pcb: { uuid: string }; schematic: { uuid: string } }[] };
+  save('project-info.json', project);
+  const pcb = project.data[0].pcb.uuid;
+  const schematic = project.data[0].schematic.uuid;
+  const page = invoke('读取原理图', 'return (await eda.dmt_Schematic.getAllSchematicPagesInfo())[0];') as { uuid: string };
+  invoke('激活原理图', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(page.uuid)});`);
+  evidence.schematic = invoke('导出原理图网表', `
+    const f=await eda.sch_ManufactureData.getNetlistFile('source','Protel2');
+    if(!f)throw Error('网表导出失败');
+    return await f.text();
+  `);
+  invoke('激活 PCB', `
+    const tab=await eda.dmt_EditorControl.openDocument(${JSON.stringify(pcb)});
+    await eda.dmt_EditorControl.waitForDocumentReady(tab);
+    return tab;
+  `);
+  const imported = invoke('从原理图导入器件与网络',
+    `return await eda.pcb_Document.importChanges(${JSON.stringify(schematic)},true);`);
+  if (imported !== true) throw new Error('原理图导入 PCB 失败');
+  evidence.placement = invoke('设置板框与器件布局', `
+    // PCB document coordinates use mil. The outline is 30.48 by 25.4 mm.
+    const polygon=eda.pcb_MathPolygon.createPolygon([0,0,'L',1200,0,1200,-1000,0,-1000,0,0]);
+    await eda.pcb_PrimitivePolyline.create('',11,polygon,1,false);
+    const components=await eda.pcb_PrimitiveComponent.getAll();
+    const positions=${JSON.stringify(placement)};
+    if(components.length!==Object.keys(positions).length)throw Error('导入器件数与布局不一致 '+components.length);
+    for(const component of components){
+      const ref=component.getState_Designator();
+      if(!positions[ref])throw Error('未知位号 '+ref);
+      await eda.pcb_PrimitiveComponent.modify(component,positions[ref]);
+    }
+    await eda.pcb_Document.save();
+    return (await eda.pcb_PrimitiveComponent.getAll()).map(p=>({
+      designator:p.getState_Designator(), x:p.getState_X(), y:p.getState_Y(), rotation:p.getState_Rotation()
+    }));
+  `);
+  const job = invoke('启动嘉立创自动布线', `
+    return await eda.pcb_Document.startAutoRouting({optimization:2,
+      engineConfig:{layers:[{id:1,dir:'H'},{id:2,dir:'V'}],
+        classes:[{name:'signals',nets:['SDA','SCL','VCC','GND'],width:10}]}});
+  `) as { jobId: string };
+  if (!job?.jobId) throw new Error('没有返回布线任务');
+  evidence.job = job;
+  save('routing-started.json', evidence);
+  let completed = false;
+  for (let attempt = 0; attempt < 180; attempt++) {
+    const status = invoke('查询布线进度', `return await eda.pcb_Document.getAutoJobStatus(${JSON.stringify(job.jobId)});`) as {
+      state: string; progress?: number;
+    };
+    if (!status) throw new Error('布线任务不存在');
+    evidence.routing = status;
+    save('result.json', evidence);
+    if (status.state === 'completed') { completed = true; break; }
+    if (status.state === 'failed' || status.state === 'canceled') throw new Error('布线结束状态 '+JSON.stringify(status));
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+  if (!completed) {
+    invoke('取消超时任务', `return await eda.pcb_Document.cancelAutoJob(${JSON.stringify(job.jobId)});`);
+    throw new Error('布线超过等待上限，保留工程和任务证据');
+  }
+  const inspection = invoke('检查布线和 DRC', inspectionCode) as Inspection;
+  evidence.inspection = inspection;
+  evidence.verification = verifyRouting(evidence.schematic as string, inspection);
+  save('result.json', evidence);
+  runLceda('session', 'close', '--session', session, '--destroy');
+  session = undefined;
+  const reopened = runLceda('open', '--path', join(run, 'project', sourceFile).replaceAll('\\', '/'),
+    '--headless', 'true') as { sessionId: string };
+  session = reopened.sessionId;
+  if (!session) throw new Error('重新打开没有返回会话');
+  invoke('重新加载并激活 PCB', `
+    let project;
+    for(let i=0;i<40;i++){
+      project=await eda.dmt_Project.getCurrentProjectInfo();
+      if(project?.data?.[0]?.pcb?.uuid)break;
+      await new Promise(r=>setTimeout(r,500));
+    }
+    if(!project?.data?.[0]?.pcb?.uuid)throw Error('重新加载工程失败');
+    const tab=await eda.dmt_EditorControl.openDocument(project.data[0].pcb.uuid);
+    await eda.dmt_EditorControl.waitForDocumentReady(tab);
+    return tab;
+  `);
+  const persisted = invoke('重新打开后核对铜线、网表和 DRC', inspectionCode) as Inspection;
+  evidence.reopenedInspection = persisted;
+  const verified = verifyRouting(evidence.schematic as string, persisted);
+  evidence.reopenedVerification = verified;
+  evidence.status = (evidence.verification as { status: string }).status === 'pass' && verified.status === 'pass' ? 'pass' : 'fail';
+  if (evidence.status === 'pass') {
+    const artifacts = invoke('导出制造资料和 PCB 预览', `
+      async function encoded(file){
+        if(!file)throw Error('导出文件为空');
+        const bytes=new Uint8Array(await file.arrayBuffer());
+        const chunks=[];
+        for(let offset=0;offset<bytes.length;offset+=8192)
+          chunks.push(String.fromCharCode(...bytes.subarray(offset,offset+8192)));
+        return btoa(chunks.join(''));
+      }
+      const gerber=await eda.pcb_ManufactureData.getGerberFile('pcb-smoke');
+      const bom=await eda.pcb_ManufactureData.getBomFile('BOM','csv');
+      await eda.pcb_Document.zoomToBoardOutline();
+      const image=await eda.dmt_EditorControl.getCurrentRenderedAreaImage();
+      return {gerber:await encoded(gerber),bom:await bom.text(),image:await encoded(image)};
+    `) as { gerber: string; bom: string; image: string };
+    writeFileSync(join(run, 'gerber.zip'), Buffer.from(artifacts.gerber, 'base64'));
+    writeFileSync(join(run, 'pcb.png'), Buffer.from(artifacts.image, 'base64'));
+    writeFileSync(join(run, 'bom.tsv'), artifacts.bom, 'utf8');
+    evidence.artifacts = ['gerber.zip', 'pcb.png', 'bom.tsv'];
+  }
+  evidence.finishedAt = new Date().toISOString();
+  save('result.json', evidence);
+  process.exitCode = evidence.status === 'pass' ? 0 : 2;
+  process.stdout.write('结果已保存 '+join(run, 'result.json')+'\n');
+}
+
+main().catch(error => {
+  evidence.error = error instanceof Error ? error.message : String(error);
+  evidence.status = 'error';
+  if (initialized) save('result.json', evidence);
+  console.error(evidence.error);
+  process.exitCode = 1;
+}).finally(() => {
+  if (session) {
+    try { runLceda('session', 'close', '--session', session, '--destroy'); }
+    catch (error) { console.error(error); process.exitCode = 1; }
+  }
+});

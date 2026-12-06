@@ -46,7 +46,7 @@ function readBom(text: string) {
   return materials;
 }
 
-function readNetlist(text: string) {
+export function readNetlist(text: string) {
   const [header, ...lines] = text.replace(/^\uFEFF/, '').split(/\r?\n/);
   if (header.trim() !== 'PROTEL NETLIST 2.0') throw new Error('需要 Protel2 网表');
 
