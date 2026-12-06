@@ -1,0 +1,188 @@
+{
+  "source": "<workspace>/eda-generation\\examples\\rc-generated",
+  "startedAt": "2026-12-06T16:14:35.328Z",
+  "request": {
+    "requirement": "在已经布线的 RC 滤波板上，将 R1 从 1kΩ（C176465）替换为 20kΩ（C58594）。保持电容、接口、原连接、原理图位置、PCB 布局、板框和已有铜线不变，核对新 BOM，并按理想空载 RC 模型计算改版前后的截止频率。",
+    "replacements": [
+      {
+        "ref": "R1",
+        "lcsc": "C58594",
+        "expectedValue": "20kΩ"
+      }
+    ],
+    "rcLowPass": {
+      "resistor": "R1",
+      "capacitor": "C1",
+      "input": "P1.1",
+      "output": "P2.1",
+      "ground": "P1.2"
+    }
+  },
+  "locks": [
+    "schematic identities and pin geometry",
+    "connectivity",
+    "PCB component identities and placement",
+    "copper",
+    "vias",
+    "outline"
+  ],
+  "currentStep": "replace R1",
+  "schematicPreservation": {
+    "status": "pass",
+    "problems": []
+  },
+  "netlistVerification": {
+    "status": "pass",
+    "expectedNetworks": 3,
+    "actualNetworks": 3
+  },
+  "erc": [],
+  "bomVerification": {
+    "status": "pass"
+  },
+  "metrics": {
+    "before": {
+      "status": "calculated",
+      "resistanceOhms": 1000,
+      "capacitanceFarads": 1.0000000000000001e-7,
+      "nominalHz": 1591.5494309189535,
+      "toleranceOnlyRangeHz": {
+        "minimum": 1377.964875254505,
+        "maximum": 1861.4613227122263
+      },
+      "assumptions": [
+        "理想电压源，源阻抗为零",
+        "输出空载，负载阻抗视为无穷大",
+        "忽略寄生参数、温度、电压偏置及频率特性；区间仅包含器件标称公差",
+        "计算结果未经过电路仿真或实物频响测量"
+      ],
+      "evidence": [
+        {
+          "ref": "R1",
+          "material": {
+            "supplier": "LCSC",
+            "supplierPart": "C176465",
+            "manufacturerPart": "MFR-25JT-52-1K",
+            "footprint": "RES-TH_BD2.2-L6.5-P10.50-D0.6",
+            "displayedValue": "1kΩ"
+          },
+          "specification": {
+            "ref": "R1",
+            "lcsc": "C176465",
+            "value": "1kΩ",
+            "tolerance": "±5%",
+            "manufacturerPart": "MFR-25JT-52-1K",
+            "footprint": "RES-TH_BD2.2-L6.5-P10.50-D0.6"
+          },
+          "value": 1000,
+          "consistent": true
+        },
+        {
+          "ref": "C1",
+          "material": {
+            "supplier": "LCSC",
+            "supplierPart": "C168753",
+            "manufacturerPart": "CT4-0805B104K500F1",
+            "footprint": "CAP-TH_L4.2-W3.8-P2.54-D0.5",
+            "displayedValue": "100nF"
+          },
+          "specification": {
+            "ref": "C1",
+            "lcsc": "C168753",
+            "value": "100nF",
+            "tolerance": "±10%",
+            "manufacturerPart": "CT4-0805B104K500F1",
+            "footprint": "CAP-TH_L4.2-W3.8-P2.54-D0.5"
+          },
+          "value": 1.0000000000000001e-7,
+          "consistent": true
+        }
+      ]
+    },
+    "after": {
+      "status": "calculated",
+      "resistanceOhms": 20000,
+      "capacitanceFarads": 1.0000000000000001e-7,
+      "nominalHz": 79.57747154594766,
+      "toleranceOnlyRangeHz": {
+        "minimum": 71.62688708006088,
+        "maximum": 89.31253821094013
+      },
+      "assumptions": [
+        "理想电压源，源阻抗为零",
+        "输出空载，负载阻抗视为无穷大",
+        "忽略寄生参数、温度、电压偏置及频率特性；区间仅包含器件标称公差",
+        "计算结果未经过电路仿真或实物频响测量"
+      ],
+      "evidence": [
+        {
+          "ref": "R1",
+          "material": {
+            "supplier": "LCSC",
+            "supplierPart": "C58594",
+            "manufacturerPart": "MFR0W4F2002A50",
+            "footprint": "RES-TH_BD2.2-L6.5-P10.50-D0.6",
+            "displayedValue": "20kΩ"
+          },
+          "specification": {
+            "ref": "R1",
+            "lcsc": "C58594",
+            "value": "20kΩ",
+            "tolerance": "±1%",
+            "manufacturerPart": "MFR0W4F2002A50",
+            "footprint": "RES-TH_BD2.2-L6.5-P10.50-D0.6"
+          },
+          "value": 20000,
+          "consistent": true
+        },
+        {
+          "ref": "C1",
+          "material": {
+            "supplier": "LCSC",
+            "supplierPart": "C168753",
+            "manufacturerPart": "CT4-0805B104K500F1",
+            "footprint": "CAP-TH_L4.2-W3.8-P2.54-D0.5",
+            "displayedValue": "100nF"
+          },
+          "specification": {
+            "ref": "C1",
+            "lcsc": "C168753",
+            "value": "100nF",
+            "tolerance": "±10%",
+            "manufacturerPart": "CT4-0805B104K500F1",
+            "footprint": "CAP-TH_L4.2-W3.8-P2.54-D0.5"
+          },
+          "value": 1.0000000000000001e-7,
+          "consistent": true
+        }
+      ]
+    }
+  },
+  "routingExitCode": 0,
+  "pcbPreservation": {
+    "status": "pass",
+    "sufficientEvidence": true,
+    "preserved": {
+      "components": true,
+      "copper": true,
+      "vias": true,
+      "outlines": true
+    },
+    "recreatedComponents": [
+      {
+        "ref": "R1",
+        "uid": "gge2",
+        "beforeId": "2ebff874b5747d41",
+        "afterId": "61ffe0e85cfd10ed"
+      }
+    ],
+    "copperCount": 21,
+    "viaCount": 0
+  },
+  "pcbBomVerification": {
+    "status": "pass"
+  },
+  "status": "pass",
+  "finalProject": "<workspace>/eda-generation\\runs\\revision-1796573675326\\pcb\\project",
+  "finishedAt": "2026-12-06T16:16:02.021Z"
+}

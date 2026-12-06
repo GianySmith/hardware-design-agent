@@ -26,7 +26,7 @@ export type Design = {
 
 export type DesignExports = { snapshot: unknown; bom: string; netlist: string };
 
-function readBom(text: string) {
+export function readBom(text: string) {
   const [header, ...rows] = text.replace(/^\uFEFF/, '').replace(/(?:\r?\n)+$/, '')
     .split(/\r?\n/).map(line => line.split('\t'));
   const columns = ['Designator', 'Supplier', 'Supplier Part', 'Manufacturer Part', 'Footprint', 'Value'];

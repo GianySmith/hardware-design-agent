@@ -44,6 +44,34 @@ RC 案例的原文要求输入和输出双针插座、1 kΩ 电阻、100 nF 电�
 node eda-generation/plan-cli.ts eda-generation/examples/incomplete-filter.txt eda-generation/runs/my-incomplete-plan
 ```
 
+## 在已布线工程上增量换料
+
+目前支持明确指定料号和值的器件替换，并锁定原连接、原理图引脚几何、PCB 布局、板框和已有铜线。本阶段的改版请求是可核对的 JSON；自然语言修改需求到请求的模型转换、需要重新连接或重新布线的改版仍待实现。
+
+```powershell
+node eda-generation/revise-cli.ts eda-generation/examples/rc-generated eda-generation/examples/rc-revision.json eda-generation/runs/my-rc-revision
+```
+
+此命令读取基准的 circuit.json 与 project，在新输出目录复制工程，通过正式器件库替换 R1，再同步 PCB。原基准工程保留。退出码 0 为本例通过，2 为检查失败，3 为待确认，1 为运行错误；停止时保留当前草稿及证据。输出中的 pcb/project 是本次最终工程，pcb/result.json 是关闭重开后的连接与 DRC 证据。
+
+真实案例把 R1 从 C176465（1 kΩ）换为 C58594（20 kΩ），C1 仍为 100 nF。原理图身份及引脚几何通过，21 段铜线的 ID、端点、线宽和网络全部保留，位置、板框及过孔集合通过，重开后飞线及 DRC 违规均为 0。嘉立创导入换料时重建了 R1 的 PCB 图元，其唯一 ID `gge2` 保持不变；仅获准换料的器件允许凭唯一 ID 确认身份，报告记录新旧图元 ID。其他器件和全部铜线仍要求图元 ID 与几何一致。
+
+按实际导出的 BOM 和独立器件库规格核算，理想空载 RC 截止频率从 1591.55 Hz 变为 79.58 Hz。新电阻公差 ±1%、电容公差 ±10% 时，仅考虑标称公差的范围约为 71.63–89.31 Hz。假设零源阻抗、无限负载阻抗并忽略寄生、温度及电压偏置；这是计算，未做仿真或实物测量。
+
+固化案例把最终 PCB 工程放在根 project，便于后续作为基准；原始运行目录结构与路径保留在记录中。 [改版请求](examples/rc-revision.json) · [改版结果](examples/rc-revised/result.json) · [PCB 复验](examples/rc-revised/pcb/result.json) · [新 BOM](examples/rc-revised/pcb/bom.tsv) · [制造文件](examples/rc-revised/pcb/gerber.zip)
+
+![改版原理图，R1 已为 20kΩ](examples/rc-revised/schematic.png)
+
+## 三组主流程案例
+
+| 案例 | 运行入口 | 预期结果 |
+| --- | --- | --- |
+| 从需求新建 RC 板 | plan-cli.ts + generate-cli.ts，见上文 | 规划待核对后生成可编辑工程，网表、ERC 和 PCB 复验通过，导出制造文件 |
+| 已布线 RC 板增量换料 | revise-cli.ts，见上文 | R1 与 BOM 更新为 20kΩ / C58594，保留布局和 21 段铜线，重开后连接及 DRC 通过 |
+| 缺失关键参数 | plan-cli.ts + incomplete-filter.txt，见上文 | 退出码 3，返回具体问题，无可执行 circuit.json，不继续生成工程 |
+
+模型规划结果可能随服务版本变化。真实模型记录与程序检查分别留存；最终提交时仍需以同一作品版本重跑统一案例。
+
 ## 运行
 
 使用 Node.js 24 和支持 CLI 的嘉立创 EDA 专业版。已在 V4.1.117 实测。从项目根目录运行。

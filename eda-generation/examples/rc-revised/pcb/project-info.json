@@ -1,0 +1,39 @@
+{
+  "itemType": "Project",
+  "uuid": "5c450bc6b636460aed0433aa57d6959a3a86c2083f5e28e8f69973a954869343",
+  "friendlyName": "rc-lowpass-filter-1796572408454",
+  "name": "/rc-lowpass-filter-1796572408454",
+  "teamUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "description": "Generated from circuit definition",
+  "data": [
+    {
+      "itemType": "Board",
+      "name": "Board1",
+      "schematic": {
+        "itemType": "Schematic",
+        "uuid": "c249a86fa34de5c1",
+        "name": "Schematic1",
+        "page": [
+          {
+            "itemType": "Schematic Page",
+            "uuid": "34a583b7d1c9bf15",
+            "name": "P1",
+            "parentSchematicUuid": "c249a86fa34de5c1",
+            "showTitleBlock": true,
+            "titleBlockData": {}
+          }
+        ],
+        "parentProjectUuid": "5c450bc6b636460aed0433aa57d6959a3a86c2083f5e28e8f69973a954869343",
+        "parentBoardName": "Board1"
+      },
+      "pcb": {
+        "itemType": "PCB",
+        "name": "PCB1",
+        "uuid": "73bc71718365096d",
+        "parentBoardName": "Board1",
+        "parentProjectUuid": "5c450bc6b636460aed0433aa57d6959a3a86c2083f5e28e8f69973a954869343"
+      },
+      "parentProjectUuid": "5c450bc6b636460aed0433aa57d6959a3a86c2083f5e28e8f69973a954869343"
+    }
+  ]
+}

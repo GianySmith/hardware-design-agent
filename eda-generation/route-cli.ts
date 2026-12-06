@@ -7,9 +7,17 @@ import { verifyRouting } from './verify-routing.ts';
 import type { Inspection } from './verify-routing.ts';
 import { parseCircuit, verifySchematic } from './circuit.ts';
 import { readNetlist } from '../eda-acceptance/exports.ts';
+import { pcbSnapshotCode, verifyLockedPlacement, verifyPreservation } from './pcb-preservation.ts';
+import type { PcbSnapshot } from './pcb-preservation.ts';
+
+class VerificationFailure extends Error {}
 
 const { values, positionals } = parseArgs({ allowPositionals: true,
-  options: { source: { type: 'string' }, circuit: { type: 'string' } } });
+  options: { source: { type: 'string' }, circuit: { type: 'string' }, preserve: { type: 'boolean' }, 'replace-refs': { type: 'string' } } });
+if (values.preserve && !values.circuit) throw Error('保留模式须提供电路定义');
+const replacementRefs = values['replace-refs']?.split(',') ?? [];
+if (replacementRefs.length && (!values.preserve || replacementRefs.some(ref => !/^[A-Z]+[0-9]+$/.test(ref))))
+  throw Error('获准重建的位号须用于保留模式，且为有效位号列表');
 if (positionals.length > 1) throw Error('只可指定一个输出目录');
 const fixtures = values.source ? resolve(values.source)
   : fileURLToPath(new URL('../eda-cli-validation/catalog-mismatch/projects/corrected/', import.meta.url));
@@ -18,6 +26,7 @@ if (indices.length !== 1) throw Error('源工程目录应有且仅有一个 .epr
 const sourceFile = indices[0];
 const circuit = values.circuit ? parseCircuit(JSON.parse(readFileSync(resolve(values.circuit), 'utf8'))) : undefined;
 if (circuit?.questions.length) throw Error('电路定义还有待确认问题');
+if (replacementRefs.some(ref => !circuit?.components.some(part => part.ref === ref))) throw Error('获准重建的位号不在电路定义中');
 const run = resolve(positionals[0] ?? fileURLToPath(new URL('./runs/pcb-' + Date.now(), import.meta.url)));
 const placement = circuit ? Object.fromEntries(circuit.components.map(component => [component.ref, {
   x: component.pcb.xMm / 0.0254, y: -component.pcb.yMm / 0.0254, rotation: component.pcb.rotation,
@@ -83,7 +92,7 @@ async function main() {
   if (circuit) {
     const verification = verifySchematic(circuit, evidence.schematic as string);
     evidence.designVerification = verification;
-    if (verification.status !== 'pass') throw Error('源工程网表与需求定义不同');
+    if (verification.status !== 'pass') throw new VerificationFailure('源工程网表与需求定义不同');
   }
   const netNames = readNetlist(evidence.schematic as string).map(net => net.name);
   invoke('激活 PCB', `
@@ -91,10 +100,16 @@ async function main() {
     await eda.dmt_EditorControl.waitForDocumentReady(tab);
     return tab;
   `);
+  const before = values.preserve ? invoke('记录原 PCB 图元与几何', pcbSnapshotCode) as PcbSnapshot : undefined;
+  if (before) {
+    save('pcb-before.json', before);
+    if (!verifyLockedPlacement(circuit!, before)) throw new VerificationFailure('现有 PCB 布局与锁定计划不符');
+    if (!before.copper.length || !before.outlines.length) throw new VerificationFailure('保留模式要求已有铜线和板框');
+  }
   const imported = invoke('从原理图导入器件与网络',
     `return await eda.pcb_Document.importChanges(${JSON.stringify(schematic)},true);`);
   if (imported !== true) throw new Error('原理图导入 PCB 失败');
-  evidence.placement = invoke('设置板框与器件布局', `
+  if (!values.preserve) evidence.placement = invoke('设置板框与器件布局', `
     // PCB document coordinates use mil.
     const width=${board.width}, height=${board.height};
     const polygon=eda.pcb_MathPolygon.createPolygon([0,0,'L',width,0,width,-height,0,-height,0,0]);
@@ -112,6 +127,14 @@ async function main() {
       designator:p.getState_Designator(), x:p.getState_X(), y:p.getState_Y(), rotation:p.getState_Rotation()
     }));
   `);
+  if (values.preserve) {
+    const afterImport = invoke('核对导入后的锁定 PCB', pcbSnapshotCode) as PcbSnapshot;
+    save('pcb-after-import.json', afterImport);
+    evidence.importPreservation = verifyPreservation(before!, afterImport, replacementRefs);
+    if ((evidence.importPreservation as { status: string }).status !== 'pass') throw new VerificationFailure('导入改版改变了锁定布局或已有铜线');
+    // This revision mode locks the existing copper. Routing changes require a new explicit scope.
+    evidence.routing = { state: 'retained', reason: '按改版范围保留原有铜线，随后执行完整连接及 DRC 检查' };
+  } else {
   const job = invoke('启动嘉立创自动布线', `
     return await eda.pcb_Document.startAutoRouting({optimization:2,
       engineConfig:{layers:[{id:1,dir:'H'},{id:2,dir:'V'}],
@@ -135,6 +158,7 @@ async function main() {
   if (!completed) {
     invoke('取消超时任务', `return await eda.pcb_Document.cancelAutoJob(${JSON.stringify(job.jobId)});`);
     throw new Error('布线超过等待上限，保留工程和任务证据');
+  }
   }
   const inspection = invoke('检查布线和 DRC', inspectionCode) as Inspection;
   evidence.inspection = inspection;
@@ -162,7 +186,13 @@ async function main() {
   evidence.reopenedInspection = persisted;
   const verified = verifyRouting(evidence.schematic as string, persisted);
   evidence.reopenedVerification = verified;
-  evidence.status = (evidence.verification as { status: string }).status === 'pass' && verified.status === 'pass' ? 'pass' : 'fail';
+  if (before) {
+    const after = invoke('重开后检查所有锁定图元', pcbSnapshotCode) as PcbSnapshot;
+    save('pcb-after.json', after);
+    evidence.preservation = verifyPreservation(before, after, replacementRefs);
+  }
+  evidence.status = (evidence.verification as { status: string }).status === 'pass' && verified.status === 'pass' &&
+    (!before || (evidence.preservation as { status: string }).status === 'pass') ? 'pass' : 'fail';
   if (evidence.status === 'pass') {
     const artifacts = invoke('导出制造资料和 PCB 预览', `
       async function encoded(file){
@@ -192,10 +222,10 @@ async function main() {
 
 main().catch(error => {
   evidence.error = error instanceof Error ? error.message : String(error);
-  evidence.status = 'error';
+  evidence.status = error instanceof VerificationFailure ? 'fail' : 'error';
   if (initialized) save('result.json', evidence);
   console.error(evidence.error);
-  process.exitCode = 1;
+  process.exitCode = error instanceof VerificationFailure ? 2 : 1;
 }).finally(() => {
   if (session) {
     try { runLceda('session', 'close', '--session', session, '--destroy'); }

@@ -1,0 +1,294 @@
+{
+  "components": [
+    {
+      "id": "c7ba534d35ad90b8",
+      "uid": "gge3",
+      "ref": "C1",
+      "x": 826.7717,
+      "y": -688.9764,
+      "rotation": 0,
+      "layer": 1
+    },
+    {
+      "id": "0e85416a322813a4",
+      "uid": "gge1",
+      "ref": "P1",
+      "x": 196.8504,
+      "y": -492.126,
+      "rotation": 0,
+      "layer": 1
+    },
+    {
+      "id": "8b27ddc19f279abd",
+      "uid": "gge4",
+      "ref": "P2",
+      "x": 984.252,
+      "y": -492.126,
+      "rotation": 0,
+      "layer": 1
+    },
+    {
+      "id": "2ebff874b5747d41",
+      "uid": "gge2",
+      "ref": "R1",
+      "x": 590.5512,
+      "y": -492.126,
+      "rotation": 90,
+      "layer": 1
+    }
+  ],
+  "copper": [
+    {
+      "id": "7f89d9d75787a904",
+      "net": "GND",
+      "layer": 2,
+      "startX": 876.8205,
+      "startY": -688.95,
+      "endX": 1006.7415,
+      "endY": -559.029,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "032bc2aa59c47e7a",
+      "net": "GND",
+      "layer": 2,
+      "startX": 1006.7415,
+      "startY": -559.029,
+      "endX": 1006.7415,
+      "endY": -519.659,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "e5cce99817afacdf",
+      "net": "GND",
+      "layer": 2,
+      "startX": 1006.7415,
+      "startY": -519.659,
+      "endX": 1034.3005,
+      "endY": -492.1,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "888516ee4de38c31",
+      "net": "GND",
+      "layer": 1,
+      "startX": 246.9005,
+      "startY": -492.1,
+      "endX": 408.3175,
+      "endY": -653.517,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "0948748ff392b820",
+      "net": "GND",
+      "layer": 1,
+      "startX": 408.3175,
+      "startY": -653.517,
+      "endX": 841.3875,
+      "endY": -653.517,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "aca455a3593fbd3f",
+      "net": "GND",
+      "layer": 1,
+      "startX": 841.3875,
+      "startY": -653.517,
+      "endX": 876.8205,
+      "endY": -688.95,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "5a093d67e796a5b3",
+      "net": "IN",
+      "layer": 1,
+      "startX": 146.9,
+      "startY": -492.1,
+      "endX": 146.507,
+      "endY": -492.1,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "e0bc596b3f57bfcf",
+      "net": "IN",
+      "layer": 1,
+      "startX": 146.507,
+      "startY": -492.1,
+      "endX": 327.609,
+      "endY": -673.202,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "401f9d1e15c659ca",
+      "net": "IN",
+      "layer": 1,
+      "startX": 327.609,
+      "startY": -673.202,
+      "endX": 565.7975,
+      "endY": -673.202,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "e1b1c59fe71b1b25",
+      "net": "IN",
+      "layer": 1,
+      "startX": 565.7975,
+      "startY": -673.202,
+      "endX": 591.388,
+      "endY": -698.7925,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "f5adaac00de67078",
+      "net": "IN",
+      "layer": 1,
+      "startX": 591.388,
+      "startY": -698.7925,
+      "endX": 590.6,
+      "endY": -698.8,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "f018b39c82f996d7",
+      "net": "OUT",
+      "layer": 2,
+      "startX": 776.8,
+      "startY": -689,
+      "endX": 776.427,
+      "endY": -688.95,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "f5a2350d2b95eaa6",
+      "net": "OUT",
+      "layer": 2,
+      "startX": 776.427,
+      "startY": -688.95,
+      "endX": 896.5055,
+      "endY": -568.8715,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "038d992335187a31",
+      "net": "OUT",
+      "layer": 2,
+      "startX": 896.5055,
+      "startY": -568.8715,
+      "endX": 896.5055,
+      "endY": -529.5015,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "34cb9476d6ff36d3",
+      "net": "OUT",
+      "layer": 2,
+      "startX": 896.5055,
+      "startY": -529.5015,
+      "endX": 933.9070000000002,
+      "endY": -492.1,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "b1baafbb57eda638",
+      "net": "OUT",
+      "layer": 2,
+      "startX": 933.9070000000002,
+      "startY": -492.1,
+      "endX": 934.3,
+      "endY": -492.1,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "c5c2304198fdc267",
+      "net": "OUT",
+      "layer": 1,
+      "startX": 590.6,
+      "startY": -285.4,
+      "endX": 591.388,
+      "endY": -285.4075,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "2a3711bb6d06a428",
+      "net": "OUT",
+      "layer": 1,
+      "startX": 591.388,
+      "startY": -285.4075,
+      "endX": 760.679,
+      "endY": -454.6985,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "cf50389f3a51c199",
+      "net": "OUT",
+      "layer": 1,
+      "startX": 760.679,
+      "startY": -454.6985,
+      "endX": 896.5055,
+      "endY": -454.6985,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "d4ff80938f28734a",
+      "net": "OUT",
+      "layer": 1,
+      "startX": 896.5055,
+      "startY": -454.6985,
+      "endX": 933.9070000000002,
+      "endY": -492.1,
+      "width": 10,
+      "locked": false
+    },
+    {
+      "id": "842cf2b2a3b54720",
+      "net": "OUT",
+      "layer": 1,
+      "startX": 933.9070000000002,
+      "startY": -492.1,
+      "endX": 934.3,
+      "endY": -492.1,
+      "width": 10,
+      "locked": false
+    }
+  ],
+  "vias": [],
+  "outlines": [
+    {
+      "id": "898093e9d42b0d60",
+      "polygon": [
+        0,
+        0,
+        "L",
+        1181.1024,
+        0,
+        1181.1024,
+        -984.252,
+        0,
+        -984.252,
+        0,
+        0
+      ],
+      "width": 1,
+      "locked": false
+    }
+  ]
+}
