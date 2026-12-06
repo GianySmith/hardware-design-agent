@@ -1,0 +1,17 @@
+[
+  {
+    "id": "104c4044-59ad-4b1d-8c38-f7996e701a7a",
+    "model": "deepseek-flash",
+    "created": 1796572662,
+    "usage": {
+      "prompt_tokens": 820,
+      "completion_tokens": 70,
+      "total_tokens": 890,
+      "prompt_tokens_details": {
+        "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 180
+    }
+  }
+]

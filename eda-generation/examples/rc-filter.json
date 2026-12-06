@@ -1,0 +1,17 @@
+{
+  "name": "rc-filter",
+  "requirement": "生成一块无源 RC 低通滤波板。输入 J1 与输出 J2 均为 2.54 mm 双针插座，第 1 脚为信号，第 2 脚为公共地。输入信号经 1 kΩ 电阻 R1 接输出，输出经 100 nF 电容 C1 接地。电阻使用 C176465，电容使用 C168753，插座使用 C49661。双层板，30 mm × 25 mm。只验证电路连接和制造规则，截止频率的名义计算约为 1.59 kHz。",
+  "board": { "widthMm": 30, "heightMm": 25, "layers": 2 },
+  "components": [
+    { "ref": "J1", "lcsc": "C49661", "schematic": { "x": 200, "y": 500, "rotation": 0 }, "pcb": { "xMm": 4, "yMm": 6, "rotation": 0 } },
+    { "ref": "J2", "lcsc": "C49661", "schematic": { "x": 800, "y": 500, "rotation": 0 }, "pcb": { "xMm": 26, "yMm": 6, "rotation": 0 } },
+    { "ref": "R1", "lcsc": "C176465", "schematic": { "x": 450, "y": 500, "rotation": 0 }, "pcb": { "xMm": 15, "yMm": 8, "rotation": 0 } },
+    { "ref": "C1", "lcsc": "C168753", "schematic": { "x": 650, "y": 300, "rotation": 90 }, "pcb": { "xMm": 23, "yMm": 17, "rotation": 0 } }
+  ],
+  "nets": [
+    { "name": "IN", "pins": ["J1.1", "R1.1"] },
+    { "name": "OUT", "pins": ["R1.2", "C1.1", "J2.1"] },
+    { "name": "GND", "pins": ["J1.2", "J2.2", "C1.2"] }
+  ],
+  "questions": []
+}

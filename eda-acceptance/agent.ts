@@ -1,11 +1,12 @@
 import type { Design } from './exports.ts';
 import { parseRequirements } from './requirements.ts';
 
-type ToolCall = { id: string; type: 'function'; function: { name: string; arguments: string } };
-type Reply = { role: 'assistant'; content: string | null; tool_calls?: ToolCall[] };
-type Message = { role: 'system' | 'user'; content: string } | Reply |
+export type ToolCall = { id: string; type: 'function'; function: { name: string; arguments: string } };
+export type Reply = { role: 'assistant'; content: string | null; tool_calls?: ToolCall[] };
+export type Message = { role: 'system' | 'user'; content: string } | Reply |
   { role: 'tool'; tool_call_id: string; content: string };
-type Complete = (messages: Message[], toolDefinitions: typeof tools) => Promise<Reply>;
+export type ToolDefinition = { type: string; function: { name: string; description: string; parameters: Record<string, unknown> } };
+export type Complete = (messages: Message[], toolDefinitions: ToolDefinition[]) => Promise<Reply>;
 
 const tools = [
   { type: 'function', function: { name: 'lookup_baseline_parts',
@@ -82,7 +83,10 @@ export async function planRequirements(text: string, baseline: Design, complete:
   throw new Error('模型未在限定轮次内完成需求解析');
 }
 
-export function configureModel(env = process.env) {
+export function configureModel(env = process.env, options: {
+  maxTokens?: number;
+  onResponse?: (metadata: { id?: string; model?: string; created?: number; usage?: unknown }) => void;
+} = {}) {
   const custom = env.EDA_AGENT_BASE_URL || env.EDA_AGENT_API_KEY || env.EDA_AGENT_MODEL;
   const baseUrl = custom ? env.EDA_AGENT_BASE_URL : 'https://api.deepseek.com';
   const key = custom ? env.EDA_AGENT_API_KEY : env.DEEPSEEK_API_KEY;
@@ -100,13 +104,14 @@ export function configureModel(env = process.env) {
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000),
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key.trim()}` },
       body: JSON.stringify({
-        model: model.trim(), messages, tools: toolDefinitions, tool_choice: 'auto',
-        response_format: { type: 'json_object' }, temperature: 0, max_tokens: 800,
+        model: model.trim(), messages, ...(toolDefinitions.length ? { tools: toolDefinitions, tool_choice: 'auto' } : {}),
+        response_format: { type: 'json_object' }, temperature: 0, max_tokens: options.maxTokens ?? 800,
         ...(endpoint.hostname === 'api.deepseek.com' ? { thinking: { type: 'disabled' } } : {}),
       }),
     });
     if (!response.ok) throw new Error(`模型接口请求失败（HTTP ${response.status}）`);
     const payload = await response.json();
+    options.onResponse?.({ id: payload?.id, model: payload?.model, created: payload?.created, usage: payload?.usage });
     const choice = payload?.choices?.[0];
     const reply = choice?.message;
     if (!reply || (choice.finish_reason !== 'stop' && choice.finish_reason !== 'tool_calls') ||

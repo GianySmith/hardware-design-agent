@@ -1,19 +1,34 @@
-import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { runLceda } from '../eda-acceptance/lceda.ts';
 import { verifyRouting } from './verify-routing.ts';
 import type { Inspection } from './verify-routing.ts';
+import { parseCircuit, verifySchematic } from './circuit.ts';
+import { readNetlist } from '../eda-acceptance/exports.ts';
 
-const fixtures = fileURLToPath(new URL('../eda-cli-validation/catalog-mismatch/projects/corrected/', import.meta.url));
-const run = resolve(process.argv[2] ?? fileURLToPath(new URL('./runs/pcb-' + Date.now(), import.meta.url)));
-const sourceFile = 'i2c-acceptance-1796449335781.eprj3';
-const placement = {
+const { values, positionals } = parseArgs({ allowPositionals: true,
+  options: { source: { type: 'string' }, circuit: { type: 'string' } } });
+if (positionals.length > 1) throw Error('只可指定一个输出目录');
+const fixtures = values.source ? resolve(values.source)
+  : fileURLToPath(new URL('../eda-cli-validation/catalog-mismatch/projects/corrected/', import.meta.url));
+const indices = readdirSync(fixtures).filter(file => file.endsWith('.eprj3'));
+if (indices.length !== 1) throw Error('源工程目录应有且仅有一个 .eprj3 索引');
+const sourceFile = indices[0];
+const circuit = values.circuit ? parseCircuit(JSON.parse(readFileSync(resolve(values.circuit), 'utf8'))) : undefined;
+if (circuit?.questions.length) throw Error('电路定义还有待确认问题');
+const run = resolve(positionals[0] ?? fileURLToPath(new URL('./runs/pcb-' + Date.now(), import.meta.url)));
+const placement = circuit ? Object.fromEntries(circuit.components.map(component => [component.ref, {
+  x: component.pcb.xMm / 0.0254, y: -component.pcb.yMm / 0.0254, rotation: component.pcb.rotation,
+}])) : {
   P1: { x: 200, y: -250, rotation: 0 },
   P2: { x: 950, y: -250, rotation: 0 },
   P3: { x: 200, y: -700, rotation: 0 },
   C2: { x: 850, y: -700, rotation: 0 },
 };
+const board = circuit ? { width: circuit.board.widthMm / 0.0254, height: circuit.board.heightMm / 0.0254 }
+  : { width: 1200, height: 1000 };
 const evidence: Record<string, unknown> = { source: fixtures, run, startedAt: new Date().toISOString() };
 let session: string | undefined;
 let initialized = false;
@@ -65,6 +80,12 @@ async function main() {
     if(!f)throw Error('网表导出失败');
     return await f.text();
   `);
+  if (circuit) {
+    const verification = verifySchematic(circuit, evidence.schematic as string);
+    evidence.designVerification = verification;
+    if (verification.status !== 'pass') throw Error('源工程网表与需求定义不同');
+  }
+  const netNames = readNetlist(evidence.schematic as string).map(net => net.name);
   invoke('激活 PCB', `
     const tab=await eda.dmt_EditorControl.openDocument(${JSON.stringify(pcb)});
     await eda.dmt_EditorControl.waitForDocumentReady(tab);
@@ -74,8 +95,9 @@ async function main() {
     `return await eda.pcb_Document.importChanges(${JSON.stringify(schematic)},true);`);
   if (imported !== true) throw new Error('原理图导入 PCB 失败');
   evidence.placement = invoke('设置板框与器件布局', `
-    // PCB document coordinates use mil. The outline is 30.48 by 25.4 mm.
-    const polygon=eda.pcb_MathPolygon.createPolygon([0,0,'L',1200,0,1200,-1000,0,-1000,0,0]);
+    // PCB document coordinates use mil.
+    const width=${board.width}, height=${board.height};
+    const polygon=eda.pcb_MathPolygon.createPolygon([0,0,'L',width,0,width,-height,0,-height,0,0]);
     await eda.pcb_PrimitivePolyline.create('',11,polygon,1,false);
     const components=await eda.pcb_PrimitiveComponent.getAll();
     const positions=${JSON.stringify(placement)};
@@ -93,7 +115,7 @@ async function main() {
   const job = invoke('启动嘉立创自动布线', `
     return await eda.pcb_Document.startAutoRouting({optimization:2,
       engineConfig:{layers:[{id:1,dir:'H'},{id:2,dir:'V'}],
-        classes:[{name:'signals',nets:['SDA','SCL','VCC','GND'],width:10}]}});
+        classes:[{name:'signals',nets:${JSON.stringify(netNames)},width:10}]}});
   `) as { jobId: string };
   if (!job?.jobId) throw new Error('没有返回布线任务');
   evidence.job = job;

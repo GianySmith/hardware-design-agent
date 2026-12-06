@@ -1,0 +1,93 @@
+{
+  "name": "rc-lowpass-filter",
+  "requirement": "生成一块无源 RC 低通滤波板。输入 P1 与输出 P2 均为 2.54 mm 双针插座，第 1 脚为信号，第 2 脚为公共地。输入信号经 1 kΩ 电阻 R1 接输出，输出经 100 nF 电容 C1 接地。电阻使用 C176465，电容使用 C168753，插座使用 C49661，均采用所给料号的直插封装。双层板，30 mm × 25 mm，所有器件顶层放置。连接器及其他器件的位置和朝向由你在板框内安排。请先查询实际器件和引脚，再生成连接定义与合理布局。运行后的电路和制造规则需由嘉立创检查。",
+  "board": {
+    "widthMm": 30,
+    "heightMm": 25,
+    "layers": 2
+  },
+  "components": [
+    {
+      "ref": "P1",
+      "lcsc": "C49661",
+      "schematic": {
+        "x": 300,
+        "y": 500,
+        "rotation": 0
+      },
+      "pcb": {
+        "xMm": 5,
+        "yMm": 12.5,
+        "rotation": 0
+      }
+    },
+    {
+      "ref": "R1",
+      "lcsc": "C176465",
+      "schematic": {
+        "x": 500,
+        "y": 480,
+        "rotation": 0
+      },
+      "pcb": {
+        "xMm": 15,
+        "yMm": 12.5,
+        "rotation": 90
+      }
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C168753",
+      "schematic": {
+        "x": 650,
+        "y": 600,
+        "rotation": 0
+      },
+      "pcb": {
+        "xMm": 21,
+        "yMm": 17.5,
+        "rotation": 0
+      }
+    },
+    {
+      "ref": "P2",
+      "lcsc": "C49661",
+      "schematic": {
+        "x": 800,
+        "y": 500,
+        "rotation": 0
+      },
+      "pcb": {
+        "xMm": 25,
+        "yMm": 12.5,
+        "rotation": 0
+      }
+    }
+  ],
+  "nets": [
+    {
+      "name": "IN",
+      "pins": [
+        "P1.1",
+        "R1.1"
+      ]
+    },
+    {
+      "name": "OUT",
+      "pins": [
+        "R1.2",
+        "C1.1",
+        "P2.1"
+      ]
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "P1.2",
+        "C1.2",
+        "P2.2"
+      ]
+    }
+  ],
+  "questions": []
+}
