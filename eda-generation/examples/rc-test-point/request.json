@@ -1,0 +1,24 @@
+{
+  "requirement": "在 RC 低通板的输出端 P2.1 加一个 Keystone 5014 测试点 TP1，使用立创料号 C238128。在原理图 (910, 660) 放置 TP1，PCB 顶层坐标为 (25 mm, 20 mm)，两处旋转均为 0°。锁定原有器件、板框和铜线，只允许在输出网络新增测试点的连线。",
+  "replacements": [],
+  "addition": {
+    "ref": "TP1",
+    "lcsc": "C238128",
+    "schematic": {
+      "x": 910,
+      "y": 660,
+      "rotation": 0
+    },
+    "pcb": {
+      "xMm": 25,
+      "yMm": 20,
+      "rotation": 0
+    },
+    "connections": [
+      {
+        "pin": "1",
+        "net": "OUT"
+      }
+    ]
+  }
+}

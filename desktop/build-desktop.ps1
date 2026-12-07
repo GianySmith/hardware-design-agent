@@ -21,7 +21,7 @@ Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'ui') -Filter '*.xaml' | Cop
 foreach ($folder in @('desktop','eda-generation','eda-acceptance')) {
  Get-ChildItem -LiteralPath (Join-Path $sourceRoot $folder) -Filter '*.ts' | Where-Object Name -NotLike '*.test.ts' | Copy-Item -Destination (Join-Path $outputPath ('app\' + $folder))
 }
-foreach ($file in @('rc-filter.txt','rc-revision.txt','incomplete-filter.txt','unsupported-revision.txt')) {
+foreach ($file in @('rc-filter.txt','rc-revision.txt','rc-add-test-point.json','incomplete-filter.txt','unsupported-revision.txt')) {
  Copy-Item -LiteralPath (Join-Path $sourceRoot ('eda-generation\examples\' + $file)) -Destination (Join-Path $outputPath 'app\eda-generation\examples')
 }
 Copy-Item -LiteralPath (Join-Path $sourceRoot 'eda-generation\examples\rc-generated') -Destination (Join-Path $outputPath 'app\eda-generation\examples\rc-generated') -Recurse

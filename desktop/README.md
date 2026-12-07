@@ -14,13 +14,15 @@
 
 “查看示例成品”读取随包的历史 RC 实测结果，界面会标为已保存记录。它不代表本次新执行。
 
-当前真实覆盖为无源 RC 双层板生成，以及保留连接与铜线的同封装换料。移动器件、改连线、重新布线的增量需求和复杂功能指标会返回待确认。RC 指标为理想空载计算，未做仿真或实物频响测量。
+实测覆盖无源 RC 双层板生成，以及锁定旧连接和走线的同封装换料。改版模式中的“新增测试点示例”已接入规划和报告，结构化执行引擎已通过嘉立创局部补线，桌面端模型规划与安装后执行仍待联测。隐藏会话未能加载工程时，可在“模型与环境”启用“显示嘉立创执行窗口”。移动旧器件、迁移旧连接、重布旧线和复杂指标会返回待确认。RC 指标按理想空载模型计算。
 
 ## 实际界面运行
 
 已通过桌面按钮载入公开 RC 需求、真实调用 DeepSeek Flash、展示并核对计划、生成空工程、布局布线和关闭重开复验。实际结果为 4 个器件、3 个网络、21 段铜线，ERC 错误与警告、飞线和 DRC 违规均为 0。该次规划与执行使用随包 Node 运行；API 凭据从启动进程环境读取，没有写入安装包或模型记录。
 
 [模型记录](examples/ui-smoke/planning/planning-record.json) · [独立应用运行说明](examples/ui-smoke/run.json) · [可编辑工程](examples/ui-smoke/design/project) · [复验证据](examples/ui-smoke/design/verification.json)
+
+安装版 Preview.1 已校验 55 个随包文件。用安装后的应用执行自然语言换料，将 R1 改为 20 kΩ 并同步 BOM。关闭重开后核对通过，原有 21 段铜线保留，飞线和 DRC 违规均为 0。 [安装校验](examples/package-smoke/run.json) · [换料复验](examples/package-smoke/revision.json)
 
 ![真实独立应用运行结果](examples/ui-smoke/desktop-preview.jpg)
 

@@ -46,6 +46,16 @@ export function readBom(text: string) {
   return materials;
 }
 
+export function compareBom(expected: ReadonlyMap<string, Material>, actual: ReadonlyMap<string, Material>) {
+  const fields: (keyof Material)[] = ['supplier', 'supplierPart', 'manufacturerPart', 'footprint', 'displayedValue'];
+  const differences = [...new Set([...expected.keys(), ...actual.keys()])].sort().flatMap(ref => {
+    const before = expected.get(ref), after = actual.get(ref);
+    return before && after && fields.every(field => before[field] === after[field]) ? []
+      : [{ ref, expected: before ?? null, actual: after ?? null }];
+  });
+  return { status: differences.length ? 'fail' : 'pass', differences };
+}
+
 export function readNetlist(text: string) {
   const [header, ...lines] = text.replace(/^\uFEFF/, '').split(/\r?\n/);
   if (header.trim() !== 'PROTEL NETLIST 2.0') throw new Error('需要 Protel2 网表');

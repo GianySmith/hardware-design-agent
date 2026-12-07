@@ -1,0 +1,391 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+P1
+FOOTPRINT
+HDR-TH_2P-P2.54-V-F
+PARTTYPE
+2.54-1*2P母
+DESCRIPTION
+插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+2.54-1*2P母
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x2
+Designator
+P1
+Channel ID
+
+Group ID
+
+Reuse Block
+
+Description
+插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;
+Name
+2.54-1*2P母
+PIN Length
+3.3mm
+Supplementary Features
+-
+Operating Temperature
+-40℃~+105℃
+Contact Plating
+金；锡
+Contact Material
+黄铜
+Insulation Height
+-
+Holes Direction
+顶部
+Voltage Rating (Max)
+-
+Current Rating
+3A
+Number of Positions
+2P
+Number of Rows
+单排
+Mounting Type
+直插
+Circular Hole / Square Hole
+方孔
+Row Spacing
+-
+Pitch
+2.54mm
+Holes Structure
+1x2P
+3D Model Title
+HDR-TH_2P-P2.54-F-LI-1X2P
+Supplier
+LCSC
+Datasheet
+https://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html
+JLCPCB Part Class
+Extended Part
+Supplier Footprint
+插件,P=2.54mm
+Manufacturer Part
+2.54-1*2P母
+Manufacturer
+BOOMELE(博穆精密)
+Supplier Part
+C49661
+LCSC Part Name
+1x2P 间距:2.54mm 直插
+Unique ID
+gge1
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+CAP-TH_L4.2-W3.8-P2.54-D0.5
+PARTTYPE
+CT4-0805B104K500F1
+DESCRIPTION
+容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CT4-0805B104K500F1
+PCB Layer
+Default
+Symbol
+CT4-0805B104K500F1
+Designator
+C1
+Channel ID
+
+Group ID
+
+Reuse Block
+
+Description
+容值:100nF;精度:±10%;精度:±10%;额定电压:50V;温度系数:X7R;
+Name
+100nF
+Pin Spacing
+2.54mm
+Temperature Coefficient
+X7R
+Voltage Rating
+50V
+Tolerance
+±10%
+Value
+100nF
+3D Model Title
+CAP-TH-2P-L4.2-W3.8-H7.3-P2.54
+Supplier
+LCSC
+Datasheet
+https://item.szlcsc.com/datasheet/CT4-0805B104K500F1/180136.html
+JLCPCB Part Class
+Extended Part
+Supplier Footprint
+插件,P=2.54mm
+Manufacturer Part
+CT4-0805B104K500F1
+Manufacturer
+FH(风华)
+Supplier Part
+C168753
+LCSC Part Name
+100nF ±10% 50V
+Unique ID
+gge3
+
+*
+]
+[
+DESIGNATOR
+P2
+FOOTPRINT
+HDR-TH_2P-P2.54-V-F
+PARTTYPE
+2.54-1*2P母
+DESCRIPTION
+插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+2.54-1*2P母
+PCB Layer
+Default
+Symbol
+Header-Female-2.54_1x2
+Designator
+P2
+Channel ID
+
+Group ID
+
+Reuse Block
+
+Description
+插孔结构:1x2P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:2P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:-;触头材质:黄铜;触头镀层:金；锡;工作温度:-40℃~+105℃;
+Name
+2.54-1*2P母
+PIN Length
+3.3mm
+Supplementary Features
+-
+Operating Temperature
+-40℃~+105℃
+Contact Plating
+金；锡
+Contact Material
+黄铜
+Insulation Height
+-
+Holes Direction
+顶部
+Voltage Rating (Max)
+-
+Current Rating
+3A
+Number of Positions
+2P
+Number of Rows
+单排
+Mounting Type
+直插
+Circular Hole / Square Hole
+方孔
+Row Spacing
+-
+Pitch
+2.54mm
+Holes Structure
+1x2P
+3D Model Title
+HDR-TH_2P-P2.54-F-LI-1X2P
+Supplier
+LCSC
+Datasheet
+https://item.szlcsc.com/datasheet/2.54-1*2P%25E6%25AF%258D/50669.html
+JLCPCB Part Class
+Extended Part
+Supplier Footprint
+插件,P=2.54mm
+Manufacturer Part
+2.54-1*2P母
+Manufacturer
+BOOMELE(博穆精密)
+Supplier Part
+C49661
+LCSC Part Name
+1x2P 间距:2.54mm 直插
+Unique ID
+gge4
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+RES-TH_BD2.2-L6.5-P10.50-D0.6
+PARTTYPE
+MFR0W4F2002A50
+DESCRIPTION
+电阻类型:金属膜电阻;阻值:20kΩ;精度:±1%;功率:250mW;温度系数:±50ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MFR0W4F2002A50
+PCB Layer
+Default
+Symbol
+MFR0W4F2002A50
+Designator
+R1
+Unique ID
+gge2
+LCSC Part Name
+20kΩ ±1% 250mW 金属膜电阻
+Supplier Part
+C58594
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+MFR0W4F2002A50
+Supplier Footprint
+插件,D2.2xL6.5mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20191012/C436293_8820AA14BC71FA35E551C06C441482A0.pdf
+Supplier
+LCSC
+3D Model Title
+RES-TH_BD2.2-L6.5-P10.50-D0.6
+Type
+金属膜电阻
+Value
+20kΩ
+Tolerance
+±1%
+Voltage-Supply(Max)
+250V
+Power(Watts)
+250mW
+Temperature Coefficient
+±50ppm/℃
+Name
+20kΩ
+Description
+电阻类型:金属膜电阻;阻值:20kΩ;精度:±1%;功率:250mW;温度系数:±50ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+TP1
+FOOTPRINT
+TEST-TH_BD3.17-P1.87
+PARTTYPE
+5014
+DESCRIPTION
+特性：彩色标记,便于观察和快速识别。是PC测试点终端的经济选择。卡扣式安装,为波峰焊提供可靠固定。线环设计,确保安全防滑测试。节省空间,有超薄和低轮廓设计。高轮廓设计,适用于难以触及的应用。适用于0.062(1.57)和0.093(2.36)PC板的高密度封装。可有效替代绕线柱和绕线架。能牢固夹住J型钩、EZ型钩、抓取器、鳄鱼夹、测试头或探针。高温尼龙底座,非常适合回流焊。非常适合可靠的生产测试和现场服务故障排除
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+5014
+PCB Layer
+Default
+Symbol
+5014
+Designator
+TP1
+Channel ID
+
+Group ID
+
+Reuse Block
+
+Description
+特性：彩色标记,便于观察和快速识别。是PC测试点终端的经济选择。卡扣式安装,为波峰焊提供可靠固定。线环设计,确保安全防滑测试。节省空间,有超薄和低轮廓设计。高轮廓设计,适用于难以触及的应用。适用于0.062(1.57)和0.093(2.36)PC板的高密度封装。可有效替代绕线柱和绕线架。能牢固夹住J型钩、EZ型钩、抓取器、鳄鱼夹、测试头或探针。高温尼龙底座,非常适合回流焊。非常适合可靠的生产测试和现场服务故障排除
+Name
+5014
+Board Space (Diameter φ/ Length x Width)
+3.2mm
+Plastic Color
+黄色
+Connector Type
+插针型(穿板)
+3D Model Title
+TEST-TH_BD3.17-P1.87
+Supplier
+LCSC
+Datasheet
+https://item.szlcsc.com/datasheet/5014/237376.html
+JLCPCB Part Class
+Extended Part
+Supplier Footprint
+-
+Manufacturer Part
+5014
+Manufacturer
+Keystone
+Supplier Part
+C238128
+LCSC Part Name
+通孔安装测试点，颜色标识
+Unique ID
+gge5
+
+*
+]
+(
+IN 
+P1-1 2.54-1*2P母-1 Input   
+R1-1 MFR0W4F2002A50-1 Input   
+)
+(
+GND 
+P1-2 2.54-1*2P母-2 Input   
+C1-2 CT4-0805B104K500F1-2 Passive 
+P2-2 2.54-1*2P母-2 Input   
+)
+(
+OUT 
+C1-1 CT4-0805B104K500F1-1 Passive 
+P2-1 2.54-1*2P母-1 Input   
+R1-2 MFR0W4F2002A50-2 Input   
+TP1-1 5014-1 Passive 
+)

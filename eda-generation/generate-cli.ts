@@ -3,8 +3,9 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { spawnSync } from 'node:child_process';
-import { runLceda } from '../eda-acceptance/lceda.ts';
-import { parseCircuit, verifySchematic } from './circuit.ts';
+import { openLceda, runLceda } from '../eda-acceptance/lceda.ts';
+import { parseCircuit, readNoConnectCode, verifyNoConnect, verifySchematic } from './circuit.ts';
+import { compareBom, readBom } from '../eda-acceptance/exports.ts';
 import { deviceQuery } from './device-query.ts';
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { resume: { type: 'string' } } });
@@ -29,7 +30,7 @@ function close() {
 }
 
 function createSkeleton() {
-  const opened = runLceda('open', '--headless', 'true') as { sessionId: string };
+  const opened = openLceda();
   session = opened.sessionId;
   const name = plan.name + '-' + Date.now();
   const created = invoke('创建空工程',
@@ -70,7 +71,7 @@ async function main() {
   const index = readdirSync(join(run, 'project')).filter(file => file.endsWith('.eprj3'));
   if (index.length !== 1) throw Error('本次运行应只有一个工程索引文件');
   const localProject = join(run, 'project', index[0]);
-  session = (runLceda('open', '--path', localProject.replaceAll('\\', '/'), '--headless', 'true') as { sessionId: string }).sessionId;
+  session = openLceda(localProject.replaceAll('\\', '/')).sessionId;
   const manifest = JSON.parse(readFileSync(localProject, 'utf8'));
   const sheets = Object.keys(manifest.profile?.sheets ?? {});
   if (sheets.length !== 1) throw Error('生成器当前要求一张原理图页');
@@ -112,7 +113,7 @@ async function main() {
       if(!result.ok)throw Error(JSON.stringify(result.error));
       return {ref:${JSON.stringify(component.ref)},lcsc:${JSON.stringify(component.lcsc)},device,result:result.value};
     `);
-    parts.push(part);
+    parts.push(part as { ref: string; lcsc: string; device: { otherProperty: Record<string, string>; footprint: { name: string } } });
   }
   evidence.parts = parts;
   const geometry = invoke('读取所有实际引脚几何', `
@@ -140,22 +141,25 @@ async function main() {
     const identity=${JSON.stringify(identity)};
     const geometry=${JSON.stringify(geometry)};
     const nets=${JSON.stringify(plan.nets)};
+    const noConnect=new Set(${JSON.stringify(plan.noConnect ?? [])});
     const expected=new Map(nets.flatMap(net=>net.pins.map(pin=>[pin,net.name])));
     for(const part of geometry){
       const actual=new Set(part.pins.map(pin=>part.ref+'.'+pin.pinNumber));
-      for(const endpoint of expected.keys()){
+      for(const endpoint of [...expected.keys(),...noConnect]){
         if(endpoint.startsWith(part.ref+'.')&&!actual.has(endpoint))throw Error('器件库中不存在引脚 '+endpoint);
       }
       for(const pin of part.pins){
         const endpoint=part.ref+'.'+pin.pinNumber;
-        if(!expected.has(endpoint))throw Error('引脚未定义连接或 NC '+endpoint);
+        if(!expected.has(endpoint)&&!noConnect.has(endpoint))throw Error('引脚未定义连接或 NC '+endpoint);
       }
     }
     const existing=await eda.sch_PrimitiveWire.getAll();
     if(existing.length)throw Error('已存在导线，需核对上次中断状态后继续');
     const created=[];
     for(const part of geometry)for(const pin of part.pins){
-      const net=expected.get(part.ref+'.'+pin.pinNumber);
+      const endpoint=part.ref+'.'+pin.pinNumber;
+      if(noConnect.has(endpoint))continue;
+      const net=expected.get(endpoint);
       const directions={left:[-30,0],right:[30,0],top:[0,30],bottom:[0,-30]};
       const offset=directions[pin.side];
       if(!offset)throw Error('未知引脚方向 '+pin.side);
@@ -169,6 +173,23 @@ async function main() {
     return created;
   `);
   }
+  if (plan.noConnect?.length) {
+    evidence.noConnectWrites = invoke('设置明确指定的非连接标记', `
+      const identity=${JSON.stringify(identity)};
+      const requested=new Set(${JSON.stringify(plan.noConnect)});
+      const geometry=${JSON.stringify(geometry)};
+      const applied=[];
+      for(const part of geometry)for(const pin of part.pins){
+        const endpoint=part.ref+'.'+pin.pinNumber;
+        if(!requested.has(endpoint))continue;
+        const result=await eda.sch_SourcePin.setNoConnect({...identity,primitiveId:part.part.primitiveId,pinId:pin.pinId,noConnect:true});
+        if(!result.ok)throw Error(JSON.stringify(result.error));
+        applied.push(endpoint);
+      }
+      if(applied.length!==requested.size)throw Error('未能定位所有待设置非连接标记的引脚');
+      return applied;
+    `);
+  }
   invoke('等待原理图保存', `
     const saved=await eda.sch_SourceDocument.waitForPersistReady({projectId:${JSON.stringify(target.projectId)},timeoutMs:15000});
     if(!saved.ok)throw Error(JSON.stringify(saved.error));
@@ -176,7 +197,7 @@ async function main() {
     return saved;
   `);
   close();
-  session = (runLceda('open', '--path', localProject.replaceAll('\\', '/'), '--headless', 'true') as { sessionId: string }).sessionId;
+  session = openLceda(localProject.replaceAll('\\', '/')).sessionId;
   const reopenedPage = invoke('重新读取已保存的原理图', `
     for(let i=0;i<40;i++){
       const pages=await eda.dmt_Schematic.getAllSchematicPagesInfo();
@@ -193,6 +214,11 @@ async function main() {
     if(parts.length!==${plan.components.length})throw Error('画布器件数量与电路定义不同');
     return parts.map(part=>({ref:part.getState_Designator(),x:part.getState_X(),y:part.getState_Y()}));
   `);
+  if (plan.noConnect?.length) {
+    const noConnect = verifyNoConnect(plan, invoke('核对已保存的非连接标记', readNoConnectCode) as string[]);
+    evidence.noConnectVerification = noConnect;
+    if (noConnect.status !== 'pass') throw Error('实际非连接标记与电路定义不同');
+  }
   const exported = invoke('导出原理图及电气检查结果', `
     const netlist=await eda.sch_ManufactureData.getNetlistFile('schematic','Protel2');
     const bom=await eda.sch_ManufactureData.getBomFile('BOM','csv');
@@ -205,6 +231,14 @@ async function main() {
   evidence.verification = verifySchematic(plan, exported.netlist);
   writeFileSync(join(run, 'schematic.net'), exported.netlist);
   writeFileSync(join(run, 'bom.tsv'), exported.bom);
+  const schematicBom = readBom(exported.bom);
+  const expectedBom = new Map(parts.map(({ ref, lcsc, device }) => [ref, {
+    supplier: 'LCSC', supplierPart: lcsc, manufacturerPart: device.otherProperty['Manufacturer Part'].trim(),
+    footprint: device.footprint.name.trim(), displayedValue: (device.otherProperty.Value ?? '').trim(),
+  }]));
+  const bomCheck = compareBom(expectedBom, schematicBom);
+  evidence.bomVerification = bomCheck;
+  if (bomCheck.status !== 'pass') throw Error('原理图 BOM 与已核实的器件规格不同');
   invoke('缩放实际原理图画布', `return await eda.dmt_EditorControl.zoomToAllPrimitives(${JSON.stringify(tab)});`);
   const image = invoke('导出实际原理图预览', `
     await new Promise(resolve=>setTimeout(resolve,600));
@@ -237,6 +271,16 @@ async function main() {
     { stdio: 'inherit', windowsHide: true, timeout: 600000 });
   if (routed.error) throw routed.error;
   evidence.routingExitCode = routed.status;
+  if (routed.status === 0) {
+    const pcbBom = readBom(readFileSync(join(run, routingFolder, 'bom.tsv'), 'utf8'));
+    const pcbBomCheck = compareBom(schematicBom, pcbBom);
+    evidence.pcbBomVerification = pcbBomCheck;
+    if (pcbBomCheck.status !== 'pass') {
+      evidence.status = 'fail';
+      process.exitCode = 2;
+      return;
+    }
+  }
   evidence.status = routed.status === 0 ? erc.warnings ? 'indeterminate' : 'pass' : 'fail';
   process.exitCode = routed.status === 0 ? erc.warnings ? 3 : 0 : routed.status === 2 ? 2 : 1;
   writeFileSync(join(run, 'result.json'), JSON.stringify(evidence, null, 2));

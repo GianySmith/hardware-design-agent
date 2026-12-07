@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parseCircuit } from './circuit.ts';
+import { parseCircuit, verifySchematic } from './circuit.ts';
+import { readBom } from '../eda-acceptance/exports.ts';
 import { parseRevision, revisionPlan, verifySchematicRevision } from './revision.ts';
 import { parseElectricalValue, rcMetrics } from './rc-metrics.ts';
 import type { PartSpecification } from './rc-metrics.ts';
@@ -74,6 +75,33 @@ test('PCB 保留检查检出相同段数的铜线挪动、身份变化和板框�
   assert.equal(verifyPreservation({ ...before, copper: [] }, { ...before, copper: [] }).status, 'fail');
 });
 
+test('新增测试点只扩展指定网络，旧布线须逐段保留', () => {
+  const additionRequest = parseRevision(JSON.parse(read('rc-add-test-point.json')), baseline);
+  const expected = revisionPlan(baseline, additionRequest);
+  assert.deepEqual(expected.components.slice(0, -1), baseline.components);
+  assert.deepEqual(expected.nets, baseline.nets.map(net => net.name === 'OUT'
+    ? { ...net, pins: [...net.pins, 'TP1.1'] } : net));
+  assert.throws(() => parseRevision({ ...additionRequest, addition: { ...additionRequest.addition!, ref: 'P2' } }, baseline), /位号/);
+  assert.throws(() => parseRevision({ ...additionRequest, addition: { ...additionRequest.addition!,
+    connections: [{ pin: '1', net: 'UNKNOWN' }] } }, baseline), /基准工程/);
+
+  const before = JSON.parse(read('rc-revised/pcb-before.json')) as PcbSnapshot;
+  const after = structuredClone(before);
+  const scope = { ref: 'TP1', nets: ['OUT'] };
+  after.components.push({ id: 'test-point', uid: 'test-point-identity', ref: 'TP1', x: 984, y: -787, rotation: 0, layer: 1 });
+  const added = { id: 'test-point-copper', net: 'OUT', startX: 900, endX: 984, layer: 1 };
+  after.copper.push(added);
+  assert.deepEqual(verifyPreservation(before, after, [], scope).addedCopper, [added]);
+  assert.equal(verifyPreservation(before, after, [], scope).status, 'pass');
+  added.net = 'GND';
+  assert.equal(verifyPreservation(before, after, [], scope).preserved.copper, false);
+  added.net = 'OUT';
+  after.copper[0].startX = Number(after.copper[0].startX) + 1;
+  assert.equal(verifyPreservation(before, after, [], scope).preserved.copper, false);
+  after.copper[0] = { ...before.copper[0], id: 'new-id' };
+  assert.equal(verifyPreservation(before, after, [], scope).preserved.copper, false);
+});
+
 test('真实改版工程在重开后保留 21 段铜线，新 BOM 及 RC 指标可离线复核', () => {
   const beforeParts = JSON.parse(read('rc-revised/schematic-before.json'));
   const afterParts = JSON.parse(read('rc-revised/schematic-after.json'));
@@ -97,4 +125,20 @@ test('真实改版工程在重开后保留 21 段铜线，新 BOM 及 RC 指标�
   const metric = rcMetrics(read('rc-revised/schematic.net'), read('rc-revised/pcb/bom.tsv'), revisedSpecs, request.rcLowPass!);
   assert.equal(metric.status, 'calculated');
   if (metric.status === 'calculated') assert.ok(Math.abs(metric.nominalHz - 79.57747154594766) < 1e-6);
+});
+
+test('真实测试点改版保留 21 段旧铜线，仅在 OUT 增加 5 段', () => {
+  const plan = parseCircuit(JSON.parse(read('rc-test-point/circuit.json')));
+  const before = JSON.parse(read('rc-test-point/pcb-before.json'));
+  const after = JSON.parse(read('rc-test-point/pcb/pcb-after.json'));
+  const reopened = JSON.parse(read('rc-test-point/pcb/result.json')).reopenedInspection;
+  const schematic = read('rc-test-point/schematic.net');
+  assert.equal(verifySchematic(plan, schematic).status, 'pass');
+  assert.ok(plan.nets.find(net => net.name === 'OUT')?.pins.includes('TP1.1'));
+  assert.equal(verifyRouting(schematic, reopened).status, 'pass');
+  const preserved = verifyPreservation(before, after, [], { ref: 'TP1', nets: ['OUT'] });
+  assert.equal(preserved.status, 'pass');
+  assert.equal(before.copper.length, 21);
+  assert.equal(preserved.addedCopper?.length, 5);
+  assert.equal(readBom(read('rc-test-point/pcb/bom.tsv')).get('TP1')?.supplierPart, 'C238128');
 });

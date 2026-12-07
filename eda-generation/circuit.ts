@@ -11,6 +11,7 @@ export type CircuitPlan = {
     pcb: { xMm: number; yMm: number; rotation: number };
   }[];
   nets: { name: string; pins: string[] }[];
+  noConnect?: string[];
   questions: string[];
 };
 
@@ -28,7 +29,7 @@ function keys(value: Record<string, unknown>, allowed: string[]) {
 
 export function parseCircuit(value: unknown): CircuitPlan {
   assert.ok(record(value), '电路定义须为 JSON 对象');
-  keys(value, ['name', 'requirement', 'board', 'components', 'nets', 'questions']);
+  keys(value, ['name', 'requirement', 'board', 'components', 'nets', 'noConnect', 'questions']);
   assert.ok(typeof value.name === 'string' && /^[a-z][a-z0-9-]{0,60}$/.test(value.name), '工程名须使用小写字母、数字和中划线');
   assert.ok(typeof value.requirement === 'string' && value.requirement.trim() && value.requirement.length <= 8000, '须保留原始需求');
   assert.ok(record(value.board) && number(value.board.widthMm, 10, 200) &&
@@ -70,6 +71,14 @@ export function parseCircuit(value: unknown): CircuitPlan {
     }
     names.add(net.name);
   }
+  if ('noConnect' in value) {
+    assert.ok(Array.isArray(value.noConnect), '非连接标记须为引脚列表');
+    for (const pin of value.noConnect) {
+      assert.ok(typeof pin === 'string' && /^[A-Z]+[0-9]+\.[A-Za-z0-9_+-]+$/.test(pin) &&
+        refs.has(pin.split('.')[0]) && !endpoints.has(pin), '非连接引脚须存在且不得重复或同时接网');
+      endpoints.add(pin);
+    }
+  }
   return value as CircuitPlan;
 }
 
@@ -78,4 +87,22 @@ export function verifySchematic(plan: CircuitPlan, netlist: string) {
   const actual = readNetlist(netlist).map(net => JSON.stringify({ name: net.name, members: net.members.sort() })).sort();
   return { status: JSON.stringify(expected) === JSON.stringify(actual) ? 'pass' : 'fail',
     expectedNetworks: plan.nets.length, actualNetworks: actual.length };
+}
+
+export const readNoConnectCode = `
+  const endpoints=[];
+  for(const part of await eda.sch_PrimitiveComponent.getAll()){
+    const ref=part.getState_Designator();
+    if(!ref)continue;
+    const pins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(part.getState_PrimitiveId());
+    if(!Array.isArray(pins))throw Error('未能读取画布引脚 '+ref);
+    for(const pin of pins)if(pin.getState_NoConnected())endpoints.push(ref+'.'+pin.getState_PinNumber());
+  }
+  return endpoints;
+`;
+
+export function verifyNoConnect(plan: CircuitPlan, actual: string[]) {
+  const expected = [...(plan.noConnect ?? [])].sort();
+  const observed = [...actual].sort();
+  return { status: JSON.stringify(expected) === JSON.stringify(observed) ? 'pass' : 'fail', expected, observed };
 }

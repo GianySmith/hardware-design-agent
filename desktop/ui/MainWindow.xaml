@@ -60,6 +60,7 @@
       <TextBox x:Name="RequirementBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" MinHeight="160" FontSize="13"/>
       <WrapPanel Grid.Row="1" Margin="0,11,0,14">
        <Button x:Name="ExampleButton" Content="RC 示例需求" FontSize="11" Padding="10,6" MinHeight="30" Margin="0,0,6,6"/>
+       <Button x:Name="TestPointButton" Content="新增测试点示例" Visibility="Collapsed" FontSize="11" Padding="10,6" MinHeight="30" Margin="0,0,6,6"/>
        <Button x:Name="MissingButton" Content="缺参数示例" FontSize="11" Padding="10,6" MinHeight="30" Margin="0,0,6,6"/>
        <Button x:Name="ViewExampleButton" Content="查看示例成品" FontSize="11" Padding="10,6" MinHeight="30" Margin="0,0,0,6"/>
       </WrapPanel>

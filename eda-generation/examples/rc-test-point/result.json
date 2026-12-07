@@ -1,0 +1,138 @@
+{
+  "source": "<workspace>/desktop\\runs\\installed-workspace-1\\runs\\2026-12-06T17-18-21-454Z-execute-da4587\\engineering\\design",
+  "startedAt": "2026-12-07T01:44:05.292Z",
+  "request": {
+    "requirement": "在 RC 低通板的输出端 P2.1 加一个 Keystone 5014 测试点 TP1，使用立创料号 C238128。在原理图 (910, 660) 放置 TP1，PCB 顶层坐标为 (25 mm, 20 mm)，两处旋转均为 0°。锁定原有器件、板框和铜线，只允许在输出网络新增测试点的连线。",
+    "replacements": [],
+    "addition": {
+      "ref": "TP1",
+      "lcsc": "C238128",
+      "schematic": {
+        "x": 910,
+        "y": 660,
+        "rotation": 0
+      },
+      "pcb": {
+        "xMm": 25,
+        "yMm": 20,
+        "rotation": 0
+      },
+      "connections": [
+        {
+          "pin": "1",
+          "net": "OUT"
+        }
+      ]
+    }
+  },
+  "locks": [
+    "schematic identities and pin geometry",
+    "existing endpoints",
+    "PCB component identities and placement",
+    "copper",
+    "vias",
+    "outline"
+  ],
+  "currentStep": "add TP1",
+  "schematicPreservation": {
+    "status": "pass",
+    "problems": []
+  },
+  "netlistVerification": {
+    "status": "pass",
+    "expectedNetworks": 3,
+    "actualNetworks": 3
+  },
+  "erc": [],
+  "bomVerification": {
+    "status": "pass"
+  },
+  "routingExitCode": 0,
+  "pcbPreservation": {
+    "status": "pass",
+    "sufficientEvidence": true,
+    "preserved": {
+      "components": true,
+      "copper": true,
+      "vias": true,
+      "outlines": true
+    },
+    "recreatedComponents": [],
+    "copperCount": 26,
+    "viaCount": 0,
+    "addedComponent": {
+      "id": "41cfe36aad2faca1",
+      "uid": "gge5",
+      "ref": "TP1",
+      "x": 984.252,
+      "y": -787.4016,
+      "rotation": 0,
+      "layer": 1
+    },
+    "addedCopper": [
+      {
+        "id": "18d2ac796ef67c2e",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 984.3,
+        "startY": -787.4,
+        "endX": 985.087,
+        "endY": -787.375,
+        "width": 10,
+        "locked": false
+      },
+      {
+        "id": "bf1c078114095d29",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 985.087,
+        "startY": -787.375,
+        "endX": 922.095,
+        "endY": -724.383,
+        "width": 10,
+        "locked": false
+      },
+      {
+        "id": "9be336cfc4797d71",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 922.095,
+        "startY": -724.383,
+        "endX": 811.859,
+        "endY": -724.383,
+        "width": 10,
+        "locked": false
+      },
+      {
+        "id": "c898a93e2462d6ce",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 811.859,
+        "startY": -724.383,
+        "endX": 776.426,
+        "endY": -688.95,
+        "width": 10,
+        "locked": false
+      },
+      {
+        "id": "a1a1ca9a6fc71861",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 776.426,
+        "startY": -688.95,
+        "endX": 776.8,
+        "endY": -689,
+        "width": 10,
+        "locked": false
+      }
+    ],
+    "addedVias": []
+  },
+  "pcbBomVerification": {
+    "status": "pass",
+    "differences": []
+  },
+  "status": "pass",
+  "finalProject": "<workspace>/eda-generation\\runs\\rc-add-tp-visible-2\\pcb\\project",
+  "finishedAt": "2026-12-07T01:46:11.215Z"
+}

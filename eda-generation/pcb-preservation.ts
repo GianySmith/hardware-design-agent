@@ -45,7 +45,9 @@ function signature(items: Primitive[]) {
   return JSON.stringify(canonical([...items].sort((a, b) => a.id.localeCompare(b.id))));
 }
 
-export function verifyPreservation(before: PcbSnapshot, after: PcbSnapshot, allowedReplacementRefs: string[] = []) {
+export type PcbAddition = { ref: string; nets: string[] };
+
+export function verifyPreservation(before: PcbSnapshot, after: PcbSnapshot, allowedReplacementRefs: string[] = [], addition?: PcbAddition) {
   // importChanges can recreate only the replaced PCB component's primitive ID.
   // A verified, unique schematic Unique ID is required to retain its identity.
   signature(before.components); signature(after.components);
@@ -60,13 +62,24 @@ export function verifyPreservation(before: PcbSnapshot, after: PcbSnapshot, allo
     }
     return current;
   });
-  const preserved = { components: signature(before.components) === signature(normalized),
-    ...Object.fromEntries((['copper', 'vias', 'outlines'] as const)
-    .map(key => [key, signature(before[key]) === signature(after[key])]))
-  };
+  const newParts = addition ? normalized.filter(part => part.ref === addition.ref) : [];
+  const unchanged = normalized.filter(part => !newParts.includes(part));
+  function checkRouting(key: 'copper' | 'vias') {
+    const afterSignature = signature(after[key]);
+    if (!addition) return { preserved: signature(before[key]) === afterSignature, added: [] };
+    const ids = new Set(before[key].map(item => item.id));
+    const added = after[key].filter(item => !ids.has(item.id));
+    return { preserved: signature(before[key]) === signature(after[key].filter(item => ids.has(item.id))) &&
+      added.every(item => typeof item.net === 'string' && addition.nets.includes(item.net)), added };
+  }
+  const copper = checkRouting('copper'), vias = checkRouting('vias');
+  const preserved = { components: signature(before.components) === signature(unchanged) &&
+      (!addition || newParts.length === 1 && !!newParts[0].uid && !before.components.some(part => part.uid === newParts[0].uid)),
+    copper: copper.preserved, vias: vias.preserved, outlines: signature(before.outlines) === signature(after.outlines) };
   const sufficientEvidence = before.components.length > 0 && before.copper.length > 0 && before.outlines.length > 0;
   return { status: sufficientEvidence && Object.values(preserved).every(Boolean) ? 'pass' : 'fail',
-    sufficientEvidence, preserved, recreatedComponents, copperCount: after.copper.length, viaCount: after.vias.length };
+    sufficientEvidence, preserved, recreatedComponents, copperCount: after.copper.length, viaCount: after.vias.length,
+    ...(addition ? { addedComponent: newParts[0], addedCopper: copper.added, addedVias: vias.added } : {}) };
 }
 
 export function verifyLockedPlacement(plan: CircuitPlan, snapshot: PcbSnapshot) {

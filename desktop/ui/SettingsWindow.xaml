@@ -15,6 +15,7 @@
    <TextBlock x:Name="CredentialHint" Text="不保存时，密钥只在本次应用会话中使用。" FontSize="10" Foreground="#748096" TextWrapping="Wrap" Margin="0,0,0,14"/>
    <TextBlock Text="嘉立创 EDA 客户端"/>
    <DockPanel><Button x:Name="BrowseEdaButton" DockPanel.Dock="Right" Content="选择程序" Margin="8,5,0,12"/><TextBox x:Name="EdaPathBox" ToolTip="留空时从 PATH 查找 lceda-pro.exe"/></DockPanel>
+   <CheckBox x:Name="ShowEdaBox" Content="显示嘉立创执行窗口" FontSize="11" Margin="0,0,0,12"/>
    <TextBlock Text="设计保存位置"/>
    <DockPanel><Button x:Name="BrowseWorkspaceButton" DockPanel.Dock="Right" Content="选择位置" Margin="8,5,0,12"/><TextBox x:Name="WorkspaceBox" IsReadOnly="True"/></DockPanel>
    <TextBlock x:Name="SettingsMessage" Foreground="#748096" TextWrapping="Wrap" FontSize="11" Text="需要已安装支持 CLI 的嘉立创 EDA 专业版。模型规划使用你的 API 账户，本机执行工程操作。"/>

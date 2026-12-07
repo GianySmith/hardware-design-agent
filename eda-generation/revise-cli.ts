@@ -2,9 +2,9 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'nod
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { runLceda } from '../eda-acceptance/lceda.ts';
-import { readBom } from '../eda-acceptance/exports.ts';
-import { parseCircuit, verifySchematic } from './circuit.ts';
+import { openLceda, runLceda } from '../eda-acceptance/lceda.ts';
+import { compareBom, readBom } from '../eda-acceptance/exports.ts';
+import { parseCircuit, readNoConnectCode, verifyNoConnect, verifySchematic } from './circuit.ts';
 import { deviceQuery } from './device-query.ts';
 import { parseRevision, revisionPlan, verifySchematicRevision } from './revision.ts';
 import type { SchematicPart } from './revision.ts';
@@ -17,7 +17,8 @@ import { baselineFingerprint } from './revision-review.ts';
 
 class VerificationFailure extends Error {}
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { 'baseline-digest': { type: 'string' } } });
+const { values, positionals } = parseArgs({ allowPositionals: true,
+  options: { 'baseline-digest': { type: 'string' }, visible: { type: 'boolean' } } });
 const [sourceArg, requestArg, runArg, ...extra] = positionals;
 if (!sourceArg || !requestArg || extra.length) throw Error('用法：revise-cli.ts <基准案例目录> <改版请求.json> [新输出目录]');
 const source = resolve(sourceArg), run = resolve(runArg ?? 'eda-generation/runs/revision-' + Date.now());
@@ -28,7 +29,7 @@ const plan = revisionPlan(baseline, request);
 const indices = readdirSync(join(source, 'project')).filter(file => file.endsWith('.eprj3'));
 if (indices.length !== 1) throw Error('基准案例须包含唯一 project/*.eprj3');
 const evidence: Record<string, unknown> = { source, startedAt: new Date().toISOString(), request,
-  locks: ['schematic identities and pin geometry', 'connectivity', 'PCB component identities and placement', 'copper', 'vias', 'outline'] };
+  locks: ['schematic identities and pin geometry', 'existing endpoints', 'PCB component identities and placement', 'copper', 'vias', 'outline'] };
 let initialized = false, session: string | undefined;
 const save = (name: string, value: unknown) => writeFileSync(join(run, name), JSON.stringify(value, null, 2) + '\n');
 const invoke = (step: string, code: string) => {
@@ -48,27 +49,35 @@ async function main() {
   cpSync(join(source, 'project'), join(run, 'project'), { recursive: true, errorOnExist: true, force: false });
   if (values['baseline-digest'] && baselineFingerprint(run, baselineContents).digest !== values['baseline-digest'])
     throw new VerificationFailure('执行副本与已确认的基准工程不符，请重新规划');
-  const projectPath = join(run, 'project', indices[0]).replaceAll('\\', '/');
-  const sheets = Object.keys(JSON.parse(readFileSync(projectPath, 'utf8')).profile?.sheets ?? {});
-  if (sheets.length !== 1) throw Error('当前改版要求单张原理图');
-  function open() {
-    session = (runLceda('open', '--path', projectPath, '--headless', 'true') as { sessionId: string }).sessionId;
+  const projectPath = join(run, 'project', indices[0]);
+  const profile = JSON.parse(readFileSync(projectPath, 'utf8')).profile;
+  const sheets = Object.keys(profile?.sheets ?? {});
+  const pcbs = Object.keys(profile?.pcbs ?? {});
+  if (sheets.length !== 1 || pcbs.length !== 1) throw Error('当前改版要求单板和单张原理图');
+  async function open() {
+    const opened = openLceda(projectPath, values.visible);
+    session = opened.sessionId;
     if (!session) throw Error('无法创建本次改版会话');
-    invoke('等待工作区加载', `return await eda.dmt_Project.waitForReady(${JSON.stringify(projectPath)},15000);`);
-    const page = invoke('确认原理图页已加载', `
-      for(let i=0;i<40;i++){
-        const pages=await eda.dmt_Schematic.getAllSchematicPagesInfo();
-        if(pages?.length===1&&pages[0].uuid===${JSON.stringify(sheets[0])})return pages[0].uuid;
-        await new Promise(r=>setTimeout(r,500));
+    if (typeof opened.path !== 'string' || resolve(opened.path) !== resolve(projectPath)) throw Error('嘉立创打开的路径与改版副本不同');
+    console.log('等待工作区加载并核对工程树');
+    const deadline = Date.now() + 60000;
+    do {
+      const state = runLceda('invoke', '--session', session, '--ext-uuid', 'eda', '--timeout', '8000', '--code', `
+        const project=await eda.dmt_Project.getCurrentProjectInfo();
+        return {projectId:project?.uuid,boards:project?.data?.map(board=>({pcb:board.pcb?.uuid,pages:board.schematic?.page?.map(page=>page.uuid)}))};
+      `) as { projectId?: string; boards?: { pcb?: string; pages?: string[] }[] };
+      save('last-open.json', state);
+      if (state?.boards?.some(board => board.pcb === pcbs[0] && board.pages?.includes(sheets[0]))) {
+        const tab = invoke('打开原理图', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(sheets[0])});`);
+        if (typeof tab !== 'string') throw Error('原理图页打开失败：' + JSON.stringify(tab));
+        invoke('等待原理图画布就绪', `return await eda.dmt_EditorControl.waitForDocumentReady(${JSON.stringify(tab)});`);
+        return tab;
       }
-      throw Error('工作区单页原理图尚未加载');
-    `) as string;
-    const tab = invoke('打开原理图', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(page)});`);
-    if (typeof tab !== 'string') throw Error('原理图页打开失败：' + JSON.stringify(tab));
-    invoke('等待原理图画布就绪', `return await eda.dmt_EditorControl.waitForDocumentReady(${JSON.stringify(tab)});`);
-    return tab;
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    } while (Date.now() < deadline);
+    throw Error('嘉立创未加载目标工程树，查看 last-open.json');
   }
-  open();
+  await open();
   const target = invoke('确定改版目标', `
     const p=await eda.dmt_Project.getCurrentProjectInfo();
     const b=p?.data?.find(d=>d.schematic&&d.pcb);
@@ -76,9 +85,9 @@ async function main() {
     return {projectId:p.uuid,schematicName:b.schematic.name,pageName:b.schematic.page[0].name,pcb:b.pcb.uuid};
   `) as { projectId: string; schematicName: string; pageName: string; pcb: string };
   const identity = { projectId: target.projectId, schematicName: target.schematicName, pageName: target.pageName };
-  const partsCode = `
+  const partsCode = (refs: string[]) => `
     const result=[];
-    for(const ref of ${JSON.stringify(baseline.components.map(part => part.ref))}){
+    for(const ref of ${JSON.stringify(refs)}){
       const part=await eda.sch_SourcePrimitiveComponent.get({...${JSON.stringify(identity)},designator:ref});
       if(!part.ok)throw Error(JSON.stringify(part.error));
       result.push(part.value);
@@ -91,10 +100,13 @@ async function main() {
     if(!net||!bom)throw Error('改版导出失败');
     return {netlist:await net.text(),bom:await bom.text()};
   `;
-  const beforeParts = invoke('记录原理图器件身份和引脚', partsCode) as SchematicPart[];
+  const beforeParts = invoke('记录原理图器件身份和引脚', partsCode(baseline.components.map(part => part.ref))) as SchematicPart[];
   const original = invoke('读取基准网表和 BOM', exportCode) as { netlist: string; bom: string };
   save('schematic-before.json', beforeParts); save('exports-before.json', original);
   if (verifySchematic(baseline, original.netlist).status !== 'pass') throw new VerificationFailure('基准工程实际网表与计划不符');
+  if (baseline.noConnect?.length && verifyNoConnect(baseline,
+      invoke('核对基准非连接标记', readNoConnectCode) as string[]).status !== 'pass')
+    throw new VerificationFailure('基准工程非连接标记与计划不符');
   const originalBom = readBom(original.bom);
   if (originalBom.size !== baseline.components.length || baseline.components.some(part =>
     originalBom.get(part.ref)?.supplierPart !== part.lcsc || originalBom.get(part.ref)?.supplier !== 'LCSC'))
@@ -131,12 +143,45 @@ async function main() {
     `);
     save('replace-' + change.ref + '.json', result);
   }
+  if (request.addition) {
+    const { ref, lcsc, schematic, connections } = request.addition;
+    const selected = catalog.get(lcsc)!;
+    evidence.currentStep = 'add ' + ref;
+    save('result.json', evidence);
+    const result = invoke('新增 ' + ref + ' 并接入指定网络', `
+      const identity=${JSON.stringify(identity)};
+      const part=await eda.sch_SourcePrimitiveComponent.add({ ...identity,
+        libraryUuid:${JSON.stringify(selected.libraryUuid)},name:${JSON.stringify(selected.device.name)},
+        designator:${JSON.stringify(ref)},...${JSON.stringify(schematic)} });
+      if(!part.ok)throw Error(JSON.stringify(part.error));
+      const geometry=await eda.sch_SourcePin.getGeometry({...identity,primitiveId:part.value.primitiveId});
+      if(!geometry.ok)throw Error(JSON.stringify(geometry.error));
+      const connections=new Map(${JSON.stringify(connections.map(item => [item.pin, item.net]))});
+      const numbers=geometry.value.map(pin=>pin.pinNumber);
+      if(numbers.length!==connections.size || new Set(numbers).size!==numbers.length || numbers.some(number=>!connections.has(number)))
+        throw Error('新增器件实际引脚与请求定义不同');
+      const segments=[];
+      for(const pin of geometry.value){
+        const net=connections.get(pin.pinNumber);
+        const offset={left:[-30,0],right:[30,0],top:[0,30],bottom:[0,-30]}[pin.side];
+        if(!offset)throw Error('未知引脚方向 '+pin.side);
+        const x=pin.x+offset[0],y=pin.y+offset[1];
+        const wire=await eda.sch_SourcePrimitiveWire.add({...identity,net,line:[pin.x,pin.y,x,y]});
+        if(!wire.ok)throw Error(JSON.stringify(wire.error));
+        const label=await eda.sch_SourcePrimitiveAttribute.addNetLabel({...identity,net,x,y,rotation:0});
+        if(!label.ok)throw Error(JSON.stringify(label.error));
+        segments.push({pin:pin.pinNumber,net,wire:wire.value,label:label.value});
+      }
+      return {part:part.value,segments};
+    `);
+    save('add-' + ref + '.json', result);
+  }
   invoke('等待改版原理图落盘', `
     const saved=await eda.sch_SourceDocument.waitForPersistReady({projectId:${JSON.stringify(target.projectId)},timeoutMs:15000});
     if(!saved.ok)throw Error(JSON.stringify(saved.error));await eda.sch_Document.save();return saved;
   `);
-  close(); const tab = open();
-  const afterParts = invoke('重开后核对原理图身份和引脚', partsCode) as SchematicPart[];
+  close(); const tab = await open();
+  const afterParts = invoke('重开后核对原理图身份和引脚', partsCode(plan.components.map(part => part.ref))) as SchematicPart[];
   const revised = invoke('导出改版网表和 BOM', exportCode) as { netlist: string; bom: string };
   const erc = invoke('执行改版电气检查', 'return await eda.sch_Drc.check(true,false,true);') as { type: string }[];
   if (!Array.isArray(erc)) throw Error('电气检查没有返回明细');
@@ -144,6 +189,11 @@ async function main() {
   writeFileSync(join(run, 'schematic.net'), revised.netlist); writeFileSync(join(run, 'bom.tsv'), revised.bom);
   evidence.schematicPreservation = verifySchematicRevision(beforeParts, afterParts, request);
   evidence.netlistVerification = verifySchematic(plan, revised.netlist);
+  if (plan.noConnect?.length) {
+    const noConnect = verifyNoConnect(plan, invoke('复验非连接标记', readNoConnectCode) as string[]);
+    evidence.noConnectVerification = noConnect;
+    if (noConnect.status !== 'pass') throw new VerificationFailure('改版改变了原有非连接标记');
+  }
   evidence.erc = erc;
   const newBom = readBom(revised.bom), specs = specifications(plan.components);
   evidence.bomVerification = { status: newBom.size === plan.components.length && specs.every(spec => {
@@ -176,17 +226,18 @@ async function main() {
   save('result.json', evidence);
   const routed = spawnSync(process.execPath, [fileURLToPath(new URL('./route-cli.ts', import.meta.url)),
     join(run, 'pcb'), '--source', join(run, 'project'), '--circuit', join(run, 'circuit.json'), '--preserve',
-    '--replace-refs', request.replacements.map(part => part.ref).join(',')],
+    ...(request.replacements.length ? ['--replace-refs', request.replacements.map(part => part.ref).join(',')] : []),
+    ...(request.addition ? ['--add-ref', request.addition.ref] : []), ...(values.visible ? ['--visible'] : [])],
     { stdio: 'inherit', windowsHide: true, timeout: 600000 });
   if (routed.error) throw routed.error;
   evidence.routingExitCode = routed.status;
   if (routed.status === 2) throw new VerificationFailure('PCB 增量同步或锁定检查失败，查看 pcb/result.json');
   if (routed.status !== 0) throw Error('PCB 操作失败，查看 pcb/result.json');
   const finalPcb = JSON.parse(readFileSync(join(run, 'pcb', 'pcb-after.json'), 'utf8')) as PcbSnapshot;
-  evidence.pcbPreservation = verifyPreservation(originalPcb, finalPcb, request.replacements.map(part => part.ref));
+  evidence.pcbPreservation = verifyPreservation(originalPcb, finalPcb, request.replacements.map(part => part.ref),
+    request.addition ? { ref: request.addition.ref, nets: request.addition.connections.map(item => item.net) } : undefined);
   const pcbBom = readBom(readFileSync(join(run, 'pcb', 'bom.tsv'), 'utf8'));
-  evidence.pcbBomVerification = { status: pcbBom.size === newBom.size && [...newBom].every(([ref, material]) =>
-    JSON.stringify(pcbBom.get(ref)) === JSON.stringify(material)) ? 'pass' : 'fail' };
+  evidence.pcbBomVerification = compareBom(newBom, pcbBom);
   const metrics = evidence.metrics as { before: { status: string }; after: { status: string } } | undefined;
   evidence.status = (evidence.pcbPreservation as { status: string }).status !== 'pass' ||
     (evidence.pcbBomVerification as { status: string }).status !== 'pass' ? 'fail'
@@ -205,13 +256,14 @@ main().catch(error => {
     evidence.finishedAt = new Date().toISOString();
     if (initialized) {
       save('result.json', evidence);
-      const lines = ['# RC 工程增量改版记录', '', '状态：' + evidence.status, '',
+      const lines = ['# 工程增量改版记录', '', '状态 ' + evidence.status, '',
         '原始改版需求：', '', ...request.requirement.split(/\r?\n/).map(line => '> ' + line), '',
         '程序核对：', '', ...['schematicPreservation', 'netlistVerification', 'bomVerification', 'pcbPreservation', 'pcbBomVerification']
           .map(key => '- ' + key + '：' + ((evidence[key] as { status?: string } | undefined)?.status ?? '未执行')), '',
         '详细结论、实际器件规格、计算假设和新旧图元 ID 见 [result.json](result.json)。', '',
         'PCB 检查与制造导出见 [pcb/result.json](pcb/result.json)，最终可编辑工程位于 pcb/project。', '',
-        '本版仅执行明确列出的料号替换，锁定连接与已有铜线。库替换不兼容、几何变化或检查失败时保留草稿。'];
+        request.addition ? `新增 ${request.addition.ref}，允许在指定网络增加端点和铜线。原有器件与走线按改版前快照逐项复验。`
+          : '按请求替换料号，并复验连接与已有铜线。'];
       if (evidence.error) lines.push('', '停止原因：' + evidence.error);
       writeFileSync(join(run, 'report.md'), lines.join('\n') + '\n');
     }

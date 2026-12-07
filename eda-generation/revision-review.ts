@@ -50,11 +50,15 @@ function escape(text: string) {
 }
 
 export function renderRevisionReview(review: RevisionReview, circuit: CircuitPlan, currentValues: Map<string, string>) {
+  const { replacements, addition, rcLowPass } = review.proposal.request;
   const lines = ['# 增量改版计划', '', '**待核对，尚未修改工程**', '', escape(review.requirement), '',
-    '| 位号 | 基准料号 | 当前值 | 新料号 | 新值 |', '| --- | --- | --- | --- | --- |',
-    ...review.proposal.request.replacements.map(change => `| ${escape(change.ref)} | ${circuit.components.find(part => part.ref === change.ref)!.lcsc} | ${escape(currentValues.get(change.ref) ?? '未知')} | ${change.lcsc} | ${escape(change.expectedValue)} |`), '',
-    '锁定全部连接、原理图位置、PCB 布局、板框与已有铜线。同步后核对真实物料、引脚、ERC、DRC 和关闭重开的结果。', '',
-    ...(review.proposal.request.rcLowPass ? ['计算理想空载 RC 截止频率，并披露模型假设；计算不代表仿真或实测。', ''] : []),
+    ...(replacements.length ? ['| 位号 | 基准料号 | 当前值 | 新料号 | 新值 |', '| --- | --- | --- | --- | --- |',
+      ...replacements.map(change => `| ${escape(change.ref)} | ${circuit.components.find(part => part.ref === change.ref)!.lcsc} | ${escape(currentValues.get(change.ref) ?? '未知')} | ${change.lcsc} | ${escape(change.expectedValue)} |`), ''] : []),
+    ...(addition ? ['## 新增器件', '',
+      `${addition.ref} 使用 ${addition.lcsc}。原理图坐标 (${addition.schematic.x}, ${addition.schematic.y})，旋转 ${addition.schematic.rotation}°。PCB 顶层坐标 (${addition.pcb.xMm}, ${addition.pcb.yMm}) mm，旋转 ${addition.pcb.rotation}°。`, '',
+      ...addition.connections.map(({ pin, net }) => `- ${addition.ref}.${escape(pin)} 接到 ${escape(net)}。允许在该网络新增铜线。`), ''] : []),
+    '锁定原有网络端点、原理图位置、PCB 布局、板框与已有铜线。同步后核对真实物料、引脚、ERC、DRC 和关闭重开的结果。', '',
+    ...(rcLowPass ? ['按理想空载模型计算 RC 截止频率，并记录计算假设。', ''] : []),
     '逐字原文引用：', '', ...review.proposal.sources.map(source => '- ' + escape(source)), '',
     '请核对目标、否定条件和所有约束。原文引用用于定位，语义仍需人工核对。', '',
     '本计划绑定基准工程全部文件与当前请求；两者变化后须重新规划和核对。', '',

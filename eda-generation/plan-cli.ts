@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { configureModel } from '../eda-acceptance/agent.ts';
-import { runLceda } from '../eda-acceptance/lceda.ts';
+import { openLceda, runLceda } from '../eda-acceptance/lceda.ts';
 import { planGeneration } from './generation-planner.ts';
 import { libraryTools } from './library-tools.ts';
 
@@ -16,7 +16,7 @@ async function main() {
   const responses: unknown[] = [];
   const transcript: unknown[] = [];
   const { model, complete } = configureModel(process.env, { maxTokens: 4000, onResponse: metadata => responses.push(metadata) });
-  const session = runLceda('open', '--headless', 'true') as { sessionId: string };
+  const session = openLceda();
   const invoke = (code: string) => runLceda('invoke', '--session', session.sessionId, '--ext-uuid', 'eda', '--code', code);
   try {
     const result = await planGeneration(requirement, libraryTools(invoke), async (messages, tools) => {
@@ -47,6 +47,7 @@ async function main() {
         }),
         '', '| 网络 | 引脚连接 |', '| --- | --- |',
         ...result.plan.nets.map(net => `| ${net.name} | ${net.pins.join('、')} |`));
+      if (result.plan.noConnect?.length) lines.push('', '明确标为非连接的引脚 ' + result.plan.noConnect.join('、') + '。');
     }
     writeFileSync(resolve(output, 'review.md'), lines.join('\n') + '\n');
     console.log('计划状态 '+result.status+'，保存于 '+output);

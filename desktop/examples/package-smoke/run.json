@@ -1,0 +1,244 @@
+{
+  "unchangedAfterRefusal": true,
+  "verifiedFiles": 55,
+  "status": "pass",
+  "existingDirectoryRefused": true,
+  "build": {
+    "schemaVersion": 2,
+    "node": "v24.18.0",
+    "files": [
+      {
+        "path": "使用说明.txt",
+        "sha256": "47de9366590c693e3823321aace1d78e89c41a9979ae1850a6c5db20b50aa2ef"
+      },
+      {
+        "path": "app/desktop/app-service.ts",
+        "sha256": "4ac68048c25934d1155f64f1904bfb4b5cba3169880931f2ceddfa2631b10df2"
+      },
+      {
+        "path": "app/desktop/bridge.ts",
+        "sha256": "24725289de2fe1a9f5f34c98c464243ce937e995cea973c536653aa15b382160"
+      },
+      {
+        "path": "app/eda-acceptance/acceptance.ts",
+        "sha256": "dca7c7ddb88cdadc421ad65ca7f09198571544fb7d8c37558043de2677f276d0"
+      },
+      {
+        "path": "app/eda-acceptance/agent-cli.ts",
+        "sha256": "3dd8ff866dc22f49bbb019b898f106842d0a18ea2f232c8a717f75eb231f56bf"
+      },
+      {
+        "path": "app/eda-acceptance/agent.ts",
+        "sha256": "265caa1668227d2e8750b90e150b4950d41cae8564e5fc88fe0970b95b1c21f4"
+      },
+      {
+        "path": "app/eda-acceptance/exports.ts",
+        "sha256": "32dc4cd08209e868aa97a3ef8110e7470dd9d99fbbc7179a2db0ae5010f4debe"
+      },
+      {
+        "path": "app/eda-acceptance/lceda.ts",
+        "sha256": "bada3e2d84ee5578dd5827d518ab34938ff0eb22ddecaa4e36997708a6051e26"
+      },
+      {
+        "path": "app/eda-acceptance/report.ts",
+        "sha256": "1bb4facce2e184e624e388b4a423d16f84f6aecd4945253a220ed8cc18b87e31"
+      },
+      {
+        "path": "app/eda-acceptance/requirements.ts",
+        "sha256": "1e850c96b21823cc4cc2e80ab85ea29db606b43506c49f21e09bffedcc390228"
+      },
+      {
+        "path": "app/eda-acceptance/review.ts",
+        "sha256": "629a8d86cf105b745b20bf6ad02799c85edc77cdb288b6619979e5291dc4d1e6"
+      },
+      {
+        "path": "app/eda-generation/circuit.ts",
+        "sha256": "b70a103f059a6c315a06e914553c8a06538c30df9c4effa2f6f160b8c4f12da8"
+      },
+      {
+        "path": "app/eda-generation/device-query.ts",
+        "sha256": "eee824b94ac10b8e294f0daa4b49cfe092f9a191b479c6fb926be2ec99589fab"
+      },
+      {
+        "path": "app/eda-generation/examples/incomplete-filter.txt",
+        "sha256": "d0f7841579bcc21ab4e0103c43ff3a1d8d124453b4c2447b303b5c193c5df9b4"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-filter.txt",
+        "sha256": "faa6234933e837cb36a7bbd0978d6b80137ff9e3429e464c54a1a1425838d0c5"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/bom.tsv",
+        "sha256": "23d9f30b91986e600567fe0a9b880aee66bc85b5460f4f4721af896452385e23"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/circuit.json",
+        "sha256": "13401b99b9486f8806df0eb9b68b89bff4110ce9e1db19a86140068922bcdd7c"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/gerber.zip",
+        "sha256": "62d4c9792b4d4cf2555403bef3768bc81756c12581a5e283254021cfd6413f9c"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/pcb.png",
+        "sha256": "c028da2c4827889d74c02f21aff6ed454a86ec17375041f0266f34ac89382d9f"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/planning/circuit.json",
+        "sha256": "13401b99b9486f8806df0eb9b68b89bff4110ce9e1db19a86140068922bcdd7c"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/planning/model-responses.json",
+        "sha256": "976599a5c19fc852d818094b0d2f1a62ac8c87598ba5310697b557866b1c7d1d"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/planning/planning-record.json",
+        "sha256": "cd504d4bbf7bbf6f05da4ff7200d62203c34025d52cfa49c577be9eaba2828cc"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/planning/review.md",
+        "sha256": "217ff2aec172cc1543a6128a8424f837c8f75da561e3450c3cbe9986b80b80e8"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/project/eprj3-intro.md",
+        "sha256": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/project/pcb/PCB1.epcb2",
+        "sha256": "b94e03651e9b267914d0875c382a41ee1e90beeb7eca6f727e2bab98d1a2e369"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/project/rc-lowpass-filter-1796572408454.eprj3",
+        "sha256": "cd7714d94b2b0dcd32e14ad3884520dd7046125d6413ca16c5a397a3750500ce"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/project/sch/Schematic1/P1.esch2",
+        "sha256": "7cdfa6ac3d4584f288d725903001e4b65c55a3a7a858847efd457509484360a2"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/project/sch/Schematic1/Schematic1.ecfg",
+        "sha256": "3e354ad9d5df41636972c476422acf3acca8cbb60e32b99a3f43b82d4d649e0d"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/result.json",
+        "sha256": "7384d7ec4de52a12592fa7689dced09c8c3874f2910cc826124d8e908dbff91f"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/routing-result.json",
+        "sha256": "337a9c0d4c80954d483f612c8e959d11f0bfd0780625918840dfa1ec7f2f09c5"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/schematic.net",
+        "sha256": "f0fc09b5b5d53e323045d5b3ed3d359c8f268a68607d70efa306657bda450c1b"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-generated/schematic.png",
+        "sha256": "18c112a7adcc6c444858165cc9798804d29c54b72b0bd9d8e84db64efd1163f6"
+      },
+      {
+        "path": "app/eda-generation/examples/rc-revision.txt",
+        "sha256": "01c33b46dc6e34ab370478f1fbee819b86ac7464ef011454c5ec1db4b1e9fe96"
+      },
+      {
+        "path": "app/eda-generation/examples/unsupported-revision.txt",
+        "sha256": "1c1e39bde058ac546212122c1b8e72c3217d68b2a7aea8ebfb70389157c7cf78"
+      },
+      {
+        "path": "app/eda-generation/generate-cli.ts",
+        "sha256": "4fd02ae9f8a22f61e36e3090982b0e9993a99d2c6bcbb8f433db73a34ff212e0"
+      },
+      {
+        "path": "app/eda-generation/generation-planner.ts",
+        "sha256": "a2dda91da0f578809d2dc8390f789e9d9ded4b585390f239cc5a644c41a58afa"
+      },
+      {
+        "path": "app/eda-generation/library-tools.ts",
+        "sha256": "a0766a178cd1f88a4300980d64dc3c230f07d0ec4e359fbb422a0f42998e3024"
+      },
+      {
+        "path": "app/eda-generation/pcb-preservation.ts",
+        "sha256": "932c158aefd1b8f682fb79d51944c5737806d315431ca8405b071db4e0550bbe"
+      },
+      {
+        "path": "app/eda-generation/plan-cli.ts",
+        "sha256": "58a1c3a40d4ef3fc581e1ef9f27c82d92097a22c6741f03674f626a5357c4b6f"
+      },
+      {
+        "path": "app/eda-generation/rc-metrics.ts",
+        "sha256": "087244a93994c62842e0f4ca479e0fd5dfe48df61ffcb63b2ad85ef744b32e7c"
+      },
+      {
+        "path": "app/eda-generation/revise-cli.ts",
+        "sha256": "36c4772ae5520368d489d78112aae251d45c97c2d885ea0ba0be766507fce768"
+      },
+      {
+        "path": "app/eda-generation/revision-apply-cli.ts",
+        "sha256": "2ec980fb9320dfe887c6c2e574875c5fce1ac2d850163ba160eae2b03fd50571"
+      },
+      {
+        "path": "app/eda-generation/revision-plan-cli.ts",
+        "sha256": "2e85460c5efe00cde31f0806560d58dda3326bd2048808da0ccb475cd38c766f"
+      },
+      {
+        "path": "app/eda-generation/revision-planner.ts",
+        "sha256": "0bc1667a1863f409594f3522a695b37f273093dbda2943632a6620c63e76994a"
+      },
+      {
+        "path": "app/eda-generation/revision-review.ts",
+        "sha256": "30fbfb5c858f6dad88b5c1aeeef4943a658df62f80c52cd979c0a1f6e0ddec54"
+      },
+      {
+        "path": "app/eda-generation/revision.ts",
+        "sha256": "7abc4008c79b27e9865ec06d2c4bdac94beaa6d7f0a932612e192ddce750f2a7"
+      },
+      {
+        "path": "app/eda-generation/route-cli.ts",
+        "sha256": "05478a389bb899d4ad0ddfa270b52c598e85265b246f5df58beba11f86b36443"
+      },
+      {
+        "path": "app/eda-generation/verify-routing.ts",
+        "sha256": "63fde4dac88a3543ddfacc99dedbd1fb15b32005c8b90033c661c25b0cdbfe96"
+      },
+      {
+        "path": "HardwareDesignAgent.exe",
+        "sha256": "ea4f43b12dad4f4982da20ec2922f6768b0ab5448934b5811b9f78a687cf57a6"
+      },
+      {
+        "path": "LICENSE.txt",
+        "sha256": "e481081d40559af975a5813920f1f8c8f1acce6c2cbebd2dbdd0816b49147062"
+      },
+      {
+        "path": "licenses/Node-LICENSE.txt",
+        "sha256": "148eacf7863ef4329224a29398623077200a27194aa075569faf4a0a85566ca5"
+      },
+      {
+        "path": "licenses/THIRD-PARTY.md",
+        "sha256": "1df7fb81de24005543f5b4d33e10d57d6d1df39a76a3bae28dd32049093cb779"
+      },
+      {
+        "path": "runtime/node.exe",
+        "sha256": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de"
+      },
+      {
+        "path": "ui/MainWindow.xaml",
+        "sha256": "b8b32ba7f61385b291cc5f5980d1ada92069e0d0984949038b40c4b96f6664bf"
+      },
+      {
+        "path": "ui/SettingsWindow.xaml",
+        "sha256": "760bec88407613398f699a29329977d603ba7a60b2e38755b4ad8441f5168a58"
+      }
+    ],
+    "nodeSha256": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de",
+    "builtAt": "2026-12-06T17:13:54.9469857Z",
+    "sourceDirty": false,
+    "platform": "win-x64",
+    "version": "0.1.0-preview",
+    "sourceBaseCommit": "1a3443de5225af332953409c795426fad7931a2b"
+  },
+  "applicationFolder": "<workspace>/desktop\\dist\\HardwareDesignAgent-0.1.0-preview.1",
+  "extractExitCode": 0,
+  "node": "v24.18.0",
+  "installerSha256": "9436839a3221c733728b29bdc1eefebdc12b2b8435ce93c9088a4b8c9cf8801e",
+  "checkedAt": "2026-12-06T17:14:04.5405315Z",
+  "target": "<workspace>/desktop\\runs\\installed-0.1.0-preview.1"
+}

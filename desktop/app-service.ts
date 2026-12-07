@@ -8,11 +8,12 @@ import { runLceda } from '../eda-acceptance/lceda.ts';
 import { parseCircuit } from '../eda-generation/circuit.ts';
 import { parseDesignExports } from '../eda-acceptance/exports.ts';
 import { baselineFingerprint, makeRevisionReview } from '../eda-generation/revision-review.ts';
+import type { RevisionRequest } from '../eda-generation/revision.ts';
 
 export const engineRoot = fileURLToPath(new URL('../', import.meta.url));
 export type AppRequest = { operation: 'check' | 'example' | 'plan' | 'apply' | 'load' | 'open' | 'resume' | 'review';
   kind?: 'new' | 'revision'; requirement?: string; baseline?: string; workspace: string;
-  planFolder?: string; digest?: string; design?: string; runFolder?: string; example?: 'normal' | 'missing' | 'unsupported' };
+  planFolder?: string; digest?: string; design?: string; runFolder?: string; example?: 'normal' | 'missing' | 'unsupported' | 'test-point' };
 export type AppContext = { progress(text: string): void; cancelled(): boolean; cancelFile: string };
 
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
@@ -95,6 +96,9 @@ export function describeDesign(folder: string) {
       `${circuit.components.length} 个器件 · ${circuit.nets.length} 个网络 · ${circuit.board.widthMm} × ${circuit.board.heightMm} mm 双层板`,
       `ERC 错误 ${errors ?? '未知'}，警告 ${warnings ?? '未知'}；PCB 飞线 ${pcb.reopenedInspection?.ratlines?.total ?? '未知'}，DRC 违规 ${pcb.reopenedInspection?.drc?.totalCount ?? '未知'}`,
       `实际铜线 ${pcb.reopenedInspection?.copper?.length ?? '未知'} 段；保存后关闭重开检查 ${pcb.reopenedVerification?.status ?? '未知'}`,
+      ...(result.request?.addition && result.pcbPreservation?.status === 'pass' ? [
+        `新增 ${result.request.addition.ref}，补线 ${result.pcbPreservation.addedCopper.length} 段，原有走线与布局经过重开核对。`,
+      ] : []),
       ...(metric?.status === 'calculated' ? [`理想空载 RC 截止频率 ${metric.nominalHz.toFixed(2)} Hz，计算假设见运行记录；未仿真或实测。`] : [])].join('\n') };
 }
 
@@ -109,17 +113,24 @@ export function describePlan(folder: string) {
   const digest = desktopPlanDigest(folder, saved.kind);
   if (digest !== saved.digest || engineDigest !== saved.engineDigest) throw Error('工程或计划已经变化，请重新规划和核对');
   const reviewed = saved.kind === 'revision' ? json(join(folder, 'review.json')) : undefined;
-  const proposal = reviewed?.proposal.request;
+  const proposal: RevisionRequest | undefined = reviewed?.proposal.request;
+  const addition = proposal?.addition;
   const current = saved.kind === 'revision' ? parseDesignExports(json(join(folder, 'baseline-exports.json'))).materials : undefined;
-  const parts = saved.kind === 'revision' ? proposal.replacements.map(change => ({ Reference: change.ref,
+  const parts = proposal ? proposal.replacements.map(change => ({ Reference: change.ref,
     Current: `${current!.get(change.ref)!.displayedValue} / ${current!.get(change.ref)!.supplierPart}`,
     Target: `${change.expectedValue} / ${change.lcsc}` })) : circuit.components.map(part => ({ Reference: part.ref, Current: '新建',
     Target: `${record.parts.find(item => item.lcsc === part.lcsc)?.properties.Value ?? ''} / ${part.lcsc}` }));
+  if (addition) parts.push({ Reference: addition.ref, Current: '新增',
+    Target: `${record.parts.find(item => item.lcsc === addition.lcsc)?.name ?? ''} / ${addition.lcsc}` });
   return { status: 'pending_review', kind: saved.kind, baseline: saved.baseline ?? '', folder: dirname(folder), planFolder: folder,
     digest, requirement: reviewed?.requirement ?? circuit.requirement, parts,
-    details: saved.kind === 'revision' ? '保留全部连接、原理图位置、PCB 布局、板框和已有铜线。\n' +
+    details: proposal ? '锁定原有网络端点、原理图位置、PCB 布局、板框和已有铜线。\n' +
+      (addition ? `${addition.ref} 原理图 (${addition.schematic.x}, ${addition.schematic.y}) / ${addition.schematic.rotation}°，PCB 顶层 (${addition.pcb.xMm}, ${addition.pcb.yMm}) mm / ${addition.pcb.rotation}°。\n` +
+        addition.connections.map(item => `${addition.ref}.${item.pin} 接 ${item.net}，允许在该网络补线。`).join('\n') + '\n' : '') +
       (proposal.rcLowPass ? '计算理想空载 RC 截止频率，披露假设。\n' : '') + '\n原文引用：\n' + reviewed.proposal.sources.join('\n')
-      : `板框 ${circuit.board.widthMm} × ${circuit.board.heightMm} mm，双层，顶层器件。\n\n` + circuit.nets.map(net => `${net.name}：${net.pins.join('、')}`).join('\n'),
+      : [`板框 ${circuit.board.widthMm} × ${circuit.board.heightMm} mm，双层，顶层器件。`, '',
+        ...circuit.nets.map(net => `${net.name}：${net.pins.join('、')}`),
+        ...(circuit.noConnect?.length ? ['非连接引脚 ' + circuit.noConnect.join('、')] : [])].join('\n'),
     reviewText: readFileSync(join(folder, 'review.md'), 'utf8') };
 }
 
@@ -135,8 +146,10 @@ export async function appAction(request: AppRequest, context: AppContext): Promi
   if (request.operation === 'example') {
     const file = request.example === 'missing' ? 'incomplete-filter.txt' : request.example === 'unsupported' ? 'unsupported-revision.txt'
       : request.kind === 'revision' ? 'rc-revision.txt' : 'rc-filter.txt';
-    return { status: 'example', requirement: readFileSync(join(engineRoot, 'eda-generation/examples', file), 'utf8').trim(),
-      baseline: join(engineRoot, 'eda-generation/examples/rc-generated') };
+    const examples = join(engineRoot, 'eda-generation/examples');
+    const requirement = request.kind === 'revision' && request.example === 'test-point'
+      ? json(join(examples, 'rc-add-test-point.json')).requirement : readFileSync(join(examples, file), 'utf8').trim();
+    return { status: 'example', requirement, baseline: join(examples, 'rc-generated') };
   }
   if (request.operation === 'load' || request.operation === 'open') {
     if (!request.design) throw Error('请先选择设计');

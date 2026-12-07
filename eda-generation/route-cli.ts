@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'nod
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { runLceda, cleanupLceda } from '../eda-acceptance/lceda.ts';
+import { openLceda, runLceda, cleanupLceda } from '../eda-acceptance/lceda.ts';
 import { verifyRouting } from './verify-routing.ts';
 import type { Inspection } from './verify-routing.ts';
 import { parseCircuit, verifySchematic } from './circuit.ts';
@@ -13,7 +13,8 @@ import type { PcbSnapshot } from './pcb-preservation.ts';
 class VerificationFailure extends Error {}
 
 const { values, positionals } = parseArgs({ allowPositionals: true,
-  options: { source: { type: 'string' }, circuit: { type: 'string' }, preserve: { type: 'boolean' }, 'replace-refs': { type: 'string' } } });
+  options: { source: { type: 'string' }, circuit: { type: 'string' }, preserve: { type: 'boolean' },
+    'replace-refs': { type: 'string' }, 'add-ref': { type: 'string' }, visible: { type: 'boolean' } } });
 if (values.preserve && !values.circuit) throw Error('保留模式须提供电路定义');
 const replacementRefs = values['replace-refs']?.split(',') ?? [];
 if (replacementRefs.length && (!values.preserve || replacementRefs.some(ref => !/^[A-Z]+[0-9]+$/.test(ref))))
@@ -27,6 +28,10 @@ const sourceFile = indices[0];
 const circuit = values.circuit ? parseCircuit(JSON.parse(readFileSync(resolve(values.circuit), 'utf8'))) : undefined;
 if (circuit?.questions.length) throw Error('电路定义还有待确认问题');
 if (replacementRefs.some(ref => !circuit?.components.some(part => part.ref === ref))) throw Error('获准重建的位号不在电路定义中');
+const addition = values['add-ref'] ? { ref: values['add-ref'], nets: circuit?.nets.filter(net =>
+  net.pins.some(pin => pin.startsWith(values['add-ref'] + '.'))).map(net => net.name) ?? [] } : undefined;
+if (addition && (!values.preserve || !addition.nets.length || replacementRefs.includes(addition.ref)))
+  throw Error('新增器件须在保留模式下指定真实位号和连接');
 const run = resolve(positionals[0] ?? fileURLToPath(new URL('./runs/pcb-' + Date.now(), import.meta.url)));
 const placement = circuit ? Object.fromEntries(circuit.components.map(component => [component.ref, {
   x: component.pcb.xMm / 0.0254, y: -component.pcb.yMm / 0.0254, rotation: component.pcb.rotation,
@@ -68,8 +73,7 @@ async function main() {
   mkdirSync(run, { recursive: false });
   initialized = true;
   cpSync(fixtures, join(run, 'project'), { recursive: true, errorOnExist: true, force: false });
-  const opened = runLceda('open', '--path', join(run, 'project', sourceFile).replaceAll('\\', '/'),
-    '--headless', 'true') as { sessionId: string };
+  const opened = openLceda(join(run, 'project', sourceFile).replaceAll('\\', '/'), values.visible);
   session = opened.sessionId;
   if (!session) throw new Error('EDA 没有返回会话');
   const project = invoke('等待工程加载', `
@@ -104,7 +108,8 @@ async function main() {
   const before = values.preserve ? invoke('记录原 PCB 图元与几何', pcbSnapshotCode) as PcbSnapshot : undefined;
   if (before) {
     save('pcb-before.json', before);
-    if (!verifyLockedPlacement(circuit!, before)) throw new VerificationFailure('现有 PCB 布局与锁定计划不符');
+    const existing = addition ? { ...circuit!, components: circuit!.components.filter(part => part.ref !== addition.ref) } : circuit!;
+    if (!verifyLockedPlacement(existing, before)) throw new VerificationFailure('现有 PCB 布局与锁定计划不符');
     if (!before.copper.length || !before.outlines.length) throw new VerificationFailure('保留模式要求已有铜线和板框');
   }
   const imported = invoke('从原理图导入器件与网络',
@@ -129,17 +134,30 @@ async function main() {
     }));
   `);
   if (values.preserve) {
+    if (addition) invoke('仅放置新增 PCB 器件', `
+      const ref=${JSON.stringify(addition.ref)};
+      const matches=(await eda.pcb_PrimitiveComponent.getAll()).filter(part=>part.getState_Designator()===ref);
+      if(matches.length!==1)throw Error('新增 PCB 器件未唯一导入 '+ref);
+      await eda.pcb_PrimitiveComponent.modify(matches[0],${JSON.stringify(placement[addition.ref])});
+      await eda.pcb_Document.save();
+      return true;
+    `);
     const afterImport = invoke('核对导入后的锁定 PCB', pcbSnapshotCode) as PcbSnapshot;
     save('pcb-after-import.json', afterImport);
-    evidence.importPreservation = verifyPreservation(before!, afterImport, replacementRefs);
-    if ((evidence.importPreservation as { status: string }).status !== 'pass') throw new VerificationFailure('导入改版改变了锁定布局或已有铜线');
-    // This revision mode locks the existing copper. Routing changes require a new explicit scope.
+    const preserved = verifyPreservation(before!, afterImport, replacementRefs, addition);
+    evidence.importPreservation = preserved;
+    if (preserved.status !== 'pass' || before!.copper.length !== afterImport.copper.length || before!.vias.length !== afterImport.vias.length ||
+        !verifyLockedPlacement(circuit!, afterImport)) throw new VerificationFailure('导入后的 PCB 图元或新增器件位置与锁定计划不符');
     evidence.routing = { state: 'retained', reason: '按改版范围保留原有铜线，随后执行完整连接及 DRC 检查' };
-  } else {
+  }
+  if (!values.preserve || addition) {
+  const scope = addition ? { RoutingNets: addition.nets, ignoreNets: netNames.filter(net => !addition.nets.includes(net)),
+    existingPrimitiveMode: 'keep' } : {};
+  evidence.routingScope = scope;
   const job = invoke('启动嘉立创自动布线', `
-    return await eda.pcb_Document.startAutoRouting({optimization:2,
+    return await eda.pcb_Document.startAutoRouting({...${JSON.stringify(scope)},optimization:2,
       engineConfig:{layers:[{id:1,dir:'H'},{id:2,dir:'V'}],
-        classes:[{name:'signals',nets:${JSON.stringify(netNames)},width:10}]}});
+        classes:[{name:'signals',nets:${JSON.stringify(addition?.nets ?? netNames)},width:10}]}});
   `) as { jobId: string };
   if (!job?.jobId) throw new Error('没有返回布线任务');
   activeJob = job.jobId;
@@ -169,8 +187,7 @@ async function main() {
   save('result.json', evidence);
   runLceda('session', 'close', '--session', session, '--destroy');
   session = undefined;
-  const reopened = runLceda('open', '--path', join(run, 'project', sourceFile).replaceAll('\\', '/'),
-    '--headless', 'true') as { sessionId: string };
+  const reopened = openLceda(join(run, 'project', sourceFile).replaceAll('\\', '/'), values.visible);
   session = reopened.sessionId;
   if (!session) throw new Error('重新打开没有返回会话');
   invoke('重新加载并激活 PCB', `
@@ -189,13 +206,25 @@ async function main() {
   evidence.reopenedInspection = persisted;
   const verified = verifyRouting(evidence.schematic as string, persisted);
   evidence.reopenedVerification = verified;
-  if (before) {
-    const after = invoke('重开后检查所有锁定图元', pcbSnapshotCode) as PcbSnapshot;
+  if (circuit) {
+    const after = invoke('重开后检查布局、板框和布线图元', pcbSnapshotCode) as PcbSnapshot;
     save('pcb-after.json', after);
-    evidence.preservation = verifyPreservation(before, after, replacementRefs);
+    evidence.placementVerified = verifyLockedPlacement(circuit!, after);
+    if (before) {
+      evidence.preservation = verifyPreservation(before, after, replacementRefs, addition);
+      if (addition) evidence.addedRoutingVerified = after.copper.length > before.copper.length;
+    } else {
+      const expected = [0, 0, 'L', board.width, 0, board.width, -board.height, 0, -board.height, 0, 0];
+      const actual = after.outlines[0]?.polygon;
+      evidence.outlineVerified = after.outlines.length === 1 && Array.isArray(actual) && actual.length === expected.length &&
+        expected.every((value, index) => typeof value === 'number' ? typeof actual[index] === 'number' &&
+          Math.abs(actual[index] - value) < 1e-4 : actual[index] === value);
+    }
   }
   evidence.status = (evidence.verification as { status: string }).status === 'pass' && verified.status === 'pass' &&
-    (!before || (evidence.preservation as { status: string }).status === 'pass') ? 'pass' : 'fail';
+    (!circuit || evidence.placementVerified === true &&
+      (before ? (evidence.preservation as { status: string }).status === 'pass' : evidence.outlineVerified === true)) &&
+    (!addition || evidence.addedRoutingVerified === true) ? 'pass' : 'fail';
   if (evidence.status === 'pass') {
     const artifacts = invoke('导出制造资料和 PCB 预览', `
       async function encoded(file){

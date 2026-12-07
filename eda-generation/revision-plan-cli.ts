@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { configureModel } from '../eda-acceptance/agent.ts';
-import { exportLcedaProject, runLceda } from '../eda-acceptance/lceda.ts';
+import { exportLcedaProject, openLceda, runLceda } from '../eda-acceptance/lceda.ts';
 import { parseDesignExports } from '../eda-acceptance/exports.ts';
 import { parseCircuit, verifySchematic } from './circuit.ts';
 import { libraryTools } from './library-tools.ts';
@@ -32,7 +32,7 @@ async function main() {
         circuit.components.some(part => baseline.materials.get(part.ref)?.supplierPart !== part.lcsc ||
           baseline.materials.get(part.ref)?.supplier !== 'LCSC')) throw Error('实际基准网表或物料与电路定义不符');
     save('baseline-exports.json', exported); save('baseline-files.json', fingerprint);
-    session = (runLceda('open', '--headless', 'true') as { sessionId: string }).sessionId;
+    session = openLceda().sessionId;
     if (!session) throw Error('器件查询会话创建失败');
     const library = libraryTools(code => runLceda('invoke', '--session', session!, '--ext-uuid', 'eda', '--code', code));
     const result = await planRevision(requirement, circuit, baseline, library, async (messages, definitions) => {

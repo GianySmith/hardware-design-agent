@@ -46,7 +46,15 @@ node eda-generation/plan-cli.ts eda-generation/examples/incomplete-filter.txt ed
 
 ## 在已布线工程上增量换料
 
-目前支持自然语言生成换料计划，核对后执行明确指定料号和值的器件替换，并锁定原连接、原理图引脚几何、PCB 布局、板框和已有铜线。需要重新连接或重新布线的改版仍待实现。
+已实测自然语言换料，核对后执行明确指定料号和值的器件替换，并锁定原连接、原理图引脚几何、PCB 布局、板框和已有铜线。新增器件与局部补线已接入同一规划和核对流程，结构化请求已在实机完成过一次新增测试点。
+
+新增测试点的本地验收用例可直接执行结构化请求，便于复查工程步骤。
+
+```powershell
+node eda-generation/revise-cli.ts eda-generation/examples/rc-generated eda-generation/examples/rc-add-test-point.json eda-generation/runs/tp-demo
+```
+
+实测输入为已换为 20 kΩ 的 RC 工程。原理图及 PCB 的 `OUT` 网络新增 `TP1.1`，BOM 新增 Keystone 5014（C238128），原有 21 段铜线的图元、坐标、线宽、图层、网络和锁定状态保留，新增 5 段顶层线。重开后飞线和 DRC 违规均为 0。加载失败时可在 `last-open.json` 查看工程树，确认保存已打开的工程后，可用 `--visible` 在新的可见会话复跑。 [真实输出](examples/rc-test-point/pcb/project) · [前后核对](examples/rc-test-point/result.json) · [布线记录](examples/rc-test-point/pcb/result.json) · [立创商城料号](https://item.szlcsc.com/237376.html)
 
 先从实际基准工程副本读取网表与 BOM，由模型只读查询位号和正式器件库，生成计划：
 

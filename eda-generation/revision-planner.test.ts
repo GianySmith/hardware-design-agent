@@ -62,6 +62,25 @@ test('跳过工程查询、未查替代料或编造规格均不能产生可执�
   }
 });
 
+test('新增器件规划使用实际网络和器件库引脚，拒绝遗漏引脚或编造网络', async () => {
+  const additionRequest = JSON.parse(read('rc-add-test-point.json'));
+  const lcsc = additionRequest.addition.lcsc;
+  const additionPart = { ...part, lcsc, properties: { ...part.properties, 'Supplier Part': lcsc }, pins: part.pins.slice(0, 1) };
+  for (const mode of ['pass', 'unknown-net', 'missing-pin']) {
+    const proposed = structuredClone(additionRequest);
+    if (mode === 'unknown-net') proposed.addition.connections[0].net = 'UNKNOWN';
+    let turn = 0;
+    const result = await planRevision(proposed.requirement, circuit, design,
+      { ...library, async lookup() { return mode === 'missing-pin' ? { ...additionPart, pins: part.pins } : additionPart; } },
+      async messages => {
+        if (!turn++) return { role: 'assistant', content: null, tool_calls: [calls[0], call('addition', 'lookup_part', { lcsc })] };
+        if (messages.at(-1)?.role === 'user') return { role: 'assistant', content: '{"questions":["请核对网络或引脚"]}' };
+        return { role: 'assistant', content: JSON.stringify({ request: proposed, sources: [proposed.requirement], questions: [] }) };
+      });
+    assert.equal(result.status, mode === 'pass' ? 'pending_review' : 'indeterminate', mode);
+  }
+});
+
 test('漏掉带否定条件的完整原句须修正；超范围需求明确返回问题', async () => {
   let turn = 0;
   const result = await planRevision(requirement, circuit, design, library, async messages => {

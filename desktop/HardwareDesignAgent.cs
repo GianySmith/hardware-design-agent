@@ -15,6 +15,7 @@ using Forms = System.Windows.Forms;
 public sealed class AgentSettings {
  public string Provider = "DeepSeek", BaseUrl = "https://api.deepseek.com", Model = "deepseek-flash", EdaCli = "", Workspace = "", EncryptedKey = "";
  public bool RememberKey = false;
+ public bool ShowEdaWindows = false;
 }
 public sealed class PartRow { public string Reference { get; set; } public string Current { get; set; } public string Target { get; set; } }
 
@@ -71,6 +72,7 @@ public sealed class HardwareAgent {
   Control<Button>("CancelButton").Click+=(s,e)=>Cancel();
   Control<Button>("SettingsButton").Click+=(s,e)=>ShowSettings();
   Control<Button>("ExampleButton").Click+=(s,e)=>Start(new Dictionary<string,object>{{"operation","example"},{"kind",Kind},{"example","normal"}});
+  Control<Button>("TestPointButton").Click+=(s,e)=>Start(new Dictionary<string,object>{{"operation","example"},{"kind",Kind},{"example","test-point"}});
   Control<Button>("MissingButton").Click+=(s,e)=>Start(new Dictionary<string,object>{{"operation","example"},{"kind",Kind},{"example",Kind=="new"?"missing":"unsupported"}});
   Control<Button>("ViewExampleButton").Click+=(s,e)=>LoadDesign(Path.Combine(root,"app","eda-generation","examples","rc-generated"));
   Control<Button>("LoadButton").Click+=(s,e)=>ChooseDesign(false);
@@ -83,7 +85,13 @@ public sealed class HardwareAgent {
   Control<Button>("FolderButton").Click+=(s,e)=> { if(Directory.Exists(currentFolder))Process.Start("explorer.exe",Quote(currentFolder)); };
   Control<Button>("ResumeButton").Click+=(s,e)=>Start(new Dictionary<string,object>{{"operation","resume"},{"runFolder",resumeFolder}});
   requirement.TextChanged+=(s,e)=> { if(!settingInput)ClearPlan(); };
-  kind.SelectionChanged+=(s,e)=> { if(window==null)return;ClearPlan();Control<StackPanel>("BaselinePanel").Visibility=Kind=="revision"?Visibility.Visible:Visibility.Collapsed; };
+  kind.SelectionChanged+=(s,e)=> {
+   if(window==null)return;
+   ClearPlan();
+   var visibility=Kind=="revision"?Visibility.Visible:Visibility.Collapsed;
+   Control<StackPanel>("BaselinePanel").Visibility=visibility;
+   Control<Button>("TestPointButton").Visibility=visibility;
+  };
   approval.Checked+=(s,e)=>UpdateButtons();approval.Unchecked+=(s,e)=>UpdateButtons();
   window.Closing+=(s,e)=> { if(busy){e.Cancel=true;closeAfterStop=true;Cancel();stageText.Text="正在停止当前任务，清理完成后关闭窗口。";} };
   window.ContentRendered+=(s,e)=>Start(new Dictionary<string,object>{{"operation","check"}});
@@ -96,7 +104,7 @@ public sealed class HardwareAgent {
  }
  void UpdateButtons() {
   if(window==null)return;
-  foreach(string name in new[]{"PlanButton","SettingsButton","ExampleButton","MissingButton","ViewExampleButton","LoadButton","LoadPlanButton","ChooseBaselineButton"})Control<Button>(name).IsEnabled=!busy;
+  foreach(string name in new[]{"PlanButton","SettingsButton","ExampleButton","TestPointButton","MissingButton","ViewExampleButton","LoadButton","LoadPlanButton","ChooseBaselineButton"})Control<Button>(name).IsEnabled=!busy;
   requirement.IsEnabled=!busy;kind.IsEnabled=!busy;
   Control<Button>("CancelButton").IsEnabled=busy&&operation!="check"&&operation!="load"&&operation!="example"&&operation!="open";
   Control<Button>("ExecuteButton").IsEnabled=!busy&&!String.IsNullOrEmpty(digest)&&approval.IsChecked==true;
@@ -142,6 +150,7 @@ public sealed class HardwareAgent {
    info.EnvironmentVariables.Remove("NODE_OPTIONS");
    info.EnvironmentVariables.Remove("EDA_AGENT_CANCEL_FILE");
    if(!String.IsNullOrWhiteSpace(settings.EdaCli))info.EnvironmentVariables["LCEDA_CLI"]=settings.EdaCli;
+   info.EnvironmentVariables["LCEDA_SHOW_WINDOWS"]=settings.ShowEdaWindows?"1":"0";
    if(settings.Provider=="DeepSeek") {
     info.EnvironmentVariables.Remove("EDA_AGENT_BASE_URL");info.EnvironmentVariables.Remove("EDA_AGENT_API_KEY");info.EnvironmentVariables.Remove("EDA_AGENT_MODEL");
     if(!String.IsNullOrEmpty(sessionKey))info.EnvironmentVariables["DEEPSEEK_API_KEY"]=sessionKey;
@@ -223,6 +232,7 @@ public sealed class HardwareAgent {
   var provider=(ComboBox)dialog.FindName("ProviderBox");var address=(TextBox)dialog.FindName("BaseUrlBox");var model=(TextBox)dialog.FindName("ModelBox");
   var key=(PasswordBox)dialog.FindName("ApiKeyBox");var remember=(CheckBox)dialog.FindName("RememberBox");
   var eda=(TextBox)dialog.FindName("EdaPathBox");var workspace=(TextBox)dialog.FindName("WorkspaceBox");var message=(TextBlock)dialog.FindName("SettingsMessage");
+  var showEda=(CheckBox)dialog.FindName("ShowEdaBox");showEda.IsChecked=settings.ShowEdaWindows;
   provider.SelectedIndex=settings.Provider=="DeepSeek"?0:1;address.Text=settings.BaseUrl;model.Text=settings.Model;key.Password=sessionKey;remember.IsChecked=settings.RememberKey;
   eda.Text=settings.EdaCli;workspace.Text=settings.Workspace;address.IsReadOnly=provider.SelectedIndex==0;model.IsReadOnly=provider.SelectedIndex==0;
   string oldAddress=address.Text;
@@ -240,6 +250,7 @@ public sealed class HardwareAgent {
     if(String.IsNullOrWhiteSpace(model.Text))throw new Exception("请填写模型名称。");
     sessionKey=key.Password;settings.Provider=provider.SelectedIndex==0?"DeepSeek":"Compatible";settings.BaseUrl=address.Text.Trim();settings.Model=model.Text.Trim();
     settings.EdaCli=eda.Text.Trim();settings.Workspace=Path.GetFullPath(workspace.Text);settings.RememberKey=remember.IsChecked==true;
+    settings.ShowEdaWindows=showEda.IsChecked==true;
     settings.EncryptedKey=settings.RememberKey&&!String.IsNullOrEmpty(sessionKey)?Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(sessionKey),null,DataProtectionScope.CurrentUser)):"";
     Directory.CreateDirectory(profile);File.WriteAllText(settingsFile,json.Serialize(settings),new UTF8Encoding(false));dialog.Close();ClearPlan();Start(new Dictionary<string,object>{{"operation","check"}});
    }catch(Exception error){message.Text=error.Message;}

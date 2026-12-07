@@ -15,6 +15,12 @@ export function runLceda(command: string, ...args: string[]): unknown {
   return executeLceda(command, args);
 }
 
+export function openLceda(path?: string, visible = false) {
+  const args = path ? ['--path', path] : [];
+  const headless = !(visible || process.env.LCEDA_SHOW_WINDOWS === '1');
+  return runLceda('open', ...args, '--headless', String(headless)) as { sessionId: string; path?: string };
+}
+
 // Used only to cancel the caller's known job during cleanup after a stop request.
 export function cleanupLceda(command: string, ...args: string[]): unknown {
   return executeLceda(command, args);
@@ -87,9 +93,7 @@ function readProjectCopy(source: string) {
   if (dirname(stage) !== scratchRoot) throw new Error('无法确认临时目录的位置');
   try {
     const stagedProject = copyProject(source, stage);
-    const opened = runLceda('open', '--path', stagedProject.replaceAll('\\', '/'), '--headless', 'true') as {
-      sessionId?: string; path?: string;
-    } | undefined;
+    const opened = openLceda(stagedProject.replaceAll('\\', '/'));
     const session = opened?.sessionId;
     if (typeof session !== 'string' || !session) throw new Error('嘉立创 CLI 未返回会话 ID');
     const invoke = (step: string, code: string, initializing = false) => {

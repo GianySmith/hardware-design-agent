@@ -1,0 +1,59 @@
+{
+  "sourceCommit": "1a3443de5225af332953409c795426fad7931a2b",
+  "installerSha256": "9436839a3221c733728b29bdc1eefebdc12b2b8435ce93c9088a4b8c9cf8801e",
+  "model": "deepseek-flash",
+  "planningStatus": "pending_review",
+  "requirement": "在已经布线的 RC 滤波板上，将 R1 从 1kΩ（C176465）替换为 20kΩ（C58594）。保持电容、接口、原连接、原理图位置、PCB 布局、板框和已有铜线不变，核对新 BOM，并按理想空载 RC 模型计算改版前后的截止频率。",
+  "executionStatus": "pass",
+  "finishedAt": "2026-12-06T17:19:53.698Z",
+  "replacement": {
+    "ref": "R1",
+    "lcsc": "C58594",
+    "expectedValue": "20kΩ"
+  },
+  "schematicPreservation": {
+    "status": "pass",
+    "problems": []
+  },
+  "verifiedNetlist": {
+    "status": "pass",
+    "expectedNetworks": 3,
+    "actualNetworks": 3
+  },
+  "verifiedPcbBom": {
+    "status": "pass"
+  },
+  "pcbPreservation": {
+    "status": "pass",
+    "sufficientEvidence": true,
+    "preserved": {
+      "components": true,
+      "copper": true,
+      "vias": true,
+      "outlines": true
+    },
+    "recreatedComponents": [
+      {
+        "ref": "R1",
+        "uid": "gge2",
+        "beforeId": "2ebff874b5747d41",
+        "afterId": "55076c781316ec3e"
+      }
+    ],
+    "copperCount": 21,
+    "viaCount": 0
+  },
+  "reopenedVerification": {
+    "status": "pass",
+    "sameNetlist": true,
+    "fullyConnected": true,
+    "drcPassed": true,
+    "hasCopper": true,
+    "networkCount": 3
+  },
+  "reopenedRatlines": 0,
+  "reopenedDrcIssues": 0,
+  "nominalCutoffBeforeHz": 1591.5494309189535,
+  "nominalCutoffAfterHz": 79.57747154594766,
+  "projectFingerprint": "bc616a1288d245a1a77c704b5cd6c97268d056b375602d72b4f2d74cd86c60f7"
+}
