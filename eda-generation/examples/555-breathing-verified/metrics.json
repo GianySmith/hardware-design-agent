@@ -1,0 +1,65 @@
+{
+  "status": "calculated",
+  "designStatus": "pass",
+  "breathingPeriodSeconds": 3.0498475944637593,
+  "pwmCarrierHz": 2185.90157710449,
+  "programmedChargeCurrentMa": 108.53658536585365,
+  "nominalUsbInputLimitMa": 95,
+  "nominalFastChargeSafetyHours": 6.266666666666667,
+  "actualMaterial": {
+    "R6": {
+      "supplier": "LCSC",
+      "supplierPart": "C22961",
+      "manufacturerPart": "0603WAF2203T5E",
+      "footprint": "R0603",
+      "displayedValue": "220kΩ"
+    },
+    "C4": {
+      "supplier": "LCSC",
+      "supplierPart": "C89632",
+      "manufacturerPart": "CL31B106KBHNNNE",
+      "footprint": "C1206",
+      "displayedValue": "10uF"
+    },
+    "R7": {
+      "supplier": "LCSC",
+      "supplierPart": "C4216",
+      "manufacturerPart": "0603WAF3302T5E",
+      "footprint": "R0603",
+      "displayedValue": "33kΩ"
+    },
+    "C7": {
+      "supplier": "LCSC",
+      "supplierPart": "C1589",
+      "manufacturerPart": "CL10B103KB8NNNC",
+      "footprint": "C0603",
+      "displayedValue": "10nF"
+    },
+    "U1": {
+      "supplier": "LCSC",
+      "supplierPart": "C54313",
+      "manufacturerPart": "BQ24074RGTR",
+      "footprint": "QFN-16_L3.0-W3.0-P0.50-TL-EP1.7",
+      "displayedValue": ""
+    },
+    "R5": {
+      "supplier": "LCSC",
+      "supplierPart": "C25981",
+      "manufacturerPart": "0603WAF8201T5E",
+      "footprint": "R0603",
+      "displayedValue": "8.2kΩ"
+    },
+    "R4": {
+      "supplier": "LCSC",
+      "supplierPart": "C25819",
+      "manufacturerPart": "0603WAF4702T5E",
+      "footprint": "R0603",
+      "displayedValue": "47kΩ"
+    }
+  },
+  "assumptions": [
+    "振荡按 1/3 与 2/3 VDD 阈值、轨到轨输出和标称 RC 计算。",
+    "实际电流由充电设定值、USB 总输入限流、系统负载和热调节共同决定。",
+    "频率和充电参数为名义计算，灯效、充电曲线和温升须由样板验证。"
+  ]
+}

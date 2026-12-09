@@ -5,7 +5,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { configureModel } from '../eda-acceptance/agent.ts';
 import { runLceda } from '../eda-acceptance/lceda.ts';
-import { parseCircuit } from '../eda-generation/circuit.ts';
+import { describeTraceWidth, parseCircuit } from '../eda-generation/circuit.ts';
 import { parseDesignExports } from '../eda-acceptance/exports.ts';
 import { baselineFingerprint, makeRevisionReview } from '../eda-generation/revision-review.ts';
 import type { RevisionRequest } from '../eda-generation/revision.ts';
@@ -129,7 +129,7 @@ export function describePlan(folder: string) {
         addition.connections.map(item => `${addition.ref}.${item.pin} 接 ${item.net}，允许在该网络补线。`).join('\n') + '\n' : '') +
       (proposal.rcLowPass ? '计算理想空载 RC 截止频率，披露假设。\n' : '') + '\n原文引用：\n' + reviewed.proposal.sources.join('\n')
       : [`板框 ${circuit.board.widthMm} × ${circuit.board.heightMm} mm，双层，顶层器件。`, '',
-        ...circuit.nets.map(net => `${net.name}：${net.pins.join('、')}`),
+        ...circuit.nets.map(net => `${net.name}（${describeTraceWidth(net)}） ${net.pins.join('、')}`),
         ...(circuit.noConnect?.length ? ['非连接引脚 ' + circuit.noConnect.join('、')] : [])].join('\n'),
     reviewText: readFileSync(join(folder, 'review.md'), 'utf8') };
 }

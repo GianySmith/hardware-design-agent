@@ -10,10 +10,15 @@ export type CircuitPlan = {
     schematic: { x: number; y: number; rotation: number };
     pcb: { xMm: number; yMm: number; rotation: number };
   }[];
-  nets: { name: string; pins: string[] }[];
+  nets: { name: string; pins: string[]; traceWidthMil?: number; minTraceWidthMil?: number }[];
   noConnect?: string[];
   questions: string[];
 };
+
+export function describeTraceWidth(net: CircuitPlan['nets'][number]) {
+  const target = net.traceWidthMil ?? 10;
+  return net.minTraceWidthMil === undefined ? `${target} mil` : `${target} mil，允许缩至 ${net.minTraceWidthMil} mil`;
+}
 
 function record(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);
@@ -62,7 +67,12 @@ export function parseCircuit(value: unknown): CircuitPlan {
   for (const net of value.nets) {
     assert.ok(record(net) && typeof net.name === 'string' && /^[A-Za-z0-9_+.-]+$/.test(net.name) &&
       !names.has(net.name), '网络名无效或重复');
-    keys(net, ['name', 'pins']);
+    keys(net, ['name', 'pins', 'traceWidthMil', 'minTraceWidthMil']);
+    if ('traceWidthMil' in net) assert.ok(number(net.traceWidthMil, 6, 30), '指定的走线线宽须为 6–30 mil');
+    if ('minTraceWidthMil' in net) {
+      assert.ok(typeof net.traceWidthMil === 'number' && number(net.minTraceWidthMil, 5, net.traceWidthMil),
+        '允许缩颈时须同时给出目标线宽和不低于 5 mil 的最小线宽');
+    }
     assert.ok(Array.isArray(net.pins) && net.pins.length >= 2, '每个网络至少有两个端点');
     for (const pin of net.pins) {
       assert.ok(typeof pin === 'string' && /^[A-Z]+[0-9]+\.[A-Za-z0-9_+-]+$/.test(pin) &&

@@ -133,4 +133,8 @@ node --test eda-generation/*.test.ts eda-acceptance/*.test.ts
 
 新增用例覆盖任务结束却无铜线、仍有飞线、网表接错、DRC 检查不完整等情况。
 
+## 赛事 CLI 练习
+
+Type‑C 充电的 555 呼吸灯板已从空工程生成并重开复验。案例使用手工编制的 26 器件设计定义，涵盖显式非连接引脚、分网络线宽、真实库 BOM、自动布线和制造文件导出。 [电路、复现步骤与结果](examples/555-breathing.md)
+
 #嘉立创EDA AI生态热身赛

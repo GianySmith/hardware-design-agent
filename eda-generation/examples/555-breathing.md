@@ -1,0 +1,32 @@
+# Type‑C 充电的 555 呼吸灯板
+
+这是赛事 CLI 练习的独立电路案例。双层板为 46 × 32 mm。设计定义包含 26 个器件、18 个网络和 5 个有明确用途的非连接标记。 [赛事官网](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [电路定义](555-breathing.json)
+
+## 电路
+
+- J1 只接收 5 V。A5、B5 分别经独立的 5.1 kΩ 电阻接地，两组 VBUS 并到 U1 输入，地引脚与屏蔽脚接地。 [TI USB Type‑C 指南](https://www.ti.com/lit/eb/slyy228/slyy228.pdf) · [J1 器件资料](https://item.szlcsc.com/2774894.html)
+- U1 为 BQ24074，EN1、EN2 为低，选择 USB100 档，USB 总输入电流限值标称 95 mA。ISET 接 8.2 kΩ，可设电流名义值约 109 mA，实际电池充电电流受 USB 限流、系统负载及热调节约束。47 kΩ 的 TMR 对应约 6.27 小时的名义快充定时。VSS 和散热焊盘接地。BAT、OUT 各用 10 µF 旁路。 [BQ24074 数据手册](https://www.ti.com/lit/ds/symlink/bq24074.pdf)
+- J2 的 1 脚为 BAT+，2 脚为 GND，3 脚为电池贴合温感。电池包需自带保护，支持 4.2 V 终止电压和至少 100 mA 充电，并带与数据手册建议一致的 10 kΩ 103AT-2 温感。接电前按 J2 针序核对线束。 [BQ24074 温感输入](https://www.ti.com/lit/ds/symlink/bq24074.pdf#page=30)
+- U2、U3 各使用一个 TLC555I，灯效验证的 SYS 范围为 3.0–4.4 V。输出经电阻给定时电容充放电，电容电压在理想阈值 1/3 与 2/3 VDD 间变化。220 kΩ、10 µF 给出约 3.05 秒的包络，33 kΩ、10 nF 给出约 2.19 kHz 的载波。TLV7011 对两者比较，输出为低时通过 2.2 kΩ 点亮红色 LED。 [TLC555 数据手册](https://www.ti.com/lit/ds/symlink/tlc555.pdf) · [TLV7011 数据手册](https://www.ti.com/lit/ds/symlink/tlv7011.pdf)
+
+## 工程复现
+
+本机使用嘉立创专业版 4.1.117 和官方 CLI Skill 提供的检测脚本。运行记录放在新目录。 [官方 CLI Skill](https://github.com/easyeda/easyeda-cli-skill)
+
+PCB 的电源干线目标为 8 mil，信号线目标为 6 mil。CC1、SYS、GND、ISET、FAST_OUT 允许缩至 5 mil，检查程序会逐段读回线宽。板级间距还需通过实际 DRC，并根据选用的加工工艺复核。 [嘉立创 PCB 加工能力](https://www.jlc.com/portal/vtechnology.html)
+
+```powershell
+$env:LCEDA_SHOW_WINDOWS = '1'
+node eda-generation/generate-cli.ts eda-generation/examples/555-breathing.json eda-generation/runs/555-demo
+node eda-generation/examples/check-555-breathing.ts eda-generation/runs/555-demo
+```
+
+## 实跑结果
+
+2026 年 12 月 10 日从空工程生成原理图并自动布线。原理图 ERC 为 0 错误、0 警告，18 个网络与预期逐引脚一致，5 个非连接标记全部读回。PCB 保存并重开后有 320 段铜线、26 个过孔，飞线和 DRC 违规均为 0。板框、器件位置和所有网络的铜线宽度通过复验，原理图与 PCB BOM 一致。 [原理图复验](555-breathing-verified/result.json) · [PCB 复验](555-breathing-verified/pcb/result.json)
+
+- [可编辑嘉立创工程](555-breathing-verified/pcb/project/usb-c-555-breathing-1796832760286.eprj3)
+- [原理图预览](555-breathing-verified/schematic.png) · [PCB 预览](555-breathing-verified/pcb/pcb.png)
+- [Gerber 与钻孔](555-breathing-verified/pcb/gerber.zip) · [BOM](555-breathing-verified/pcb/bom.tsv) · [基于实际物料的名义参数](555-breathing-verified/metrics.json)
+
+本次将人工整理的电路定义交给执行引擎。灯效、充电终止、温升及电池温感边界仍待样板实测。测试时涵盖两种 Type‑C 插入方向，以及带电池和无电池两种情况。

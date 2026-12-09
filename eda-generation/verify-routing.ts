@@ -1,7 +1,8 @@
 import { readNetlist } from '../eda-acceptance/exports.ts';
+import type { CircuitPlan } from './circuit.ts';
 
 export type Inspection = {
-  copper: { id: string; net: string; layer: number }[];
+  copper: { id: string; net: string; layer: number; width?: number }[];
   viaCount: number;
   ratlines: { items: unknown[]; hasMore: boolean; total?: number };
   drc: { state: string; totalCount: number; failedItems: number; violations: unknown[] };
@@ -21,4 +22,18 @@ export function verifyRouting(schematic: string, inspection: Inspection) {
   const hasCopper = inspection.copper.some(line => line.layer === 1 || line.layer === 2);
   return { status: sameNetlist && fullyConnected && drcPassed && hasCopper ? 'pass' : 'fail',
     sameNetlist, fullyConnected, drcPassed, hasCopper, networkCount: expected.length };
+}
+
+export function verifyRoutingWidths(nets: CircuitPlan['nets'], copper: Inspection['copper']) {
+  const checks = nets.filter(net => net.traceWidthMil !== undefined).map(net => {
+    const tracks = copper.filter(track => track.net === net.name);
+    const target = net.traceWidthMil!;
+    const minimum = net.minTraceWidthMil ?? target;
+    const mismatches = tracks.filter(({ width }) => typeof width !== 'number' || !Number.isFinite(width) ||
+      width < minimum - 0.01 || width > target + 0.01);
+    return { net: net.name, expectedMil: net.traceWidthMil, tracks: tracks.length,
+      ...(net.minTraceWidthMil !== undefined ? { minimumMil: minimum } : {}), mismatches,
+      passed: tracks.length > 0 && !mismatches.length };
+  });
+  return { status: checks.every(check => check.passed) ? 'pass' : 'fail', checks };
 }

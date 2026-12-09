@@ -8,6 +8,7 @@
 - [现有验收模块与运行方法](eda-acceptance/README.md)
 - [现有验收案例](eda-acceptance/验收表.md)
 - [需求生成、PCB 布线实测与运行方法](eda-generation/README.md)
+- [Type‑C 充电 555 呼吸灯工程与复验](eda-generation/examples/555-breathing.md)
 
 本地 Git 记录从本次迭代开始建立。首次提交包含此前在本工作区开发的验收原型与示例，其开发过程以已有实际材料说明。后续提交记录本次真实改动时间。
 

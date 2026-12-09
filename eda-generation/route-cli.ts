@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { openLceda, runLceda, cleanupLceda } from '../eda-acceptance/lceda.ts';
-import { verifyRouting } from './verify-routing.ts';
+import { verifyRouting, verifyRoutingWidths } from './verify-routing.ts';
 import type { Inspection } from './verify-routing.ts';
 import { parseCircuit, verifySchematic } from './circuit.ts';
 import { readNetlist } from '../eda-acceptance/exports.ts';
@@ -55,7 +55,7 @@ const inspectionCode = `
   const drc=await eda.pcb_Drc.checkDetailed({includeGroups:true});
   const f=await eda.pcb_ManufactureData.getNetlistFile('pcb','Protel2');
   if(!f)throw Error('PCB 网表导出失败');
-  return {copper:copper.map(p=>({id:p.getState_PrimitiveId(),net:p.getState_Net(),layer:p.getState_Layer()})),
+  return {copper:copper.map(p=>({id:p.getState_PrimitiveId(),net:p.getState_Net(),layer:p.getState_Layer(),width:p.getState_LineWidth()})),
     viaCount:vias.length,ratlines,drc,netlist:await f.text()};
 `;
 
@@ -151,13 +151,16 @@ async function main() {
     evidence.routing = { state: 'retained', reason: '按改版范围保留原有铜线，随后执行完整连接及 DRC 检查' };
   }
   if (!values.preserve || addition) {
-  const scope = addition ? { RoutingNets: addition.nets, ignoreNets: netNames.filter(net => !addition.nets.includes(net)),
-    existingPrimitiveMode: 'keep' } : {};
-  evidence.routingScope = scope;
+  const selectedNets = addition?.nets ?? netNames;
+  const classes = [...Map.groupBy(selectedNets, name => circuit?.nets.find(net => net.name === name)?.traceWidthMil ?? 10)]
+    .map(([width, nets], index) => ({ name: 'tracks-' + index, width, nets }));
+  const skipNets = netNames.filter(net => !selectedNets.includes(net));
+  const engineConfig = { layers: [{ id: 1, dir: 'H' }, { id: 2, dir: 'V' }], classes, skipNets };
+  const scope = addition ? { existingPrimitiveMode: 'keep' } : {};
+  evidence.routingScope = { ...scope, engineConfig };
   const job = invoke('启动嘉立创自动布线', `
     return await eda.pcb_Document.startAutoRouting({...${JSON.stringify(scope)},optimization:2,
-      engineConfig:{layers:[{id:1,dir:'H'},{id:2,dir:'V'}],
-        classes:[{name:'signals',nets:${JSON.stringify(addition?.nets ?? netNames)},width:10}]}});
+      engineConfig:${JSON.stringify(engineConfig)}});
   `) as { jobId: string };
   if (!job?.jobId) throw new Error('没有返回布线任务');
   activeJob = job.jobId;
@@ -206,6 +209,8 @@ async function main() {
   evidence.reopenedInspection = persisted;
   const verified = verifyRouting(evidence.schematic as string, persisted);
   evidence.reopenedVerification = verified;
+  const widths = verifyRoutingWidths(circuit?.nets ?? [], persisted.copper);
+  evidence.routingWidthVerification = widths;
   if (circuit) {
     const after = invoke('重开后检查布局、板框和布线图元', pcbSnapshotCode) as PcbSnapshot;
     save('pcb-after.json', after);
@@ -221,7 +226,7 @@ async function main() {
           Math.abs(actual[index] - value) < 1e-4 : actual[index] === value);
     }
   }
-  evidence.status = (evidence.verification as { status: string }).status === 'pass' && verified.status === 'pass' &&
+  evidence.status = (evidence.verification as { status: string }).status === 'pass' && verified.status === 'pass' && widths.status === 'pass' &&
     (!circuit || evidence.placementVerified === true &&
       (before ? (evidence.preservation as { status: string }).status === 'pass' : evidence.outlineVerified === true)) &&
     (!addition || evidence.addedRoutingVerified === true) ? 'pass' : 'fail';

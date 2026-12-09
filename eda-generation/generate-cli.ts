@@ -19,7 +19,11 @@ let initialized = false;
 
 function invoke(step: string, code: string) {
   console.log(step);
-  return runLceda('invoke', '--session', session!, '--ext-uuid', 'eda', '--code', code);
+  const target = ['--session', session!, '--ext-uuid', 'eda'];
+  if (code.length < 16000) return runLceda('invoke', ...target, '--code', code);
+  const script = join(run, 'editor-invocation.js');
+  writeFileSync(script, code, 'utf8');
+  return runLceda('invoke', ...target, '--code-file', script);
 }
 
 function close() {
@@ -29,22 +33,47 @@ function close() {
   }
 }
 
-function createSkeleton() {
+type ProjectInfo = {
+  uuid: string;
+  teamUuid: string;
+  friendlyName: string;
+  data: { pcb?: { uuid: string }; schematic?: { uuid: string; name: string; page: { name: string; uuid: string }[] } }[];
+};
+
+async function waitForProject(step: string, matches: (project: ProjectInfo) => boolean) {
+  console.log(step);
+  const deadline = Date.now() + 60000;
+  do {
+    const project = runLceda('invoke', '--session', session!, '--ext-uuid', 'eda', '--timeout', '8000', '--code',
+      'return await eda.dmt_Project.getCurrentProjectInfo();') as ProjectInfo | undefined;
+    if (project && matches(project)) return project;
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  } while (Date.now() < deadline);
+  throw Error(step + '超时');
+}
+
+async function createSkeleton() {
   const opened = openLceda();
   session = opened.sessionId;
   const name = plan.name + '-' + Date.now();
   const created = invoke('创建空工程',
     `return await eda.dmt_Project.createProject(${JSON.stringify(name)},${JSON.stringify(name)},undefined,undefined,'Generated from circuit definition');`) as string;
-  if (!created) throw Error('创建工程失败');
-  invoke('打开新工程', `return await eda.dmt_Project.openProject(${JSON.stringify(created)});`);
-  const info = invoke('等待新工程骨架', `
-    for(let i=0;i<40;i++){
-      const p=await eda.dmt_Project.getCurrentProjectInfo();
-      if(p?.uuid===${JSON.stringify(created)} && p.data?.some(d=>d.schematic&&d.pcb))return p;
-      await new Promise(r=>setTimeout(r,500));
-    }
-    throw Error('空工程骨架未就绪');
-  `) as { teamUuid: string; friendlyName: string };
+  if (typeof created !== 'string' || !created) throw Error('创建工程失败');
+  evidence.createdProjectId = created;
+  const openedProject = invoke('打开新工程', `return await eda.dmt_Project.openProject(${JSON.stringify(created)});`);
+  if (openedProject !== true) throw Error('嘉立创未能打开本次创建的工程');
+  const initial = await waitForProject('等待新工程打开', project => project.uuid === created);
+  const hasBoard = (project: ProjectInfo) => !!project.data?.some(board => board.schematic?.page?.length && board.pcb);
+  if (!hasBoard(initial)) {
+    evidence.createdBoard = invoke('创建原理图和 PCB', `
+      const boards=await eda.dmt_Board.getAllBoardsInfo();
+      if(!Array.isArray(boards))throw Error('未能读取新工程板列表');
+      if(boards.length)return boards[0].name;
+      return await eda.dmt_Board.createBoard();
+    `);
+    if (typeof evidence.createdBoard !== 'string' || !evidence.createdBoard) throw Error('创建板失败');
+  }
+  const info = await waitForProject('等待新板的原理图和 PCB 就绪', project => project.uuid === created && hasBoard(project));
   const original = join(info.teamUuid, info.friendlyName);
   if (!existsSync(original) || !existsSync(join(original, name + '.eprj3'))) throw Error('无法定位新工程文件夹');
   evidence.createdProject = original;
@@ -67,29 +96,32 @@ async function main() {
     process.exitCode = 3;
     return;
   }
-  if (!values.resume) createSkeleton();
+  if (!values.resume) await createSkeleton();
   const index = readdirSync(join(run, 'project')).filter(file => file.endsWith('.eprj3'));
   if (index.length !== 1) throw Error('本次运行应只有一个工程索引文件');
   const localProject = join(run, 'project', index[0]);
-  session = openLceda(localProject.replaceAll('\\', '/')).sessionId;
   const manifest = JSON.parse(readFileSync(localProject, 'utf8'));
   const sheets = Object.keys(manifest.profile?.sheets ?? {});
-  if (sheets.length !== 1) throw Error('生成器当前要求一张原理图页');
-  invoke('等待工作区工程就绪', `return await eda.dmt_Project.waitForReady(${JSON.stringify(localProject.replaceAll('\\', '/'))},15000);`);
-  invoke('激活新原理图页', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(sheets[0])});`);
-  const target = invoke('读取工作区工程', `
-    for(let i=0;i<40;i++){
-      const p=await eda.dmt_Project.getCurrentProjectInfo();
-      const b=p?.data?.find(d=>d.schematic&&d.pcb);
-      if(b)return {projectId:p.uuid,schematicName:b.schematic.name,pageName:b.schematic.page[0].name,pageId:b.schematic.page[0].uuid};
-      await new Promise(r=>setTimeout(r,500));
-    }
-    throw Error('工作区工程未就绪');
-  `) as { projectId: string; schematicName: string; pageName: string; pageId: string };
+  const pcbs = Object.keys(manifest.profile?.pcbs ?? {});
+  if (sheets.length !== 1 || pcbs.length !== 1) throw Error('生成器当前要求一张原理图页和一块 PCB');
+  const targetBoard = (project: ProjectInfo) => project.data?.find(board =>
+    board.pcb?.uuid === pcbs[0] && board.schematic?.page?.some(page => page.uuid === sheets[0]));
+  async function openLocal() {
+    const opened = openLceda(localProject);
+    session = opened.sessionId;
+    if (!session || !opened.path || resolve(opened.path) !== localProject) throw Error('嘉立创未打开本次工程副本');
+    const project = await waitForProject('等待工作区工程就绪', info => !!targetBoard(info));
+    const schematic = targetBoard(project)!.schematic!;
+    const page = schematic.page.find(page => page.uuid === sheets[0])!;
+    const tab = invoke('打开原理图页', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(page.uuid)});`);
+    if (typeof tab !== 'string') throw Error('无法打开工作区原理图页');
+    invoke('等待原理图画布加载', `return await eda.dmt_EditorControl.waitForDocumentReady(${JSON.stringify(tab)});`);
+    return { projectId: project.uuid, schematicName: schematic.name, pageName: page.name, pageId: page.uuid, tab };
+  }
+  const target = await openLocal();
   const identity = { projectId: target.projectId, schematicName: target.schematicName, pageName: target.pageName };
   evidence.target = target;
   writeFileSync(join(run, 'result.json'), JSON.stringify(evidence, null, 2));
-  invoke('打开原理图页', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(target.pageId)});`);
   const parts = [];
   for (const component of plan.components) {
     const part = invoke('从真实器件库放置 ' + component.ref, `
@@ -160,7 +192,8 @@ async function main() {
       const endpoint=part.ref+'.'+pin.pinNumber;
       if(noConnect.has(endpoint))continue;
       const net=expected.get(endpoint);
-      const directions={left:[-30,0],right:[30,0],top:[0,30],bottom:[0,-30]};
+      const labelLength=Math.max(30,Math.ceil((net.length*5+14)/10)*10);
+      const directions={left:[-labelLength,0],right:[30,0],top:[0,30],bottom:[0,-30]};
       const offset=directions[pin.side];
       if(!offset)throw Error('未知引脚方向 '+pin.side);
       const x=pin.x+offset[0],y=pin.y+offset[1];
@@ -197,17 +230,7 @@ async function main() {
     return saved;
   `);
   close();
-  session = openLceda(localProject.replaceAll('\\', '/')).sessionId;
-  const reopenedPage = invoke('重新读取已保存的原理图', `
-    for(let i=0;i<40;i++){
-      const pages=await eda.dmt_Schematic.getAllSchematicPagesInfo();
-      if(pages?.length===1)return pages[0].uuid;
-      await new Promise(r=>setTimeout(r,500));
-    }
-    throw Error('原理图没有完成加载');
-  `) as string;
-  const tab = invoke('激活已保存原理图', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(reopenedPage)});`);
-  if (typeof tab !== 'string') throw Error('无法激活已保存原理图');
+  const { tab } = await openLocal();
   evidence.renderedComponents = invoke('确认原理图画布已加载', `
     await eda.dmt_EditorControl.waitForDocumentReady(${JSON.stringify(tab)});
     const parts=(await eda.sch_PrimitiveComponent.getAll()).filter(part=>part.getState_Designator());

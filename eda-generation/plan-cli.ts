@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { configureModel } from '../eda-acceptance/agent.ts';
 import { openLceda, runLceda } from '../eda-acceptance/lceda.ts';
+import { describeTraceWidth } from './circuit.ts';
 import { planGeneration } from './generation-planner.ts';
 import { libraryTools } from './library-tools.ts';
 
@@ -45,8 +46,8 @@ async function main() {
           const actual = result.parts.find(part => part.lcsc === component.lcsc);
           return `| ${component.ref} | ${component.lcsc} | ${actual?.name} | ${actual?.properties.Value ?? '—'} | ${component.pcb.xMm}、${component.pcb.yMm}，旋转 ${component.pcb.rotation}° |`;
         }),
-        '', '| 网络 | 引脚连接 |', '| --- | --- |',
-        ...result.plan.nets.map(net => `| ${net.name} | ${net.pins.join('、')} |`));
+        '', '| 网络 | 引脚连接 | 线宽 |', '| --- | --- | --- |',
+        ...result.plan.nets.map(net => `| ${net.name} | ${net.pins.join('、')} | ${describeTraceWidth(net)} |`));
       if (result.plan.noConnect?.length) lines.push('', '明确标为非连接的引脚 ' + result.plan.noConnect.join('、') + '。');
     }
     writeFileSync(resolve(output, 'review.md'), lines.join('\n') + '\n');
