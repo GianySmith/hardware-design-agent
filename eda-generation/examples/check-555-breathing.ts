@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { readBom } from '../../eda-acceptance/exports.ts';
-import { parseCircuit, verifySchematic } from '../circuit.ts';
-import { parseElectricalValue } from '../rc-metrics.ts';
+import { compareBom, readBom } from '../../eda-acceptance/exports.ts';
+import { parseCircuit, verifyNoConnect, verifySchematic } from '../circuit.ts';
+import { breathingMetrics } from './breathing-metrics.ts';
+import { verifyRouting, verifyRoutingWidths } from '../verify-routing.ts';
 
 const folder = process.argv[2];
 if (!folder) throw Error('请提供 555 练习生成目录');
@@ -10,36 +11,27 @@ const run = resolve(folder);
 const fixture = parseCircuit(JSON.parse(readFileSync(new URL('./555-breathing.json', import.meta.url), 'utf8')));
 const result = JSON.parse(readFileSync(join(run, 'result.json'), 'utf8'));
 const schematic = readFileSync(join(run, 'schematic.net'), 'utf8');
-if (verifySchematic(fixture, schematic).status !== 'pass' || result.bomVerification?.status !== 'pass' ||
-    result.noConnectVerification?.status !== 'pass') throw Error('网表、物料或非连接标记证据不足');
-
-const bom = readBom(readFileSync(join(run, 'bom.tsv'), 'utf8'));
-if (bom.size !== fixture.components.length || fixture.components.some(part => bom.get(part.ref)?.supplierPart !== part.lcsc))
-  throw Error('实际 BOM 与本例使用的物料不同');
-
-function value(ref: string, kind: 'R' | 'C') {
-  const material = bom.get(ref);
-  const numeric = material && parseElectricalValue(material.displayedValue, kind);
-  if (!numeric) throw Error('无法解析实际器件规格 ' + ref);
-  return numeric;
-}
-
-const rSlow = value('R6', 'R'), cSlow = value('C4', 'C');
-const rCarrier = value('R7', 'R'), cCarrier = value('C7', 'C');
-const rIset = value('R5', 'R'), rTimer = value('R4', 'R');
-const report = {
-  status: 'calculated',
-  designStatus: result.status,
-  breathingPeriodSeconds: 2 * Math.LN2 * rSlow * cSlow,
-  pwmCarrierHz: 1 / (2 * Math.LN2 * rCarrier * cCarrier),
-  programmedChargeCurrentMa: 890000 / rIset,
-  nominalUsbInputLimitMa: 95,
-  nominalFastChargeSafetyHours: 0.48 * rTimer / 3600,
-  actualMaterial: Object.fromEntries(['R6', 'C4', 'R7', 'C7', 'U1', 'R5', 'R4'].map(ref => [ref, bom.get(ref)])),
-  assumptions: [
-    '振荡按 1/3 与 2/3 VDD 阈值、轨到轨输出和标称 RC 计算。',
-    '实际电流由充电设定值、USB 总输入限流、系统负载和热调节共同决定。',
-    '频率和充电参数为名义计算，灯效、充电曲线和温升须由样板验证。',
-  ],
+const bomText = readFileSync(join(run, 'bom.tsv'), 'utf8');
+const pcbFolder = join(run, result.routingFolder ?? 'pcb');
+const pcb = JSON.parse(readFileSync(join(pcbFolder, 'result.json'), 'utf8'));
+const pcbBom = readFileSync(join(pcbFolder, 'bom.tsv'), 'utf8');
+const material = readBom(bomText);
+const circuit = verifySchematic(fixture, schematic);
+const bom = compareBom(material, readBom(pcbBom));
+const actualPartsMatch = material.size === fixture.components.length && fixture.components.every(part => material.get(part.ref)?.supplierPart === part.lcsc);
+const noConnect = verifyNoConnect(fixture, result.noConnectVerification?.observed ?? []);
+const pcbRouting = verifyRouting(schematic, pcb.reopenedInspection);
+const widths = verifyRoutingWidths(fixture.nets, pcb.reopenedInspection.copper);
+const functional = breathingMetrics(pcb.reopenedInspection.netlist, pcbBom);
+const engineeringChecks = {
+  generated: result.status === 'pass' && pcb.status === 'pass',
+  erc: result.erc?.errors === 0 && result.erc?.warnings === 0 && result.erc?.unknown === 0,
+  schematic: circuit.status === 'pass',
+  bom: bom.status === 'pass' && actualPartsMatch,
+  noConnect: noConnect.status === 'pass',
+  routing: pcbRouting.status === 'pass' && widths.status === 'pass',
+  board: pcb.outlineVerified === true && pcb.placementVerified === true,
 };
-console.log(JSON.stringify(report, null, 2));
+const designStatus = Object.values(engineeringChecks).every(Boolean) ? 'pass' : 'fail';
+console.log(JSON.stringify({ ...functional, designStatus, engineeringChecks }, null, 2));
+if (designStatus !== 'pass' || functional.status !== 'calculated') process.exitCode = 2;

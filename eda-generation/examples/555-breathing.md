@@ -21,9 +21,13 @@ node eda-generation/generate-cli.ts eda-generation/examples/555-breathing.json e
 node eda-generation/examples/check-555-breathing.ts eda-generation/runs/555-demo
 ```
 
+检查脚本用最终 PCB 的重开网表与实导 BOM，独立核对 USB100 选择脚、CC 下拉、BAT 与 SYS 路径、温感针序、两颗 TLC555 的反馈连接及比较器极性。每一项输出实际网络名、引脚或物料值。验收测试还会注入比较器反接、温感错接和 CC 阻值错误。 [BQ24074 手册](https://www.ti.com/lit/ds/symlink/bq24074.pdf) · [TLC555 手册](https://www.ti.com/lit/ds/symlink/tlc555.pdf) · [TLV7011 手册](https://www.ti.com/lit/ds/symlink/tlv7011.pdf)
+
 ## 实跑结果
 
 2026 年 12 月 10 日从空工程生成原理图并自动布线。原理图 ERC 为 0 错误、0 警告，18 个网络与预期逐引脚一致，5 个非连接标记全部读回。PCB 保存并重开后有 320 段铜线、26 个过孔，飞线和 DRC 违规均为 0。板框、器件位置和所有网络的铜线宽度通过复验，原理图与 PCB BOM 一致。 [原理图复验](555-breathing-verified/result.json) · [PCB 复验](555-breathing-verified/pcb/result.json)
+
+2026 年 12 月 11 日用 Preview.6 安装版的执行引擎从空工程重建，43 项独立的功能接线与物料检查通过。依据实际 BOM 计算的名义包络周期为 3.05 秒，PWM 载波约 2.186 kHz。重开后为 320 段铜线、26 个过孔，飞线和 DRC 违规均为 0，焊盘钻孔和过孔钻孔均已核对。 [功能与工程复验](555-breathing-functional-verification.json)
 
 - [可编辑嘉立创工程](555-breathing-verified/pcb/project/usb-c-555-breathing-1796832760286.eprj3)
 - [原理图预览](555-breathing-verified/schematic.png) · [PCB 预览](555-breathing-verified/pcb/pcb.png)
