@@ -1,0 +1,102 @@
+{
+  "status": "pass",
+  "sourceRelease": "Preview.6",
+  "checkedAt": "2026-12-11T10:37:39.731Z",
+  "schematicMoves": [
+    {
+      "ref": "C5",
+      "before": {
+        "x": 980,
+        "y": 600,
+        "rotation": 0
+      },
+      "after": {
+        "x": 1010,
+        "y": 650,
+        "rotation": 0
+      }
+    },
+    {
+      "ref": "C8",
+      "before": {
+        "x": 980,
+        "y": 270,
+        "rotation": 0
+      },
+      "after": {
+        "x": 1010,
+        "y": 320,
+        "rotation": 0
+      }
+    }
+  ],
+  "labelSpacing": [
+    {
+      "net": "SLOW_CTRL",
+      "before": [
+        {
+          "x": 880,
+          "y": 605
+        },
+        {
+          "x": 905,
+          "y": 600
+        }
+      ],
+      "after": [
+        {
+          "x": 880,
+          "y": 605
+        },
+        {
+          "x": 935,
+          "y": 650
+        }
+      ],
+      "beforeDeltaY": 5,
+      "afterDeltaY": 45
+    },
+    {
+      "net": "FAST_CTRL",
+      "before": [
+        {
+          "x": 880,
+          "y": 265
+        },
+        {
+          "x": 905,
+          "y": 270
+        }
+      ],
+      "after": [
+        {
+          "x": 880,
+          "y": 265
+        },
+        {
+          "x": 935,
+          "y": 320
+        }
+      ],
+      "beforeDeltaY": 5,
+      "afterDeltaY": 55
+    }
+  ],
+  "schematicConnectivity": "identical",
+  "bom": "identical",
+  "pcbGeometry": {
+    "components": true,
+    "copper": true,
+    "vias": true,
+    "outlines": true
+  },
+  "reopened": {
+    "copper": 320,
+    "vias": 26,
+    "drc": 0,
+    "ratlines": 0
+  },
+  "manufacturing": "pass",
+  "functionalChecks": 43,
+  "schematicPngSha256": "8d8dce06e860ec70c62b2d7edb2b91d5cd7046f2c0aa3aded21e9d4cfa6098ec"
+}

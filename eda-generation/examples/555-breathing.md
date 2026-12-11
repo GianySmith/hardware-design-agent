@@ -27,10 +27,10 @@ node eda-generation/examples/check-555-breathing.ts eda-generation/runs/555-demo
 
 2026 年 12 月 10 日从空工程生成原理图并自动布线。原理图 ERC 为 0 错误、0 警告，18 个网络与预期逐引脚一致，5 个非连接标记全部读回。PCB 保存并重开后有 320 段铜线、26 个过孔，飞线和 DRC 违规均为 0。板框、器件位置和所有网络的铜线宽度通过复验，原理图与 PCB BOM 一致。 [原理图复验](555-breathing-verified/result.json) · [PCB 复验](555-breathing-verified/pcb/result.json)
 
-2026 年 12 月 11 日用 Preview.6 安装版的执行引擎从空工程重建，43 项独立的功能接线与物料检查通过。依据实际 BOM 计算的名义包络周期为 3.05 秒，PWM 载波约 2.186 kHz。重开后为 320 段铜线、26 个过孔，飞线和 DRC 违规均为 0，焊盘钻孔和过孔钻孔均已核对。 [功能与工程复验](555-breathing-functional-verification.json)
+2026 年 12 月 11 日用 Preview.6 安装版的执行引擎从空工程重建，43 项独立的功能接线与物料检查通过。依据实际 BOM 计算的名义包络周期为 3.05 秒，PWM 载波约 2.186 kHz。调整 C5 和 C8 的原理图位置后，两个控制端标签在导出图中分开显示。对照复跑确认网络端点、BOM、PCB 器件位置、铜线坐标、过孔和板框几何一致。重开仍为 320 段铜线与 26 个过孔，飞线和 DRC 违规均为 0。 [最终功能验收](555-breathing-layout-verified/function-verification.json) · [布局变更复核](555-breathing-layout-verified/layout-verification.json)
 
-- [可编辑嘉立创工程](555-breathing-verified/pcb/project/usb-c-555-breathing-1796832760286.eprj3)
-- [原理图预览](555-breathing-verified/schematic.png) · [PCB 预览](555-breathing-verified/pcb/pcb.png)
-- [Gerber 与钻孔](555-breathing-verified/pcb/gerber.zip) · [BOM](555-breathing-verified/pcb/bom.tsv) · [基于实际物料的名义参数](555-breathing-verified/metrics.json)
+- [可编辑嘉立创工程](555-breathing-layout-verified/pcb/project/usb-c-555-breathing-1796985231556.eprj3)
+- [原理图预览](555-breathing-layout-verified/schematic.png) · [PCB 预览](555-breathing-layout-verified/pcb/pcb.png)
+- [Gerber 与钻孔](555-breathing-layout-verified/pcb/gerber.zip) · [BOM](555-breathing-layout-verified/pcb/bom.tsv) · [基于实际物料的名义参数](555-breathing-layout-verified/function-verification.json)
 
 本次将人工整理的电路定义交给执行引擎。灯效、充电终止、温升及电池温感边界仍待样板实测。测试时涵盖两种 Type‑C 插入方向，以及带电池和无电池两种情况。

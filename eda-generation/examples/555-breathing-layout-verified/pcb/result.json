@@ -1,0 +1,4363 @@
+{
+  "source": "<workspace>/eda-generation\\runs\\555-layout-preview.6-20261211-183350\\project",
+  "run": "<workspace>/eda-generation\\runs\\555-layout-preview.6-20261211-183350\\pcb",
+  "startedAt": "2026-12-11T10:36:26.079Z",
+  "schematic": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nJ1\r\nFOOTPRINT\r\nUSB-C-SMD_TYPE-C-6P-LT-10.5\r\nPARTTYPE\r\nTYPE-C 6P LT-10.5\r\nDESCRIPTION\r\n连接器类型:Type-C;协议标准:USB 3.1;公母:母;安装方式:立贴;触点数量:6P;端口数量:1;额定电流 - 电源:3A;工作温度:-30℃~+80℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nTYPE-C 6P LT-10.5\r\nPCB Layer\r\nDefault\r\nSymbol\r\nTYPE-C 6P LT-10.5\r\nDesignator\r\nJ1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n连接器类型:Type-C;协议标准:USB 3.1;公母:母;安装方式:立贴;触点数量:6P;端口数量:1;额定电流 - 电源:3A;工作温度:-30℃~+80℃;\r\nName\r\nTYPE-C 6P LT-10.5\r\nOperating Temperature\r\n-30℃~+80℃\r\nDetection color\r\n黑色\r\nLength\r\n10.5mm\r\nCenter Height\r\n-\r\nSupplementary Features\r\n-\r\nConnect-Disconnect Life\r\n5千次\r\nVoltage Rating\r\n20V\r\nCurrent Rating-Power\r\n3A\r\nNumber of Ports\r\n1\r\nNumber of Contacts\r\n6P\r\nMounting Type\r\n立贴\r\nGender\r\n母\r\nProtocol Standard\r\nUSB 3.1\r\nConnector Type\r\nType-C\r\n3D Model Title\r\nUSB-C-SMD_TYPE-C-6P-LT-10.5\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/TYPE-C%25206P%2520LT-10.5/2774894.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\nSMD\r\nManufacturer Part\r\nTYPE-C 6P LT-10.5\r\nManufacturer\r\nSHOU HAN(首韩)\r\nSupplier Part\r\nC2681551\r\nLCSC Part Name\r\nType-C 母 立贴\r\nUnique ID\r\ngge1\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nJ2\r\nFOOTPRINT\r\nCONN-TH_B3B-PH-K-S\r\nPARTTYPE\r\nB3B-PH-K-S(LF)(SN)\r\nDESCRIPTION\r\n插针结构:1x3P;间距:2mm;安装方式:直插;参考系列:PH;总PIN数:3P;排数:1;每排PIN数:3;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nB3B-PH-K-S(LF)(SN)\r\nPCB Layer\r\nDefault\r\nSymbol\r\nB3B-PH-K-S(LF)(SN)\r\nDesignator\r\nJ2\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n插针结构:1x3P;间距:2mm;安装方式:直插;参考系列:PH;总PIN数:3P;排数:1;每排PIN数:3;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;\r\nName\r\nB3B-PH-K-S(LF)(SN)\r\nY-Width of Bottom Edge on Board\r\n4.5mm\r\nX-Length of Bottom Edge on Board (Spacing Line)\r\n7.9mm\r\nZ-Height of the Board\r\n6mm\r\nColor\r\n白色\r\nSupplementary Features\r\n打K脚\r\nFlame Retardant Rating\r\nUL94V-0\r\nPlastic Material\r\nPA66\r\nVoltage Rating\r\n100V\r\nOperating Temperature\r\n-25℃~+85℃\r\nContact Plating\r\n锡\r\nContact Material\r\n黄铜\r\nCurrent Rating\r\n2A\r\nRow Spacing\r\n-\r\nNumber of PINs Per Row\r\n3\r\nNumber of Rows\r\n1\r\nNumber of Pins\r\n3P\r\nReference Series\r\nPH\r\nMounting Type\r\n直插\r\nPitch\r\n2mm\r\nPins Structure\r\n1x3P\r\n3D Model Title\r\nCONN-TH_B3B-PH-K-S\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/B3B-PH-K-S(LF)(SN)/142632.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n插件,P=2mm\r\nManufacturer Part\r\nB3B-PH-K-S(LF)(SN)\r\nManufacturer\r\nJST\r\nSupplier Part\r\nC131339\r\nLCSC Part Name\r\n1x3P 间距:2mm 直插 系列:PH\r\nUnique ID\r\ngge2\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU1\r\nFOOTPRINT\r\nQFN-16_L3.0-W3.0-P0.50-TL-EP1.7\r\nPARTTYPE\r\nBQ24074RGTR\r\nDESCRIPTION\r\n工作电压:4.35V~10.2V;最大充电电流:1.5A;电池类型:锂电池;电池节数:1;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nBQ24074RGTR\r\nPCB Layer\r\nDefault\r\nSymbol\r\nBQ24074RGTR\r\nDesignator\r\nU1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n工作电压:4.35V~10.2V;最大充电电流:1.5A;电池类型:锂电池;电池节数:1;\r\nName\r\nBQ24074RGTR\r\nInterface\r\n-\r\nBalance Current\r\n-\r\nSupply Current (Iq)\r\n6.5uA\r\n0V Battery Charge\r\n不支持\r\nBattery Temperature Detection\r\n支持\r\nOperating Temperature\r\n-40℃~+125℃\r\nNumber of Cells\r\n1\r\nType of Battery\r\n锂电池\r\nEnd-Off Voltage\r\n-\r\nCharging Saturation Voltage\r\n4.2V\r\nCharge Current - Max\r\n1.5A\r\nVoltage - Supply\r\n4.35V~10.2V\r\nThe Chip Type\r\n充电芯片\r\n3D Model Title\r\nQFN-16_L3.0-W3.0-P0.50-EP1.7\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/bq24074.pdf\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\nQFN-16-EP(3x3)\r\nManufacturer Part\r\nBQ24074RGTR\r\nManufacturer\r\nTI(德州仪器)\r\nSupplier Part\r\nC54313\r\nLCSC Part Name\r\n1.5A USB友好型锂离子电池充电器和电源路径管理IC\r\nUnique ID\r\ngge3\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU2\r\nFOOTPRINT\r\nSOIC-8_L4.9-W3.9-P1.27-LS6.0-BL\r\nPARTTYPE\r\nTLC555IDR\r\nDESCRIPTION\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nTLC555IDR\r\nPCB Layer\r\nDefault\r\nSymbol\r\nTLC555IDR\r\nDesignator\r\nU2\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nName\r\nTLC555IDR\r\nFeatures\r\n复位功能\r\nOperating Temperature\r\n-40℃~+85℃\r\nSupply Current\r\n170uA\r\nOutput Current\r\n100mA\r\nVoltage - Supply\r\n3V~15V\r\nTimer Number\r\n1\r\n3D Model Title\r\nSOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/tlc555.pdf\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\nSOIC-8\r\nManufacturer Part\r\nTLC555IDR\r\nManufacturer\r\nTI(德州仪器)\r\nSupplier Part\r\nC6987\r\nLCSC Part Name\r\nLinCMOS定时器\r\nUnique ID\r\ngge4\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU3\r\nFOOTPRINT\r\nSOIC-8_L4.9-W3.9-P1.27-LS6.0-BL\r\nPARTTYPE\r\nTLC555IDR\r\nDESCRIPTION\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nTLC555IDR\r\nPCB Layer\r\nDefault\r\nSymbol\r\nTLC555IDR\r\nDesignator\r\nU3\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nName\r\nTLC555IDR\r\nFeatures\r\n复位功能\r\nOperating Temperature\r\n-40℃~+85℃\r\nSupply Current\r\n170uA\r\nOutput Current\r\n100mA\r\nVoltage - Supply\r\n3V~15V\r\nTimer Number\r\n1\r\n3D Model Title\r\nSOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/tlc555.pdf\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\nSOIC-8\r\nManufacturer Part\r\nTLC555IDR\r\nManufacturer\r\nTI(德州仪器)\r\nSupplier Part\r\nC6987\r\nLCSC Part Name\r\nLinCMOS定时器\r\nUnique ID\r\ngge5\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU4\r\nFOOTPRINT\r\nTSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL\r\nPARTTYPE\r\nTLV7011DBVR\r\nDESCRIPTION\r\n比较器数:单路;输入失调电压(Vos):500uV;输入偏置电流(Ib):5pA;轨到轨:轨到轨输入;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nTLV7011DBVR\r\nPCB Layer\r\nDefault\r\nSymbol\r\nTLV7011DBVR\r\nDesignator\r\nU4\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n比较器数:单路;输入失调电压(Vos):500uV;输入偏置电流(Ib):5pA;轨到轨:轨到轨输入;\r\nName\r\nTLV7011DBVR\r\nFeatures\r\n-\r\nResponse Time (tr)\r\n5ns\r\nInput Offset Current(Ios)\r\n1pA\r\nSingle Supply\r\n1.6V~5.5V\r\nMaximum Power Supply Range (Vdd-Vss)\r\n6V\r\nOperating Temperature\r\n-40℃~+125℃\r\nQuiescent Current\r\n5uA\r\nRail to Rail\r\n轨到轨输入\r\nOutput Mode\r\nCMOS\r\nOutput Type\r\n推挽\r\nCommon Mode Rejection Ratio(CMRR)\r\n78dB\r\nInput Hysteresis Voltage (Vhys)\r\n4.2mV\r\nPropagation Delay Time\r\n260ns\r\nIb - Input Bias Current\r\n5pA\r\nVos - Input Offset Voltage\r\n500uV\r\nNumber of Channels\r\n单路\r\n3D Model Title\r\nTSOT-23-5_L2.9-W1.6-H1.00-LS2.8-P0.95\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/tlv7021.pdf\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\nSOT-23-5\r\nManufacturer Part\r\nTLV7011DBVR\r\nManufacturer\r\nTI(德州仪器)\r\nSupplier Part\r\nC702117\r\nLCSC Part Name\r\n小尺寸、低功耗、低电压比较器\r\nUnique ID\r\ngge6\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nD1\r\nFOOTPRINT\r\nLED-SMD_L1.6-W0.8-R-RD\r\nPARTTYPE\r\nKT-0603R\r\nDESCRIPTION\r\n灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nKT-0603R\r\nPCB Layer\r\nDefault\r\nSymbol\r\nKT-0603R\r\nDesignator\r\nD1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;\r\nName\r\nKT-0603R\r\nOperating Temperature\r\n-40℃~+85℃\r\nMounting Style\r\n-\r\nViewing Angle\r\n120°\r\nLuminous Intensity\r\n300mcd\r\nColor Temperature\r\n-\r\nLens Color\r\n无色透明透镜\r\nDiode Configuration\r\n独立二极管\r\nPeak Wavelength\r\n645nm\r\nWavelength - Dominant\r\n615nm~630nm\r\nForward Current\r\n20mA\r\nPower(Watts)\r\n40mW\r\nVoltage - Forward(Vf)\r\n1.8V~2.4V\r\nIllumination Color\r\n红色\r\nLamp Holder Type\r\n1.6mmx0.8mm方形灯头\r\n3D Model Title\r\nLED0603_L1.6-W0.8-H0.6\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/KT-0603R/2659.html\r\nJLCPCB Part Class\r\nBasic Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\nKT-0603R\r\nManufacturer\r\nKENTO\r\nSupplier Part\r\nC2286\r\nLCSC Part Name\r\n0603 红灯 高亮\r\nUnique ID\r\ngge7\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR1\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF5101T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n0603WAF5101T5E\r\nPCB Layer\r\nDefault\r\nSymbol\r\n0603WAF5101T5E\r\nDesignator\r\nR1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nName\r\n5.1kΩ\r\nOperating Temperature\r\n-55℃~+155℃\r\nTemperature Coefficient\r\n±100ppm/℃\r\nVoltage-Supply(Max)\r\n75V\r\nPower(Watts)\r\n100mW\r\nTolerance\r\n±1%\r\nValue\r\n5.1kΩ\r\nType\r\n厚膜电阻\r\n3D Model Title\r\nR0603\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html\r\nJLCPCB Part Class\r\nBasic Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\n0603WAF5101T5E\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nSupplier Part\r\nC23186\r\nLCSC Part Name\r\n厚膜电阻 5.1kΩ ±1%\r\nUnique ID\r\ngge8\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR2\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF5101T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n0603WAF5101T5E\r\nPCB Layer\r\nDefault\r\nSymbol\r\n0603WAF5101T5E\r\nDesignator\r\nR2\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nName\r\n5.1kΩ\r\nOperating Temperature\r\n-55℃~+155℃\r\nTemperature Coefficient\r\n±100ppm/℃\r\nVoltage-Supply(Max)\r\n75V\r\nPower(Watts)\r\n100mW\r\nTolerance\r\n±1%\r\nValue\r\n5.1kΩ\r\nType\r\n厚膜电阻\r\n3D Model Title\r\nR0603\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html\r\nJLCPCB Part Class\r\nBasic Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\n0603WAF5101T5E\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nSupplier Part\r\nC23186\r\nLCSC Part Name\r\n厚膜电阻 5.1kΩ ±1%\r\nUnique ID\r\ngge9\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR3\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF4701T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n0603WAF4701T5E\r\nPCB Layer\r\nDefault\r\nSymbol\r\n0603WAF4701T5E\r\nDesignator\r\nR3\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nName\r\n4.7kΩ\r\nOperating Temperature\r\n-55℃~+155℃\r\nTemperature Coefficient\r\n±100ppm/℃\r\nVoltage-Supply(Max)\r\n75V\r\nPower(Watts)\r\n100mW\r\nTolerance\r\n±1%\r\nValue\r\n4.7kΩ\r\nType\r\n厚膜电阻\r\n3D Model Title\r\nR0603\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF4701T5E/23889.html\r\nJLCPCB Part Class\r\nBasic Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\n0603WAF4701T5E\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nSupplier Part\r\nC23162\r\nLCSC Part Name\r\n厚膜电阻 4.7kΩ ±1%\r\nUnique ID\r\ngge10\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR4\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF4702T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:47kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n0603WAF4702T5E\r\nPCB Layer\r\nDefault\r\nSymbol\r\n0603WAF4702T5E\r\nDesignator\r\nR4\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电阻类型:厚膜电阻;阻值:47kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nName\r\n47kΩ\r\nOperating Temperature\r\n-55℃~+155℃\r\nTemperature Coefficient\r\n±100ppm/℃\r\nVoltage-Supply(Max)\r\n75V\r\nPower(Watts)\r\n100mW\r\nTolerance\r\n±1%\r\nValue\r\n47kΩ\r\nType\r\n厚膜电阻\r\n3D Model Title\r\nR0603\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF4702T5E/26562.html\r\nJLCPCB Part Class\r\nBasic Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\n0603WAF4702T5E\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nSupplier Part\r\nC25819\r\nLCSC Part Name\r\n厚膜电阻 47kΩ ±1%\r\nUnique ID\r\ngge11\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR5\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF8201T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:8.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n0603WAF8201T5E\r\nPCB Layer\r\nDefault\r\nSymbol\r\n0603WAF8201T5E\r\nDesignator\r\nR5\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电阻类型:厚膜电阻;阻值:8.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nName\r\n8.2kΩ\r\nOperating Temperature\r\n-55℃~+155℃\r\nTemperature Coefficient\r\n±100ppm/℃\r\nVoltage-Supply(Max)\r\n75V\r\nPower(Watts)\r\n100mW\r\nTolerance\r\n±1%\r\nValue\r\n8.2kΩ\r\nType\r\n厚膜电阻\r\n3D Model Title\r\nR0603\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF8201T5E/26724.html\r\nJLCPCB Part Class\r\nBasic Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\n0603WAF8201T5E\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nSupplier Part\r\nC25981\r\nLCSC Part Name\r\n8.2kΩ ±1% 100mW 厚膜电阻\r\nUnique ID\r\ngge12\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR6\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF2203T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:220kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n0603WAF2203T5E\r\nPCB Layer\r\nDefault\r\nSymbol\r\n0603WAF2203T5E\r\nDesignator\r\nR6\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电阻类型:厚膜电阻;阻值:220kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nName\r\n220kΩ\r\nOperating Temperature\r\n-55℃~+155℃\r\nTemperature Coefficient\r\n±100ppm/℃\r\nVoltage-Supply(Max)\r\n75V\r\nPower(Watts)\r\n100mW\r\nTolerance\r\n±1%\r\nValue\r\n220kΩ\r\nType\r\n厚膜电阻\r\n3D Model Title\r\nR0603\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF2203T5E/23688.html\r\nJLCPCB Part Class\r\nBasic Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\n0603WAF2203T5E\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nSupplier Part\r\nC22961\r\nLCSC Part Name\r\n220kΩ ±1% 100mW 厚膜电阻\r\nUnique ID\r\ngge13\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR7\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF3302T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:33kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n0603WAF3302T5E\r\nPCB Layer\r\nDefault\r\nSymbol\r\n0603WAF3302T5E\r\nDesignator\r\nR7\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电阻类型:厚膜电阻;阻值:33kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nName\r\n33kΩ\r\nOperating Temperature\r\n-55℃~+155℃\r\nTemperature Coefficient\r\n±100ppm/℃\r\nVoltage-Supply(Max)\r\n75V\r\nPower(Watts)\r\n100mW\r\nTolerance\r\n±1%\r\nValue\r\n33kΩ\r\nType\r\n厚膜电阻\r\n3D Model Title\r\nR0603\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF3302T5E/4623.html\r\nJLCPCB Part Class\r\nBasic Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\n0603WAF3302T5E\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nSupplier Part\r\nC4216\r\nLCSC Part Name\r\n厚膜电阻 33kΩ ±1%\r\nUnique ID\r\ngge14\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR8\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF2201T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:2.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n0603WAF2201T5E\r\nPCB Layer\r\nDefault\r\nSymbol\r\n0603WAF2201T5E\r\nDesignator\r\nR8\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n电阻类型:厚膜电阻;阻值:2.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nName\r\n2.2kΩ\r\nOperating Temperature\r\n-55℃~+155℃\r\nTemperature Coefficient\r\n±100ppm/℃\r\nVoltage-Supply(Max)\r\n75V\r\nPower(Watts)\r\n100mW\r\nTolerance\r\n±1%\r\nValue\r\n2.2kΩ\r\nType\r\n厚膜电阻\r\n3D Model Title\r\nR0603\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF2201T5E/4597.html\r\nJLCPCB Part Class\r\nBasic Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\n0603WAF2201T5E\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nSupplier Part\r\nC4190\r\nLCSC Part Name\r\n厚膜电阻 2.2kΩ ±1%\r\nUnique ID\r\ngge15\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC1\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B105KA8NNNC\r\nDESCRIPTION\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL10B105KA8NNNC\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL10B105KA8NNNC\r\nDesignator\r\nC1\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nName\r\n1uF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n25V\r\nTolerance\r\n±10%\r\nValue\r\n1uF\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B105KA8NNNC/30690.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\nCL10B105KA8NNNC\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC29936\r\nLCSC Part Name\r\n1uF ±10% 25V\r\nUnique ID\r\ngge16\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC2\r\nFOOTPRINT\r\nC1206\r\nPARTTYPE\r\nCL31B106KBHNNNE\r\nDESCRIPTION\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL31B106KBHNNNE\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL31B106KBHNNNE\r\nDesignator\r\nC2\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n10uF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n10uF\r\n3D Model Title\r\nC1206_L3.2-W1.6-H1.3\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n1206\r\nManufacturer Part\r\nCL31B106KBHNNNE\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC89632\r\nLCSC Part Name\r\n10uF ±10% 50V\r\nUnique ID\r\ngge17\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC3\r\nFOOTPRINT\r\nC1206\r\nPARTTYPE\r\nCL31B106KBHNNNE\r\nDESCRIPTION\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL31B106KBHNNNE\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL31B106KBHNNNE\r\nDesignator\r\nC3\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n10uF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n10uF\r\n3D Model Title\r\nC1206_L3.2-W1.6-H1.3\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n1206\r\nManufacturer Part\r\nCL31B106KBHNNNE\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC89632\r\nLCSC Part Name\r\n10uF ±10% 50V\r\nUnique ID\r\ngge18\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC4\r\nFOOTPRINT\r\nC1206\r\nPARTTYPE\r\nCL31B106KBHNNNE\r\nDESCRIPTION\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL31B106KBHNNNE\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL31B106KBHNNNE\r\nDesignator\r\nC4\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n10uF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n10uF\r\n3D Model Title\r\nC1206_L3.2-W1.6-H1.3\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n1206\r\nManufacturer Part\r\nCL31B106KBHNNNE\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC89632\r\nLCSC Part Name\r\n10uF ±10% 50V\r\nUnique ID\r\ngge19\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC5\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B103KB8NNNC\r\nDESCRIPTION\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL10B103KB8NNNC\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL10B103KB8NNNC\r\nDesignator\r\nC5\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n10nF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n10nF\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B103KB8NNNC/1941.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\nCL10B103KB8NNNC\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC1589\r\nLCSC Part Name\r\n10nF ±10% 50V\r\nUnique ID\r\ngge20\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC6\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B104KB8NNNC\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL10B104KB8NNNC\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL10B104KB8NNNC\r\nDesignator\r\nC6\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n100nF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n100nF\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B104KB8NNNC/1943.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\nCL10B104KB8NNNC\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC1591\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nUnique ID\r\ngge21\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC7\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B103KB8NNNC\r\nDESCRIPTION\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL10B103KB8NNNC\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL10B103KB8NNNC\r\nDesignator\r\nC7\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n10nF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n10nF\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B103KB8NNNC/1941.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\nCL10B103KB8NNNC\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC1589\r\nLCSC Part Name\r\n10nF ±10% 50V\r\nUnique ID\r\ngge22\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC8\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B103KB8NNNC\r\nDESCRIPTION\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL10B103KB8NNNC\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL10B103KB8NNNC\r\nDesignator\r\nC8\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n10nF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n10nF\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B103KB8NNNC/1941.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\nCL10B103KB8NNNC\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC1589\r\nLCSC Part Name\r\n10nF ±10% 50V\r\nUnique ID\r\ngge23\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC9\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B104KB8NNNC\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL10B104KB8NNNC\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL10B104KB8NNNC\r\nDesignator\r\nC9\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n100nF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n100nF\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B104KB8NNNC/1943.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\nCL10B104KB8NNNC\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC1591\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nUnique ID\r\ngge24\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC10\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B105KA8NNNC\r\nDESCRIPTION\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL10B105KA8NNNC\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL10B105KA8NNNC\r\nDesignator\r\nC10\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nName\r\n1uF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n25V\r\nTolerance\r\n±10%\r\nValue\r\n1uF\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B105KA8NNNC/30690.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\nCL10B105KA8NNNC\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC29936\r\nLCSC Part Name\r\n1uF ±10% 25V\r\nUnique ID\r\ngge25\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC11\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B104KB8NNNC\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCL10B104KB8NNNC\r\nPCB Layer\r\nDefault\r\nSymbol\r\nCL10B104KB8NNNC\r\nDesignator\r\nC11\r\nChannel ID\r\n\r\nGroup ID\r\n\r\nReuse Block\r\n\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nName\r\n100nF\r\nTemperature Coefficient\r\nX7R\r\nVoltage Rating\r\n50V\r\nTolerance\r\n±10%\r\nValue\r\n100nF\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nSupplier\r\nLCSC\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B104KB8NNNC/1943.html\r\nJLCPCB Part Class\r\nExtended Part\r\nSupplier Footprint\r\n0603\r\nManufacturer Part\r\nCL10B104KB8NNNC\r\nManufacturer\r\nSAMSUNG(三星)\r\nSupplier Part\r\nC1591\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nUnique ID\r\ngge26\r\n\r\n*\r\n]\r\n(\r\nGND \r\nJ1-7 TYPE-C 6P LT-10.5-EH Passive \r\nJ1-B12 TYPE-C 6P LT-10.5-GND Passive \r\nJ1-A12 TYPE-C 6P LT-10.5-GND Passive \r\nJ1-8 TYPE-C 6P LT-10.5-EH Passive \r\nJ1-9 TYPE-C 6P LT-10.5-EH Passive \r\nJ2-2 B3B-PH-K-S(LF)(SN)-2 Passive \r\nU1-4 BQ24074RGTR-CE# Passive \r\nU1-5 BQ24074RGTR-EN2 Passive \r\nU1-6 BQ24074RGTR-EN1 Passive \r\nU1-8 BQ24074RGTR-VSS Passive \r\nU1-17 BQ24074RGTR-EP Passive \r\nU2-1 TLC555IDR-GND Passive \r\nU3-1 TLC555IDR-GND Passive \r\nU4-2 TLV7011DBVR-VEE Passive \r\nR1-2 0603WAF5101T5E-2 Input   \r\nR2-2 0603WAF5101T5E-2 Input   \r\nR3-2 0603WAF4701T5E-2 Input   \r\nR4-2 0603WAF4702T5E-2 Input   \r\nR5-2 0603WAF8201T5E-2 Input   \r\nC1-2 CL10B105KA8NNNC-2 Input   \r\nC2-2 CL31B106KBHNNNE-2 Passive \r\nC3-2 CL31B106KBHNNNE-2 Passive \r\nC4-2 CL31B106KBHNNNE-2 Passive \r\nC5-2 CL10B103KB8NNNC-2 Input   \r\nC6-2 CL10B104KB8NNNC-2 Passive \r\nC7-2 CL10B103KB8NNNC-2 Input   \r\nC8-2 CL10B103KB8NNNC-2 Input   \r\nC9-2 CL10B104KB8NNNC-2 Passive \r\nC10-2 CL10B105KA8NNNC-2 Input   \r\nC11-2 CL10B104KB8NNNC-2 Passive \r\n)\r\n(\r\nVBUS \r\nJ1-B9 TYPE-C 6P LT-10.5-VBUS Passive \r\nJ1-A9 TYPE-C 6P LT-10.5-VBUS Passive \r\nU1-13 BQ24074RGTR-IN Passive \r\nC1-1 CL10B105KA8NNNC-1 Input   \r\nC10-1 CL10B105KA8NNNC-1 Input   \r\n)\r\n(\r\nCC2 \r\nJ1-B5 TYPE-C 6P LT-10.5-CC2 Passive \r\nR2-1 0603WAF5101T5E-1 Input   \r\n)\r\n(\r\nCC1 \r\nJ1-A5 TYPE-C 6P LT-10.5-CC1 Passive \r\nR1-1 0603WAF5101T5E-1 Input   \r\n)\r\n(\r\nBAT \r\nJ2-1 B3B-PH-K-S(LF)(SN)-1 Passive \r\nU1-2 BQ24074RGTR-BAT Passive \r\nU1-3 BQ24074RGTR-BAT Passive \r\nC2-1 CL31B106KBHNNNE-1 Passive \r\n)\r\n(\r\nNTC \r\nJ2-3 B3B-PH-K-S(LF)(SN)-3 Passive \r\nU1-1 BQ24074RGTR-TS Passive \r\n)\r\n(\r\nSYS \r\nU1-10 BQ24074RGTR-OUT Passive \r\nU1-11 BQ24074RGTR-OUT Passive \r\nU2-4 TLC555IDR-RESET Passive \r\nU2-8 TLC555IDR-VDD Passive \r\nU3-4 TLC555IDR-RESET Passive \r\nU3-8 TLC555IDR-VDD Passive \r\nU4-5 TLV7011DBVR-VCC Passive \r\nR8-1 0603WAF2201T5E-1 Input   \r\nC3-1 CL31B106KBHNNNE-1 Passive \r\nC6-1 CL10B104KB8NNNC-1 Passive \r\nC9-1 CL10B104KB8NNNC-1 Passive \r\nC11-1 CL10B104KB8NNNC-1 Passive \r\n)\r\n(\r\nILIM \r\nU1-12 BQ24074RGTR-ILIM Passive \r\nR3-1 0603WAF4701T5E-1 Input   \r\n)\r\n(\r\nTMR \r\nU1-14 BQ24074RGTR-TMR Passive \r\nR4-1 0603WAF4702T5E-1 Input   \r\n)\r\n(\r\nISET \r\nU1-16 BQ24074RGTR-ISET Passive \r\nR5-1 0603WAF8201T5E-1 Input   \r\n)\r\n(\r\nENVELOPE \r\nU2-2 TLC555IDR-TRIG Passive \r\nU2-6 TLC555IDR-THRES Passive \r\nU4-4 TLV7011DBVR-IN Passive \r\nR6-2 0603WAF2203T5E-2 Input   \r\nC4-1 CL31B106KBHNNNE-1 Passive \r\n)\r\n(\r\nSLOW_OUT \r\nU2-3 TLC555IDR-OUT Passive \r\nR6-1 0603WAF2203T5E-1 Input   \r\n)\r\n(\r\nSLOW_CTRL \r\nU2-5 TLC555IDR-CONT Passive \r\nC5-1 CL10B103KB8NNNC-1 Input   \r\n)\r\n(\r\nCARRIER \r\nU3-2 TLC555IDR-TRIG Passive \r\nU3-6 TLC555IDR-THRES Passive \r\nU4-3 TLV7011DBVR-IN+ Passive \r\nR7-2 0603WAF3302T5E-2 Input   \r\nC7-1 CL10B103KB8NNNC-1 Input   \r\n)\r\n(\r\nFAST_OUT \r\nU3-3 TLC555IDR-OUT Passive \r\nR7-1 0603WAF3302T5E-1 Input   \r\n)\r\n(\r\nFAST_CTRL \r\nU3-5 TLC555IDR-CONT Passive \r\nC8-1 CL10B103KB8NNNC-1 Input   \r\n)\r\n(\r\nPWM_SINK \r\nU4-1 TLV7011DBVR-OUT Passive \r\nD1-2 KT-0603R-K Passive \r\n)\r\n(\r\nLED_A \r\nD1-1 KT-0603R-A Passive \r\nR8-2 0603WAF2201T5E-2 Input   \r\n)\r\n",
+  "designVerification": {
+    "status": "pass",
+    "expectedNetworks": 18,
+    "actualNetworks": 18
+  },
+  "placement": [
+    {
+      "designator": "C1",
+      "x": 590.5511811023622,
+      "y": -374.01574803149606,
+      "rotation": 0
+    },
+    {
+      "designator": "C2",
+      "x": 354.33070866141736,
+      "y": -688.9763779527559,
+      "rotation": 180
+    },
+    {
+      "designator": "C3",
+      "x": 728.3464566929135,
+      "y": -511.8110236220473,
+      "rotation": 90
+    },
+    {
+      "designator": "C4",
+      "x": 1299.2125984251968,
+      "y": -314.96062992125985,
+      "rotation": 90
+    },
+    {
+      "designator": "C5",
+      "x": 1023.6220472440946,
+      "y": -629.9212598425197,
+      "rotation": 0
+    },
+    {
+      "designator": "C6",
+      "x": 885.8267716535433,
+      "y": -196.8503937007874,
+      "rotation": 0
+    },
+    {
+      "designator": "C7",
+      "x": 1299.2125984251968,
+      "y": -905.511811023622,
+      "rotation": 90
+    },
+    {
+      "designator": "C8",
+      "x": 826.7716535433071,
+      "y": -1023.6220472440946,
+      "rotation": 90
+    },
+    {
+      "designator": "C9",
+      "x": 885.8267716535433,
+      "y": -708.6614173228347,
+      "rotation": 0
+    },
+    {
+      "designator": "C10",
+      "x": 649.6062992125984,
+      "y": -236.2204724409449,
+      "rotation": 0
+    },
+    {
+      "designator": "C11",
+      "x": 1476.3779527559059,
+      "y": -492.12598425196853,
+      "rotation": 0
+    },
+    {
+      "designator": "D1",
+      "x": 1653.5433070866143,
+      "y": -629.9212598425197,
+      "rotation": 0
+    },
+    {
+      "designator": "J1",
+      "x": 236.2204724409449,
+      "y": -275.59055118110234,
+      "rotation": 0
+    },
+    {
+      "designator": "J2",
+      "x": 236.2204724409449,
+      "y": -866.1417322834645,
+      "rotation": 0
+    },
+    {
+      "designator": "R1",
+      "x": 472.4409448818898,
+      "y": -137.7952755905511,
+      "rotation": 0
+    },
+    {
+      "designator": "R2",
+      "x": 472.4409448818898,
+      "y": -374.015748031496,
+      "rotation": 0
+    },
+    {
+      "designator": "R3",
+      "x": 708.6614173228347,
+      "y": -354.3307086614172,
+      "rotation": 0
+    },
+    {
+      "designator": "R4",
+      "x": 551.1811023622048,
+      "y": -275.5905511811025,
+      "rotation": 90
+    },
+    {
+      "designator": "R5",
+      "x": 393.7007874015748,
+      "y": -492.1259842519686,
+      "rotation": 90
+    },
+    {
+      "designator": "R6",
+      "x": 1181.1023622047244,
+      "y": -236.2204724409449,
+      "rotation": 90
+    },
+    {
+      "designator": "R7",
+      "x": 1181.1023622047244,
+      "y": -748.0314960629921,
+      "rotation": 90
+    },
+    {
+      "designator": "R8",
+      "x": 1653.5433070866143,
+      "y": -511.8110236220473,
+      "rotation": 0
+    },
+    {
+      "designator": "U1",
+      "x": 551.1811023622048,
+      "y": -511.8110236220473,
+      "rotation": 0
+    },
+    {
+      "designator": "U2",
+      "x": 1023.6220472440946,
+      "y": -393.7007874015748,
+      "rotation": 0
+    },
+    {
+      "designator": "U3",
+      "x": 1023.6220472440946,
+      "y": -905.5118110236219,
+      "rotation": 180
+    },
+    {
+      "designator": "U4",
+      "x": 1417.3228346456694,
+      "y": -629.9212598425197,
+      "rotation": 0
+    }
+  ],
+  "routingScope": {
+    "engineConfig": {
+      "layers": [
+        {
+          "id": 1,
+          "dir": "H"
+        },
+        {
+          "id": 2,
+          "dir": "V"
+        }
+      ],
+      "classes": [
+        {
+          "name": "tracks-0",
+          "width": 6,
+          "nets": [
+            "GND",
+            "CC2",
+            "CC1",
+            "NTC",
+            "ILIM",
+            "TMR",
+            "ISET",
+            "ENVELOPE",
+            "SLOW_OUT",
+            "SLOW_CTRL",
+            "CARRIER",
+            "FAST_OUT",
+            "FAST_CTRL",
+            "PWM_SINK",
+            "LED_A"
+          ]
+        },
+        {
+          "name": "tracks-1",
+          "width": 8,
+          "nets": [
+            "VBUS",
+            "BAT",
+            "SYS"
+          ]
+        }
+      ],
+      "skipNets": []
+    }
+  },
+  "job": {
+    "jobId": "fe-auto-mxiuq0qq-djf760"
+  },
+  "routing": {
+    "jobId": "fe-auto-mxiuq0qq-djf760",
+    "state": "completed",
+    "progress": 100,
+    "partial": false
+  },
+  "inspection": {
+    "copper": [
+      {
+        "id": "0a8d8b24d5ddaa58",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "e539d29780e84fa7",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "1a888e40474eb199",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "97108926903a0484",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "4b290fbe6e7d2079",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "34bf63372815a3b4",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "327d16072bce59b5",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "1b34d67971ac7859",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "ed616f50397326fb",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "91077c374022517f",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "afe7ecf301bc9c31",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "2b0a989720d733ca",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "a9c036276cef2c0f",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "fe5292aaad0e36d7",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "142b18909df71568",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "17742bd6e7824268",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "60df2efad5bd99cc",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f1dae3b5d2a93c28",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2fb2c2a39193fbfa",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "73455754b62b996a",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0d4e223a1348fef2",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "858c9c08e84a83e5",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "61e01d8cd3dd2a13",
+        "net": "CARRIER",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "cb8804649578930c",
+        "net": "CARRIER",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "63c6d0d8654f184f",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "530af215cb59a06e",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "ae18cad0aef4a1b3",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "98d27d339b5e6ea2",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c7f328d7766ad380",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "62c1d4607d7270bf",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c069402e146d255c",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "5fccfeec4442bfac",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "051b25d08384ec03",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "77e670707017922e",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c792690de1b4569c",
+        "net": "CC1",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "98e2aee473216c8b",
+        "net": "CC1",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "58bcc095b4b3c9af",
+        "net": "CC1",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "90ca32c30154a125",
+        "net": "CC1",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "ff2612b333205893",
+        "net": "CC1",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e708c2576b048339",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "46e49a340adb93d6",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "70658d66550492ab",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6d1fedc331ca71ef",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2c80e0cc339deea9",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "b2c315ac3398547c",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "5c47dadd4a33d59c",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3e4f3a5e8256ed88",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "96c17133e4fbfd86",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c44e3ba2cdbde1d4",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "110ffa3de078e5ba",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8219b5dcee540ced",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2df0ab6a34e9e73f",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "5aaa0b507f478bbb",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c1414de5d0b5ddd6",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a82da2312e970d75",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "078ee68c450936e8",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "7aa41ce7dfed50c6",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3b2acf14b2a168b3",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "87f994ebe8a12d2c",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "22fceffc6ebfcdfc",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "361b93cc99b9f9e9",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d804460e62e7d9c7",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "20f1f4069aba8892",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "eed9385a58ace042",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8c7796b8d5cf4ea7",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e7ed7c41d123e4ef",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "1c917e8081443f1e",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f282633a68a66e47",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "1e4525ce42f9b1b8",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3e70f9c31b4918b4",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4294851decd6e410",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a032a565cc6a5134",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "34ba18ccc2c4fc21",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "42742a4697e95dcc",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "93de2220a592dfe5",
+        "net": "FAST_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "7353178d33f9640b",
+        "net": "FAST_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "54de65a19c747006",
+        "net": "FAST_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6869aed296021626",
+        "net": "FAST_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "33350d330575d48b",
+        "net": "FAST_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "765f10edd6520f5f",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "aacbf41dbaec4c2a",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "cec335091852a127",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "26f84375d38da47d",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "cc7ccab3e3fc4446",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d532de90cf2ccdcc",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "258feb28c0387a98",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "01ba278cde80bb00",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "43adaaa296711022",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f76ef3bee7042608",
+        "net": "GND",
+        "layer": 1,
+        "width": 5
+      },
+      {
+        "id": "8dff03afc3230a24",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "428d8a9a51c396b9",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "34c2776409dfb1ec",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "9859c1e49105b2a1",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "156ab337139304b7",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c8e3ef0a08d6cd96",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c982e21f6dba7a15",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3efc63394ae2ea0e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "506e257893673c88",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3e2785a55cc6acab",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0be7d7b86b577026",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "bf3a9fc8cd2c92e6",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c645bae1071ed6ec",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6fdc6b73a8816dcc",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "273297497c2a76b9",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "09940b4e36efc3c6",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "52ca034e801bff4e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c6c68783f4b59ae7",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6c02eb1c79d977f4",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "04862567f55f4045",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "bf23214367f1fbc1",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4b3b850b872e400f",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "77d67cfb146ab885",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0bb539579d206618",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "96c387060dbc4465",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a6f17bca8f7d3326",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a224946a3704ccac",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "99877ac8f1aa251c",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0e0452b3758720d8",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e0d70df1a4dc0a9e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "829fa0d0aa025b87",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "fda95fb7fec86883",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "53fd3f1f371e72fa",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "5ce27c436ee91dbe",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "ce0547ecc0561d71",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "ab65f1174331de8e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0dc214c58746d316",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "080dd42613a2bf9e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "470e35f07d389cb3",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4e4523f687b57b76",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "57d16f21e414fb99",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "43a91de9617aebcb",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4134b37b6f4f9337",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "751c0ef9851b1f78",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "340a5599688348ec",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "1bfad1ef92075029",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e5f14a9a59815473",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e5cc0fcd3ec7a512",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "b90baaa2a7b43216",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "9302d90190ccb7d7",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "07c4b328477fa6ca",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "7b5374d6464c48dd",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "9f1f6f2d3bcc5d2e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "7d232214cd06490d",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a436c8de65b3cd02",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e817adb443c4437c",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f24a19f7b7557a71",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "c2c2bab07999604d",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4749d624a37709b3",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "74c571347e314dea",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d822613cec25b64f",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a4467c5ed7503a27",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "12ef5ec5a1f96414",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "1b40c90424f32a02",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "be75e91495ab7641",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "922d50492fd16b4b",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d97e69982fd14496",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "f6a2e2a76fee2c88",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "bc97ec810103cc97",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "d5c19bca3328f97d",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "ad3e0ce8194d9265",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "59e9b1dff90da8b1",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d9cd6d642fdd455c",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "09e01ec2d6fe16c9",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "7fd25924cd08a65b",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "be4235c5cb313563",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "eeb438303e6c3358",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "af95992658d281da",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6be986434c6cdb7f",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e40ad4ea4408f61c",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a1e055123c00af6a",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e6d3e017fc13e76e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "64176a6f9832b3e6",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d101ab80ee60e97e",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "68d8a9a3a8bb0f37",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "a107aa6014d46c82",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "305448c6325ac2cf",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "3d1d5919c452702e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f35b030ee4f57398",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3c681b8cf0fed377",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "7bbea0d71a4f7d44",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "30484e5088dfe8cb",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "22c561d7e48db244",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "d4ee1e58307a7a52",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "753592090b0f1ae7",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f4b18493686a69d3",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0c9c56109d1f22b2",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f74cf32072ca6924",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "47bf7ad44ca39ec5",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "f47805e156266dae",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4a4ceac0b23464e3",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f5d419f8241319c7",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "5977a55ed5f35595",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "928385fab675ff6f",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3e13044b22a221ee",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8352836217e9d51f",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "ae8d51c0e5614f5a",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "f7088e5b0bd9ae91",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d922dc2f14c38c86",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a5562334f89a5bec",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "386616759f13bad3",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "dbbc0f9aef35671a",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "49ce2c9c3c2d834d",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0be8b7d4bf77735c",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "04ff8f3f09bdaba5",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "7da5f1917832eda1",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "0199b936fdc23057",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "594dd2cbed2a52c7",
+        "net": "ILIM",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6d8a3e08da3d2e17",
+        "net": "ILIM",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0e6aec766e8f43e9",
+        "net": "ILIM",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a6dd71ec0acc9e42",
+        "net": "ILIM",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a4aa938642e90398",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "cfbc7f5b5ae3aa95",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "aa5928b7ca2157d2",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2b9225715c3a0f13",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2e69c7f8f68028cd",
+        "net": "ISET",
+        "layer": 1,
+        "width": 5
+      },
+      {
+        "id": "445ef3af0275f06a",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "26c9fafc2fb1bd3e",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "193340f8a3c7c70c",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e62cb0e51a80285b",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "339300fa4f4b8513",
+        "net": "LED_A",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4211dd6e1f462a78",
+        "net": "LED_A",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8393841091f1e6ec",
+        "net": "LED_A",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "28a2e2e1d19a818b",
+        "net": "LED_A",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "b18f321e407ef213",
+        "net": "NTC",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "661cc9ca4a3b5c8c",
+        "net": "NTC",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "2e7f004a62ff736c",
+        "net": "NTC",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "77f1c3d5f7ec27ea",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "fe231facb026285d",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c7d2f18f5df2ccb4",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "1b14b1aa3e8619c6",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "553e734fd213c1b3",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f9e6faaf6e985515",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "941f334308c8249b",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3b4856b9c8530435",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "af70bc812ece5d09",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "fb7267bea4506128",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d2a4635d77be71a9",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4682cb79354be207",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0ea9c3e0f5bd8f3e",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "377f6e52282fc8c4",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "cf7b8e650ca4382a",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a0469d0d8d2de90d",
+        "net": "SLOW_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8515f6ae4b375d83",
+        "net": "SLOW_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "bb6d7ae1cba9a3a4",
+        "net": "SLOW_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "ce9f9eff3aa9f2ad",
+        "net": "SLOW_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2fa9b7c23c8049c0",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "9e04e0bcf1eefe76",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "2f486bf2a34dc285",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "6b067fdd356bf6a0",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "4c71520e0cdd4a42",
+        "net": "SYS",
+        "layer": 1,
+        "width": 5
+      },
+      {
+        "id": "ab109449ff6b223d",
+        "net": "SYS",
+        "layer": 1,
+        "width": 5
+      },
+      {
+        "id": "13c3732d13720f00",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "f0332aec3c83a0b0",
+        "net": "SYS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "4ed78966d1506430",
+        "net": "SYS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "7280df93f954eede",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "c6804a55f58a799f",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "49639df06691f27f",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "145452c6ddc26c3f",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "7a8872b2943809fd",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "6a25227b094636a6",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "26b347a8279698a4",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "874b24302a6f5c2d",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "1e3ce52ce18d9cf5",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "fa973c226c9af22b",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "073ecdcff8cd6d95",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "be6d16cd90ad71d3",
+        "net": "SYS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "35b4eea6a98c745e",
+        "net": "SYS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "44290efdecc863b9",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "9a6d1a646f4f2c51",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "fed2d5bdb279077c",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "77f9c75c63f90c87",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "d77c7fe00eea4a98",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "d2c5e87aa6dfdba7",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "9bfce7a82dcb3751",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "91c63ba6ee58d485",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "10d5de286204ff55",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "2898466d49ea3826",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "bcfa379e6a15818e",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "cd75c584b5d4175c",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "4934f090af0173bc",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "908fae3795c901fc",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "40368eaf82ee3cf6",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "587344db5524d791",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "991251178065d823",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "cb1fcce0a3d32ae2",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "bde72a7c375e6623",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "4036d5115f4d8cc9",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "2301e8d43503a8bb",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "a8da7f1bd905d424",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "1875d5ce489ac611",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "4bc27e2cf44bcad0",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "ab1be85a474b00c0",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "668cb89033936407",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "74c1947e4c2ebbf0",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "8346ae21d54e45c3",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "b89a41d5c5687a3b",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "54b5573043a46d6a",
+        "net": "TMR",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "b22043142945f398",
+        "net": "TMR",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a7a877820926d795",
+        "net": "TMR",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "88d39466b6bceba5",
+        "net": "TMR",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8f8024794e6115e7",
+        "net": "TMR",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e3f7b0cb2f42a6b2",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "e4d8aae35bd9e3fd",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "fadafc88406ac361",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "f252f133966ea795",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "32324b126d8dc301",
+        "net": "VBUS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "e0ae43adae5090c8",
+        "net": "VBUS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "05a0620ab8ec5523",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "adc8103dcd5b6e10",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "9ec9e7d2f2b1c108",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "8592dca3a3fc2338",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "e6e9cb474ef5c2e1",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "2270eb456fcbec71",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "bdd99ecaced1a357",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "7d9346d35657e0a9",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "47182c866b24b654",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "43ebf350eac34416",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "7ba762fa50e28906",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "7ff1da5fa96efaeb",
+        "net": "VBUS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "282cfd410492b01e",
+        "net": "VBUS",
+        "layer": 2,
+        "width": 8
+      }
+    ],
+    "viaCount": 26,
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "drc": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": [],
+      "checkedAt": 1796985432301,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 0
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 0
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ]
+    },
+    "netlist": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nC1\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B105KA8NNNC\r\nDESCRIPTION\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC1\r\nLCSC Part Name\r\n1uF ±10% 25V\r\nSupplier Part\r\nC29936\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B105KA8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B105KA8NNNC/30690.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n1uF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n25V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n1uF\r\nDescription\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nUnique ID\r\ngge16\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I16\r\nDevice\r\nCL10B105KA8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC2\r\nFOOTPRINT\r\nC1206\r\nPARTTYPE\r\nCL31B106KBHNNNE\r\nDESCRIPTION\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC1206\r\nDesignator\r\nC2\r\nLCSC Part Name\r\n10uF ±10% 50V\r\nSupplier Part\r\nC89632\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL31B106KBHNNNE\r\nSupplier Footprint\r\n1206\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC1206_L3.2-W1.6-H1.3\r\nValue\r\n10uF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10uF\r\nDescription\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge17\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I17\r\nDevice\r\nCL31B106KBHNNNE\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC3\r\nFOOTPRINT\r\nC1206\r\nPARTTYPE\r\nCL31B106KBHNNNE\r\nDESCRIPTION\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC1206\r\nDesignator\r\nC3\r\nLCSC Part Name\r\n10uF ±10% 50V\r\nSupplier Part\r\nC89632\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL31B106KBHNNNE\r\nSupplier Footprint\r\n1206\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC1206_L3.2-W1.6-H1.3\r\nValue\r\n10uF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10uF\r\nDescription\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge18\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I18\r\nDevice\r\nCL31B106KBHNNNE\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC4\r\nFOOTPRINT\r\nC1206\r\nPARTTYPE\r\nCL31B106KBHNNNE\r\nDESCRIPTION\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC1206\r\nDesignator\r\nC4\r\nLCSC Part Name\r\n10uF ±10% 50V\r\nSupplier Part\r\nC89632\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL31B106KBHNNNE\r\nSupplier Footprint\r\n1206\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC1206_L3.2-W1.6-H1.3\r\nValue\r\n10uF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10uF\r\nDescription\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge19\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I19\r\nDevice\r\nCL31B106KBHNNNE\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC5\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B103KB8NNNC\r\nDESCRIPTION\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC5\r\nLCSC Part Name\r\n10nF ±10% 50V\r\nSupplier Part\r\nC1589\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B103KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B103KB8NNNC/1941.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n10nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10nF\r\nDescription\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge20\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I20\r\nDevice\r\nCL10B103KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC6\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B104KB8NNNC\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC6\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Part\r\nC1591\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B104KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B104KB8NNNC/1943.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n100nF\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge21\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I21\r\nDevice\r\nCL10B104KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC7\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B103KB8NNNC\r\nDESCRIPTION\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC7\r\nLCSC Part Name\r\n10nF ±10% 50V\r\nSupplier Part\r\nC1589\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B103KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B103KB8NNNC/1941.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n10nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10nF\r\nDescription\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge22\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I22\r\nDevice\r\nCL10B103KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC8\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B103KB8NNNC\r\nDESCRIPTION\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC8\r\nLCSC Part Name\r\n10nF ±10% 50V\r\nSupplier Part\r\nC1589\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B103KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B103KB8NNNC/1941.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n10nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10nF\r\nDescription\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge23\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I23\r\nDevice\r\nCL10B103KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC9\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B104KB8NNNC\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC9\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Part\r\nC1591\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B104KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B104KB8NNNC/1943.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n100nF\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge24\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I24\r\nDevice\r\nCL10B104KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC10\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B105KA8NNNC\r\nDESCRIPTION\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC10\r\nLCSC Part Name\r\n1uF ±10% 25V\r\nSupplier Part\r\nC29936\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B105KA8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B105KA8NNNC/30690.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n1uF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n25V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n1uF\r\nDescription\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nUnique ID\r\ngge25\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I25\r\nDevice\r\nCL10B105KA8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC11\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B104KB8NNNC\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC11\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Part\r\nC1591\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B104KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B104KB8NNNC/1943.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n100nF\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge26\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I26\r\nDevice\r\nCL10B104KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nD1\r\nFOOTPRINT\r\nLED-SMD_L1.6-W0.8-R-RD\r\nPARTTYPE\r\nKT-0603R\r\nDESCRIPTION\r\n灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;\r\nComponent Kind\r\nStandard\r\nName\r\nKT-0603R\r\nDesignator\r\nD1\r\nFootprint\r\nLED-SMD_L1.6-W0.8-R-RD\r\nLCSC Part Name\r\n0603 红灯 高亮\r\nSupplier Part\r\nC2286\r\nManufacturer\r\nKENTO\r\nManufacturer Part\r\nKT-0603R\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/KT-0603R/2659.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nLED0603_L1.6-W0.8-H0.6\r\nLamp Holder Type\r\n1.6mmx0.8mm方形灯头\r\nIllumination Color\r\n红色\r\nVoltage - Forward(Vf)\r\n1.8V~2.4V\r\nPower(Watts)\r\n40mW\r\nForward Current\r\n20mA\r\nWavelength - Dominant\r\n615nm~630nm\r\nPeak Wavelength\r\n645nm\r\nDiode Configuration\r\n独立二极管\r\nLens Color\r\n无色透明透镜\r\nColor Temperature\r\n-\r\nLuminous Intensity\r\n300mcd\r\nViewing Angle\r\n120°\r\nMounting Style\r\n-\r\nOperating Temperature\r\n-40℃~+85℃\r\nDescription\r\n灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;\r\nUnique ID\r\ngge7\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I7\r\nDevice\r\nKT-0603R\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nJ1\r\nFOOTPRINT\r\nUSB-C-SMD_TYPE-C-6P-LT-10.5\r\nPARTTYPE\r\nTYPE-C 6P LT-10.5\r\nDESCRIPTION\r\n连接器类型:Type-C;协议标准:USB 3.1;公母:母;安装方式:立贴;触点数量:6P;端口数量:1;额定电流 - 电源:3A;工作温度:-30℃~+80℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nUSB-C-SMD_TYPE-C-6P-LT-10.5\r\nDesignator\r\nJ1\r\nLCSC Part Name\r\nType-C 母 立贴\r\nSupplier Part\r\nC2681551\r\nManufacturer\r\nSHOU HAN(首韩)\r\nManufacturer Part\r\nTYPE-C 6P LT-10.5\r\nSupplier Footprint\r\nSMD\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/TYPE-C%25206P%2520LT-10.5/2774894.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nUSB-C-SMD_TYPE-C-6P-LT-10.5\r\nConnector Type\r\nType-C\r\nProtocol Standard\r\nUSB 3.1\r\nGender\r\n母\r\nMounting Type\r\n立贴\r\nNumber of Contacts\r\n6P\r\nNumber of Ports\r\n1\r\nCurrent Rating-Power\r\n3A\r\nVoltage Rating\r\n20V\r\nConnect-Disconnect Life\r\n5千次\r\nSupplementary Features\r\n-\r\nCenter Height\r\n-\r\nLength\r\n10.5mm\r\nDetection color\r\n黑色\r\nOperating Temperature\r\n-30℃~+80℃\r\nName\r\nTYPE-C 6P LT-10.5\r\nDescription\r\n连接器类型:Type-C;协议标准:USB 3.1;公母:母;安装方式:立贴;触点数量:6P;端口数量:1;额定电流 - 电源:3A;工作温度:-30℃~+80℃;\r\nUnique ID\r\ngge1\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I1\r\nDevice\r\nTYPE-C 6P LT-10.5\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nJ2\r\nFOOTPRINT\r\nCONN-TH_B3B-PH-K-S\r\nPARTTYPE\r\nB3B-PH-K-S(LF)(SN)\r\nDESCRIPTION\r\n插针结构:1x3P;间距:2mm;安装方式:直插;参考系列:PH;总PIN数:3P;排数:1;每排PIN数:3;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nCONN-TH_B3B-PH-K-S\r\nDesignator\r\nJ2\r\nLCSC Part Name\r\n1x3P 间距:2mm 直插 系列:PH\r\nSupplier Part\r\nC131339\r\nManufacturer\r\nJST\r\nManufacturer Part\r\nB3B-PH-K-S(LF)(SN)\r\nSupplier Footprint\r\n插件,P=2mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/B3B-PH-K-S(LF)(SN)/142632.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nCONN-TH_B3B-PH-K-S\r\nPins Structure\r\n1x3P\r\nPitch\r\n2mm\r\nMounting Type\r\n直插\r\nReference Series\r\nPH\r\nNumber of Pins\r\n3P\r\nNumber of Rows\r\n1\r\nNumber of PINs Per Row\r\n3\r\nRow Spacing\r\n-\r\nCurrent Rating\r\n2A\r\nContact Material\r\n黄铜\r\nContact Plating\r\n锡\r\nOperating Temperature\r\n-25℃~+85℃\r\nVoltage Rating\r\n100V\r\nPlastic Material\r\nPA66\r\nFlame Retardant Rating\r\nUL94V-0\r\nSupplementary Features\r\n打K脚\r\nColor\r\n白色\r\nZ-Height of the Board\r\n6mm\r\nX-Length of Bottom Edge on Board (Spacing Line)\r\n7.9mm\r\nY-Width of Bottom Edge on Board\r\n4.5mm\r\nName\r\nB3B-PH-K-S(LF)(SN)\r\nDescription\r\n插针结构:1x3P;间距:2mm;安装方式:直插;参考系列:PH;总PIN数:3P;排数:1;每排PIN数:3;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;\r\nUnique ID\r\ngge2\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I2\r\nDevice\r\nB3B-PH-K-S(LF)(SN)\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR1\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF5101T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR1\r\nLCSC Part Name\r\n厚膜电阻 5.1kΩ ±1%\r\nSupplier Part\r\nC23186\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF5101T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n5.1kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n5.1kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge8\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I8\r\nDevice\r\n0603WAF5101T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR2\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF5101T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR2\r\nLCSC Part Name\r\n厚膜电阻 5.1kΩ ±1%\r\nSupplier Part\r\nC23186\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF5101T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n5.1kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n5.1kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge9\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I9\r\nDevice\r\n0603WAF5101T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR3\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF4701T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR3\r\nLCSC Part Name\r\n厚膜电阻 4.7kΩ ±1%\r\nSupplier Part\r\nC23162\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF4701T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF4701T5E/23889.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n4.7kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n4.7kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge10\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I10\r\nDevice\r\n0603WAF4701T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR4\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF4702T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:47kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR4\r\nLCSC Part Name\r\n厚膜电阻 47kΩ ±1%\r\nSupplier Part\r\nC25819\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF4702T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF4702T5E/26562.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n47kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n47kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:47kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge11\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I11\r\nDevice\r\n0603WAF4702T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR5\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF8201T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:8.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR5\r\nLCSC Part Name\r\n8.2kΩ ±1% 100mW 厚膜电阻\r\nSupplier Part\r\nC25981\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF8201T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF8201T5E/26724.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n8.2kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n8.2kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:8.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge12\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I12\r\nDevice\r\n0603WAF8201T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR6\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF2203T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:220kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR6\r\nLCSC Part Name\r\n220kΩ ±1% 100mW 厚膜电阻\r\nSupplier Part\r\nC22961\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF2203T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF2203T5E/23688.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n220kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n220kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:220kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge13\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I13\r\nDevice\r\n0603WAF2203T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR7\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF3302T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:33kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR7\r\nLCSC Part Name\r\n厚膜电阻 33kΩ ±1%\r\nSupplier Part\r\nC4216\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF3302T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF3302T5E/4623.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n33kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n33kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:33kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge14\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I14\r\nDevice\r\n0603WAF3302T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR8\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF2201T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:2.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR8\r\nLCSC Part Name\r\n厚膜电阻 2.2kΩ ±1%\r\nSupplier Part\r\nC4190\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF2201T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF2201T5E/4597.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n2.2kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n2.2kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:2.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge15\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I15\r\nDevice\r\n0603WAF2201T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU1\r\nFOOTPRINT\r\nQFN-16_L3.0-W3.0-P0.50-TL-EP1.7\r\nPARTTYPE\r\nBQ24074RGTR\r\nDESCRIPTION\r\n工作电压:4.35V~10.2V;最大充电电流:1.5A;电池类型:锂电池;电池节数:1;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nQFN-16_L3.0-W3.0-P0.50-TL-EP1.7\r\nDesignator\r\nU1\r\nLCSC Part Name\r\n1.5A USB友好型锂离子电池充电器和电源路径管理IC\r\nSupplier Part\r\nC54313\r\nManufacturer\r\nTI(德州仪器)\r\nManufacturer Part\r\nBQ24074RGTR\r\nSupplier Footprint\r\nQFN-16-EP(3x3)\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/bq24074.pdf\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nQFN-16_L3.0-W3.0-P0.50-EP1.7\r\nThe Chip Type\r\n充电芯片\r\nVoltage - Supply\r\n4.35V~10.2V\r\nCharge Current - Max\r\n1.5A\r\nCharging Saturation Voltage\r\n4.2V\r\nEnd-Off Voltage\r\n-\r\nType of Battery\r\n锂电池\r\nNumber of Cells\r\n1\r\nOperating Temperature\r\n-40℃~+125℃\r\nBattery Temperature Detection\r\n支持\r\n0V Battery Charge\r\n不支持\r\nSupply Current (Iq)\r\n6.5uA\r\nBalance Current\r\n-\r\nInterface\r\n-\r\nName\r\nBQ24074RGTR\r\nDescription\r\n工作电压:4.35V~10.2V;最大充电电流:1.5A;电池类型:锂电池;电池节数:1;\r\nUnique ID\r\ngge3\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I3\r\nDevice\r\nBQ24074RGTR\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU2\r\nFOOTPRINT\r\nSOIC-8_L4.9-W3.9-P1.27-LS6.0-BL\r\nPARTTYPE\r\nTLC555IDR\r\nDESCRIPTION\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nComponent Kind\r\nStandard\r\nName\r\nTLC555IDR\r\nDesignator\r\nU2\r\nFootprint\r\nSOIC-8_L4.9-W3.9-P1.27-LS6.0-BL\r\nLCSC Part Name\r\nLinCMOS定时器\r\nSupplier Part\r\nC6987\r\nManufacturer\r\nTI(德州仪器)\r\nManufacturer Part\r\nTLC555IDR\r\nSupplier Footprint\r\nSOIC-8\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/tlc555.pdf\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nSOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27\r\nTimer Number\r\n1\r\nVoltage - Supply\r\n3V~15V\r\nOutput Current\r\n100mA\r\nSupply Current\r\n170uA\r\nOperating Temperature\r\n-40℃~+85℃\r\nFeatures\r\n复位功能\r\nDescription\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nUnique ID\r\ngge4\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I4\r\nDevice\r\nTLC555IDR\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU3\r\nFOOTPRINT\r\nSOIC-8_L4.9-W3.9-P1.27-LS6.0-BL\r\nPARTTYPE\r\nTLC555IDR\r\nDESCRIPTION\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nComponent Kind\r\nStandard\r\nName\r\nTLC555IDR\r\nDesignator\r\nU3\r\nFootprint\r\nSOIC-8_L4.9-W3.9-P1.27-LS6.0-BL\r\nLCSC Part Name\r\nLinCMOS定时器\r\nSupplier Part\r\nC6987\r\nManufacturer\r\nTI(德州仪器)\r\nManufacturer Part\r\nTLC555IDR\r\nSupplier Footprint\r\nSOIC-8\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/tlc555.pdf\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nSOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27\r\nTimer Number\r\n1\r\nVoltage - Supply\r\n3V~15V\r\nOutput Current\r\n100mA\r\nSupply Current\r\n170uA\r\nOperating Temperature\r\n-40℃~+85℃\r\nFeatures\r\n复位功能\r\nDescription\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nUnique ID\r\ngge5\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I5\r\nDevice\r\nTLC555IDR\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU4\r\nFOOTPRINT\r\nTSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL\r\nPARTTYPE\r\nTLV7011DBVR\r\nDESCRIPTION\r\n比较器数:单路;输入失调电压(Vos):500uV;输入偏置电流(Ib):5pA;轨到轨:轨到轨输入;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nTSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL\r\nDesignator\r\nU4\r\nLCSC Part Name\r\n小尺寸、低功耗、低电压比较器\r\nSupplier Part\r\nC702117\r\nManufacturer\r\nTI(德州仪器)\r\nManufacturer Part\r\nTLV7011DBVR\r\nSupplier Footprint\r\nSOT-23-5\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/tlv7021.pdf\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nTSOT-23-5_L2.9-W1.6-H1.00-LS2.8-P0.95\r\nNumber of Channels\r\n单路\r\nVos - Input Offset Voltage\r\n500uV\r\nIb - Input Bias Current\r\n5pA\r\nPropagation Delay Time\r\n260ns\r\nInput Hysteresis Voltage (Vhys)\r\n4.2mV\r\nCommon Mode Rejection Ratio(CMRR)\r\n78dB\r\nOutput Type\r\n推挽\r\nOutput Mode\r\nCMOS\r\nRail to Rail\r\n轨到轨输入\r\nQuiescent Current\r\n5uA\r\nOperating Temperature\r\n-40℃~+125℃\r\nMaximum Power Supply Range (Vdd-Vss)\r\n6V\r\nSingle Supply\r\n1.6V~5.5V\r\nInput Offset Current(Ios)\r\n1pA\r\nResponse Time (tr)\r\n5ns\r\nFeatures\r\n-\r\nName\r\nTLV7011DBVR\r\nDescription\r\n比较器数:单路;输入失调电压(Vos):500uV;输入偏置电流(Ib):5pA;轨到轨:轨到轨输入;\r\nUnique ID\r\ngge6\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I6\r\nDevice\r\nTLV7011DBVR\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n(\r\nVBUS \r\nC1-1 CL10B105KA8NNNC-1 Passive \r\nC10-1 CL10B105KA8NNNC-1 Passive \r\nJ1-B9 TYPE-C 6P LT-10.5-B9 Passive \r\nJ1-A9 TYPE-C 6P LT-10.5-A9 Passive \r\nU1-13 BQ24074RGTR-13 Passive \r\n)\r\n(\r\nGND \r\nC1-2 CL10B105KA8NNNC-2 Passive \r\nC2-2 CL31B106KBHNNNE-2 Passive \r\nC3-2 CL31B106KBHNNNE-2 Passive \r\nC4-2 CL31B106KBHNNNE-2 Passive \r\nC5-2 CL10B103KB8NNNC-2 Passive \r\nC6-2 CL10B104KB8NNNC-2 Passive \r\nC7-2 CL10B103KB8NNNC-2 Passive \r\nC8-2 CL10B103KB8NNNC-2 Passive \r\nC9-2 CL10B104KB8NNNC-2 Passive \r\nC10-2 CL10B105KA8NNNC-2 Passive \r\nC11-2 CL10B104KB8NNNC-2 Passive \r\nJ1-7 TYPE-C 6P LT-10.5-7 Passive \r\nJ1-8 TYPE-C 6P LT-10.5-8 Passive \r\nJ1-9 TYPE-C 6P LT-10.5-9 Passive \r\nJ1-B12 TYPE-C 6P LT-10.5-B12 Passive \r\nJ1-A12 TYPE-C 6P LT-10.5-A12 Passive \r\nJ2-2 B3B-PH-K-S(LF)(SN)-2 Passive \r\nR1-2 0603WAF5101T5E-2 Passive \r\nR2-2 0603WAF5101T5E-2 Passive \r\nR3-2 0603WAF4701T5E-2 Passive \r\nR4-2 0603WAF4702T5E-2 Passive \r\nR5-2 0603WAF8201T5E-2 Passive \r\nU1-4 BQ24074RGTR-4 Passive \r\nU1-5 BQ24074RGTR-5 Passive \r\nU1-6 BQ24074RGTR-6 Passive \r\nU1-8 BQ24074RGTR-8 Passive \r\nU1-17 BQ24074RGTR-17 Passive \r\nU2-1 TLC555IDR-1 Passive \r\nU3-1 TLC555IDR-1 Passive \r\nU4-2 TLV7011DBVR-2 Passive \r\n)\r\n(\r\nBAT \r\nC2-1 CL31B106KBHNNNE-1 Passive \r\nJ2-1 B3B-PH-K-S(LF)(SN)-1 Passive \r\nU1-2 BQ24074RGTR-2 Passive \r\nU1-3 BQ24074RGTR-3 Passive \r\n)\r\n(\r\nSYS \r\nC3-1 CL31B106KBHNNNE-1 Passive \r\nC6-1 CL10B104KB8NNNC-1 Passive \r\nC9-1 CL10B104KB8NNNC-1 Passive \r\nC11-1 CL10B104KB8NNNC-1 Passive \r\nR8-1 0603WAF2201T5E-1 Passive \r\nU1-10 BQ24074RGTR-10 Passive \r\nU1-11 BQ24074RGTR-11 Passive \r\nU2-4 TLC555IDR-4 Passive \r\nU2-8 TLC555IDR-8 Passive \r\nU3-4 TLC555IDR-4 Passive \r\nU3-8 TLC555IDR-8 Passive \r\nU4-5 TLV7011DBVR-5 Passive \r\n)\r\n(\r\nENVELOPE \r\nC4-1 CL31B106KBHNNNE-1 Passive \r\nR6-2 0603WAF2203T5E-2 Passive \r\nU2-2 TLC555IDR-2 Passive \r\nU2-6 TLC555IDR-6 Passive \r\nU4-4 TLV7011DBVR-4 Passive \r\n)\r\n(\r\nSLOW_CTRL \r\nC5-1 CL10B103KB8NNNC-1 Passive \r\nU2-5 TLC555IDR-5 Passive \r\n)\r\n(\r\nCARRIER \r\nC7-1 CL10B103KB8NNNC-1 Passive \r\nR7-2 0603WAF3302T5E-2 Passive \r\nU3-2 TLC555IDR-2 Passive \r\nU3-6 TLC555IDR-6 Passive \r\nU4-3 TLV7011DBVR-3 Passive \r\n)\r\n(\r\nFAST_CTRL \r\nC8-1 CL10B103KB8NNNC-1 Passive \r\nU3-5 TLC555IDR-5 Passive \r\n)\r\n(\r\nLED_A \r\nD1-1 KT-0603R-1 Passive \r\nR8-2 0603WAF2201T5E-2 Passive \r\n)\r\n(\r\nPWM_SINK \r\nD1-2 KT-0603R-2 Passive \r\nU4-1 TLV7011DBVR-1 Passive \r\n)\r\n(\r\nCC1 \r\nJ1-A5 TYPE-C 6P LT-10.5-A5 Passive \r\nR1-1 0603WAF5101T5E-1 Passive \r\n)\r\n(\r\nCC2 \r\nJ1-B5 TYPE-C 6P LT-10.5-B5 Passive \r\nR2-1 0603WAF5101T5E-1 Passive \r\n)\r\n(\r\nNTC \r\nJ2-3 B3B-PH-K-S(LF)(SN)-3 Passive \r\nU1-1 BQ24074RGTR-1 Passive \r\n)\r\n(\r\nILIM \r\nR3-1 0603WAF4701T5E-1 Passive \r\nU1-12 BQ24074RGTR-12 Passive \r\n)\r\n(\r\nTMR \r\nR4-1 0603WAF4702T5E-1 Passive \r\nU1-14 BQ24074RGTR-14 Passive \r\n)\r\n(\r\nISET \r\nR5-1 0603WAF8201T5E-1 Passive \r\nU1-16 BQ24074RGTR-16 Passive \r\n)\r\n(\r\nSLOW_OUT \r\nR6-1 0603WAF2203T5E-1 Passive \r\nU2-3 TLC555IDR-3 Passive \r\n)\r\n(\r\nFAST_OUT \r\nR7-1 0603WAF3302T5E-1 Passive \r\nU3-3 TLC555IDR-3 Passive \r\n)\r\n"
+  },
+  "verification": {
+    "status": "pass",
+    "sameNetlist": true,
+    "fullyConnected": true,
+    "drcPassed": true,
+    "hasCopper": true,
+    "networkCount": 18
+  },
+  "reopenedInspection": {
+    "copper": [
+      {
+        "id": "0a8d8b24d5ddaa58",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "e539d29780e84fa7",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "1a888e40474eb199",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "97108926903a0484",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "4b290fbe6e7d2079",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "34bf63372815a3b4",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "327d16072bce59b5",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "1b34d67971ac7859",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "ed616f50397326fb",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "91077c374022517f",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "afe7ecf301bc9c31",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "2b0a989720d733ca",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "a9c036276cef2c0f",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "fe5292aaad0e36d7",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "142b18909df71568",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "17742bd6e7824268",
+        "net": "BAT",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "60df2efad5bd99cc",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f1dae3b5d2a93c28",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2fb2c2a39193fbfa",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "73455754b62b996a",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0d4e223a1348fef2",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "858c9c08e84a83e5",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "61e01d8cd3dd2a13",
+        "net": "CARRIER",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "cb8804649578930c",
+        "net": "CARRIER",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "63c6d0d8654f184f",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "530af215cb59a06e",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "ae18cad0aef4a1b3",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "98d27d339b5e6ea2",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c7f328d7766ad380",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "62c1d4607d7270bf",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c069402e146d255c",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "5fccfeec4442bfac",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "051b25d08384ec03",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "77e670707017922e",
+        "net": "CARRIER",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c792690de1b4569c",
+        "net": "CC1",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "98e2aee473216c8b",
+        "net": "CC1",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "58bcc095b4b3c9af",
+        "net": "CC1",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "90ca32c30154a125",
+        "net": "CC1",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "ff2612b333205893",
+        "net": "CC1",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e708c2576b048339",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "46e49a340adb93d6",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "70658d66550492ab",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6d1fedc331ca71ef",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2c80e0cc339deea9",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "b2c315ac3398547c",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "5c47dadd4a33d59c",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3e4f3a5e8256ed88",
+        "net": "CC2",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "96c17133e4fbfd86",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c44e3ba2cdbde1d4",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "110ffa3de078e5ba",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8219b5dcee540ced",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2df0ab6a34e9e73f",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "5aaa0b507f478bbb",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c1414de5d0b5ddd6",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a82da2312e970d75",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "078ee68c450936e8",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "7aa41ce7dfed50c6",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3b2acf14b2a168b3",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "87f994ebe8a12d2c",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "22fceffc6ebfcdfc",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "361b93cc99b9f9e9",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d804460e62e7d9c7",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "20f1f4069aba8892",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "eed9385a58ace042",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8c7796b8d5cf4ea7",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e7ed7c41d123e4ef",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "1c917e8081443f1e",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f282633a68a66e47",
+        "net": "ENVELOPE",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "1e4525ce42f9b1b8",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3e70f9c31b4918b4",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4294851decd6e410",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a032a565cc6a5134",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "34ba18ccc2c4fc21",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "42742a4697e95dcc",
+        "net": "FAST_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "93de2220a592dfe5",
+        "net": "FAST_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "7353178d33f9640b",
+        "net": "FAST_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "54de65a19c747006",
+        "net": "FAST_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6869aed296021626",
+        "net": "FAST_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "33350d330575d48b",
+        "net": "FAST_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "765f10edd6520f5f",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "aacbf41dbaec4c2a",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "cec335091852a127",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "26f84375d38da47d",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "cc7ccab3e3fc4446",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d532de90cf2ccdcc",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "258feb28c0387a98",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "01ba278cde80bb00",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "43adaaa296711022",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f76ef3bee7042608",
+        "net": "GND",
+        "layer": 1,
+        "width": 5
+      },
+      {
+        "id": "8dff03afc3230a24",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "428d8a9a51c396b9",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "34c2776409dfb1ec",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "9859c1e49105b2a1",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "156ab337139304b7",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c8e3ef0a08d6cd96",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c982e21f6dba7a15",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3efc63394ae2ea0e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "506e257893673c88",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3e2785a55cc6acab",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0be7d7b86b577026",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "bf3a9fc8cd2c92e6",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c645bae1071ed6ec",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6fdc6b73a8816dcc",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "273297497c2a76b9",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "09940b4e36efc3c6",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "52ca034e801bff4e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c6c68783f4b59ae7",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6c02eb1c79d977f4",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "04862567f55f4045",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "bf23214367f1fbc1",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4b3b850b872e400f",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "77d67cfb146ab885",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0bb539579d206618",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "96c387060dbc4465",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a6f17bca8f7d3326",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a224946a3704ccac",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "99877ac8f1aa251c",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0e0452b3758720d8",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e0d70df1a4dc0a9e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "829fa0d0aa025b87",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "fda95fb7fec86883",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "53fd3f1f371e72fa",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "5ce27c436ee91dbe",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "ce0547ecc0561d71",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "ab65f1174331de8e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0dc214c58746d316",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "080dd42613a2bf9e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "470e35f07d389cb3",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4e4523f687b57b76",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "57d16f21e414fb99",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "43a91de9617aebcb",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4134b37b6f4f9337",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "751c0ef9851b1f78",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "340a5599688348ec",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "1bfad1ef92075029",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e5f14a9a59815473",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e5cc0fcd3ec7a512",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "b90baaa2a7b43216",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "9302d90190ccb7d7",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "07c4b328477fa6ca",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "7b5374d6464c48dd",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "9f1f6f2d3bcc5d2e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "7d232214cd06490d",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a436c8de65b3cd02",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e817adb443c4437c",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f24a19f7b7557a71",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "c2c2bab07999604d",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4749d624a37709b3",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "74c571347e314dea",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d822613cec25b64f",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a4467c5ed7503a27",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "12ef5ec5a1f96414",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "1b40c90424f32a02",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "be75e91495ab7641",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "922d50492fd16b4b",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d97e69982fd14496",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "f6a2e2a76fee2c88",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "bc97ec810103cc97",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "d5c19bca3328f97d",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "ad3e0ce8194d9265",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "59e9b1dff90da8b1",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d9cd6d642fdd455c",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "09e01ec2d6fe16c9",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "7fd25924cd08a65b",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "be4235c5cb313563",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "eeb438303e6c3358",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "af95992658d281da",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6be986434c6cdb7f",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e40ad4ea4408f61c",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a1e055123c00af6a",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e6d3e017fc13e76e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "64176a6f9832b3e6",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d101ab80ee60e97e",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "68d8a9a3a8bb0f37",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "a107aa6014d46c82",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "305448c6325ac2cf",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "3d1d5919c452702e",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f35b030ee4f57398",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3c681b8cf0fed377",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "7bbea0d71a4f7d44",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "30484e5088dfe8cb",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "22c561d7e48db244",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "d4ee1e58307a7a52",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "753592090b0f1ae7",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f4b18493686a69d3",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0c9c56109d1f22b2",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f74cf32072ca6924",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "47bf7ad44ca39ec5",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "f47805e156266dae",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4a4ceac0b23464e3",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f5d419f8241319c7",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "5977a55ed5f35595",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "928385fab675ff6f",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3e13044b22a221ee",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8352836217e9d51f",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "ae8d51c0e5614f5a",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "f7088e5b0bd9ae91",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d922dc2f14c38c86",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a5562334f89a5bec",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "386616759f13bad3",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "dbbc0f9aef35671a",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "49ce2c9c3c2d834d",
+        "net": "GND",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0be8b7d4bf77735c",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "04ff8f3f09bdaba5",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "7da5f1917832eda1",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "0199b936fdc23057",
+        "net": "GND",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "594dd2cbed2a52c7",
+        "net": "ILIM",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "6d8a3e08da3d2e17",
+        "net": "ILIM",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0e6aec766e8f43e9",
+        "net": "ILIM",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a6dd71ec0acc9e42",
+        "net": "ILIM",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a4aa938642e90398",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "cfbc7f5b5ae3aa95",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "aa5928b7ca2157d2",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2b9225715c3a0f13",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2e69c7f8f68028cd",
+        "net": "ISET",
+        "layer": 1,
+        "width": 5
+      },
+      {
+        "id": "445ef3af0275f06a",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "26c9fafc2fb1bd3e",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "193340f8a3c7c70c",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e62cb0e51a80285b",
+        "net": "ISET",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "339300fa4f4b8513",
+        "net": "LED_A",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4211dd6e1f462a78",
+        "net": "LED_A",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8393841091f1e6ec",
+        "net": "LED_A",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "28a2e2e1d19a818b",
+        "net": "LED_A",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "b18f321e407ef213",
+        "net": "NTC",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "661cc9ca4a3b5c8c",
+        "net": "NTC",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "2e7f004a62ff736c",
+        "net": "NTC",
+        "layer": 2,
+        "width": 6
+      },
+      {
+        "id": "77f1c3d5f7ec27ea",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "fe231facb026285d",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "c7d2f18f5df2ccb4",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "1b14b1aa3e8619c6",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "553e734fd213c1b3",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "f9e6faaf6e985515",
+        "net": "PWM_SINK",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "941f334308c8249b",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "3b4856b9c8530435",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "af70bc812ece5d09",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "fb7267bea4506128",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "d2a4635d77be71a9",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "4682cb79354be207",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "0ea9c3e0f5bd8f3e",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "377f6e52282fc8c4",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "cf7b8e650ca4382a",
+        "net": "SLOW_CTRL",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a0469d0d8d2de90d",
+        "net": "SLOW_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8515f6ae4b375d83",
+        "net": "SLOW_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "bb6d7ae1cba9a3a4",
+        "net": "SLOW_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "ce9f9eff3aa9f2ad",
+        "net": "SLOW_OUT",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "2fa9b7c23c8049c0",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "9e04e0bcf1eefe76",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "2f486bf2a34dc285",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "6b067fdd356bf6a0",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "4c71520e0cdd4a42",
+        "net": "SYS",
+        "layer": 1,
+        "width": 5
+      },
+      {
+        "id": "ab109449ff6b223d",
+        "net": "SYS",
+        "layer": 1,
+        "width": 5
+      },
+      {
+        "id": "13c3732d13720f00",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "f0332aec3c83a0b0",
+        "net": "SYS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "4ed78966d1506430",
+        "net": "SYS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "7280df93f954eede",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "c6804a55f58a799f",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "49639df06691f27f",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "145452c6ddc26c3f",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "7a8872b2943809fd",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "6a25227b094636a6",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "26b347a8279698a4",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "874b24302a6f5c2d",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "1e3ce52ce18d9cf5",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "fa973c226c9af22b",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "073ecdcff8cd6d95",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "be6d16cd90ad71d3",
+        "net": "SYS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "35b4eea6a98c745e",
+        "net": "SYS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "44290efdecc863b9",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "9a6d1a646f4f2c51",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "fed2d5bdb279077c",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "77f9c75c63f90c87",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "d77c7fe00eea4a98",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "d2c5e87aa6dfdba7",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "9bfce7a82dcb3751",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "91c63ba6ee58d485",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "10d5de286204ff55",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "2898466d49ea3826",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "bcfa379e6a15818e",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "cd75c584b5d4175c",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "4934f090af0173bc",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "908fae3795c901fc",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "40368eaf82ee3cf6",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "587344db5524d791",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "991251178065d823",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "cb1fcce0a3d32ae2",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "bde72a7c375e6623",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "4036d5115f4d8cc9",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "2301e8d43503a8bb",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "a8da7f1bd905d424",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "1875d5ce489ac611",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "4bc27e2cf44bcad0",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "ab1be85a474b00c0",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "668cb89033936407",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "74c1947e4c2ebbf0",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "8346ae21d54e45c3",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "b89a41d5c5687a3b",
+        "net": "SYS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "54b5573043a46d6a",
+        "net": "TMR",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "b22043142945f398",
+        "net": "TMR",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "a7a877820926d795",
+        "net": "TMR",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "88d39466b6bceba5",
+        "net": "TMR",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "8f8024794e6115e7",
+        "net": "TMR",
+        "layer": 1,
+        "width": 6
+      },
+      {
+        "id": "e3f7b0cb2f42a6b2",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "e4d8aae35bd9e3fd",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "fadafc88406ac361",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "f252f133966ea795",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "32324b126d8dc301",
+        "net": "VBUS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "e0ae43adae5090c8",
+        "net": "VBUS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "05a0620ab8ec5523",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "adc8103dcd5b6e10",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "9ec9e7d2f2b1c108",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "8592dca3a3fc2338",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "e6e9cb474ef5c2e1",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "2270eb456fcbec71",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "bdd99ecaced1a357",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "7d9346d35657e0a9",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "47182c866b24b654",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "43ebf350eac34416",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "7ba762fa50e28906",
+        "net": "VBUS",
+        "layer": 1,
+        "width": 8
+      },
+      {
+        "id": "7ff1da5fa96efaeb",
+        "net": "VBUS",
+        "layer": 2,
+        "width": 8
+      },
+      {
+        "id": "282cfd410492b01e",
+        "net": "VBUS",
+        "layer": 2,
+        "width": 8
+      }
+    ],
+    "viaCount": 26,
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "drc": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": [],
+      "checkedAt": 1796985455766,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 0
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 0
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ]
+    },
+    "netlist": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nC1\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B105KA8NNNC\r\nDESCRIPTION\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC1\r\nLCSC Part Name\r\n1uF ±10% 25V\r\nSupplier Part\r\nC29936\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B105KA8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B105KA8NNNC/30690.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n1uF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n25V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n1uF\r\nDescription\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nUnique ID\r\ngge16\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I16\r\nDevice\r\nCL10B105KA8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC2\r\nFOOTPRINT\r\nC1206\r\nPARTTYPE\r\nCL31B106KBHNNNE\r\nDESCRIPTION\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC1206\r\nDesignator\r\nC2\r\nLCSC Part Name\r\n10uF ±10% 50V\r\nSupplier Part\r\nC89632\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL31B106KBHNNNE\r\nSupplier Footprint\r\n1206\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC1206_L3.2-W1.6-H1.3\r\nValue\r\n10uF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10uF\r\nDescription\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge17\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I17\r\nDevice\r\nCL31B106KBHNNNE\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC3\r\nFOOTPRINT\r\nC1206\r\nPARTTYPE\r\nCL31B106KBHNNNE\r\nDESCRIPTION\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC1206\r\nDesignator\r\nC3\r\nLCSC Part Name\r\n10uF ±10% 50V\r\nSupplier Part\r\nC89632\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL31B106KBHNNNE\r\nSupplier Footprint\r\n1206\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC1206_L3.2-W1.6-H1.3\r\nValue\r\n10uF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10uF\r\nDescription\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge18\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I18\r\nDevice\r\nCL31B106KBHNNNE\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC4\r\nFOOTPRINT\r\nC1206\r\nPARTTYPE\r\nCL31B106KBHNNNE\r\nDESCRIPTION\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC1206\r\nDesignator\r\nC4\r\nLCSC Part Name\r\n10uF ±10% 50V\r\nSupplier Part\r\nC89632\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL31B106KBHNNNE\r\nSupplier Footprint\r\n1206\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL31B106KBHNNNE/90812.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC1206_L3.2-W1.6-H1.3\r\nValue\r\n10uF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10uF\r\nDescription\r\n容值:10uF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge19\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I19\r\nDevice\r\nCL31B106KBHNNNE\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC5\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B103KB8NNNC\r\nDESCRIPTION\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC5\r\nLCSC Part Name\r\n10nF ±10% 50V\r\nSupplier Part\r\nC1589\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B103KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B103KB8NNNC/1941.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n10nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10nF\r\nDescription\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge20\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I20\r\nDevice\r\nCL10B103KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC6\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B104KB8NNNC\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC6\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Part\r\nC1591\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B104KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B104KB8NNNC/1943.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n100nF\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge21\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I21\r\nDevice\r\nCL10B104KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC7\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B103KB8NNNC\r\nDESCRIPTION\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC7\r\nLCSC Part Name\r\n10nF ±10% 50V\r\nSupplier Part\r\nC1589\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B103KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B103KB8NNNC/1941.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n10nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10nF\r\nDescription\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge22\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I22\r\nDevice\r\nCL10B103KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC8\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B103KB8NNNC\r\nDESCRIPTION\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC8\r\nLCSC Part Name\r\n10nF ±10% 50V\r\nSupplier Part\r\nC1589\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B103KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B103KB8NNNC/1941.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n10nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n10nF\r\nDescription\r\n容值:10nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge23\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I23\r\nDevice\r\nCL10B103KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC9\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B104KB8NNNC\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC9\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Part\r\nC1591\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B104KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B104KB8NNNC/1943.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n100nF\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge24\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I24\r\nDevice\r\nCL10B104KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC10\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B105KA8NNNC\r\nDESCRIPTION\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC10\r\nLCSC Part Name\r\n1uF ±10% 25V\r\nSupplier Part\r\nC29936\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B105KA8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B105KA8NNNC/30690.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n1uF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n25V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n1uF\r\nDescription\r\n容值:1uF;精度:±10%;额定电压:25V;温度系数:X7R;\r\nUnique ID\r\ngge25\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I25\r\nDevice\r\nCL10B105KA8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nC11\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCL10B104KB8NNNC\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nC0603\r\nDesignator\r\nC11\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Part\r\nC1591\r\nManufacturer\r\nSAMSUNG(三星)\r\nManufacturer Part\r\nCL10B104KB8NNNC\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CL10B104KB8NNNC/1943.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nName\r\n100nF\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nUnique ID\r\ngge26\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I26\r\nDevice\r\nCL10B104KB8NNNC\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nD1\r\nFOOTPRINT\r\nLED-SMD_L1.6-W0.8-R-RD\r\nPARTTYPE\r\nKT-0603R\r\nDESCRIPTION\r\n灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;\r\nComponent Kind\r\nStandard\r\nName\r\nKT-0603R\r\nDesignator\r\nD1\r\nFootprint\r\nLED-SMD_L1.6-W0.8-R-RD\r\nLCSC Part Name\r\n0603 红灯 高亮\r\nSupplier Part\r\nC2286\r\nManufacturer\r\nKENTO\r\nManufacturer Part\r\nKT-0603R\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/KT-0603R/2659.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nLED0603_L1.6-W0.8-H0.6\r\nLamp Holder Type\r\n1.6mmx0.8mm方形灯头\r\nIllumination Color\r\n红色\r\nVoltage - Forward(Vf)\r\n1.8V~2.4V\r\nPower(Watts)\r\n40mW\r\nForward Current\r\n20mA\r\nWavelength - Dominant\r\n615nm~630nm\r\nPeak Wavelength\r\n645nm\r\nDiode Configuration\r\n独立二极管\r\nLens Color\r\n无色透明透镜\r\nColor Temperature\r\n-\r\nLuminous Intensity\r\n300mcd\r\nViewing Angle\r\n120°\r\nMounting Style\r\n-\r\nOperating Temperature\r\n-40℃~+85℃\r\nDescription\r\n灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;\r\nUnique ID\r\ngge7\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I7\r\nDevice\r\nKT-0603R\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nJ1\r\nFOOTPRINT\r\nUSB-C-SMD_TYPE-C-6P-LT-10.5\r\nPARTTYPE\r\nTYPE-C 6P LT-10.5\r\nDESCRIPTION\r\n连接器类型:Type-C;协议标准:USB 3.1;公母:母;安装方式:立贴;触点数量:6P;端口数量:1;额定电流 - 电源:3A;工作温度:-30℃~+80℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nUSB-C-SMD_TYPE-C-6P-LT-10.5\r\nDesignator\r\nJ1\r\nLCSC Part Name\r\nType-C 母 立贴\r\nSupplier Part\r\nC2681551\r\nManufacturer\r\nSHOU HAN(首韩)\r\nManufacturer Part\r\nTYPE-C 6P LT-10.5\r\nSupplier Footprint\r\nSMD\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/TYPE-C%25206P%2520LT-10.5/2774894.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nUSB-C-SMD_TYPE-C-6P-LT-10.5\r\nConnector Type\r\nType-C\r\nProtocol Standard\r\nUSB 3.1\r\nGender\r\n母\r\nMounting Type\r\n立贴\r\nNumber of Contacts\r\n6P\r\nNumber of Ports\r\n1\r\nCurrent Rating-Power\r\n3A\r\nVoltage Rating\r\n20V\r\nConnect-Disconnect Life\r\n5千次\r\nSupplementary Features\r\n-\r\nCenter Height\r\n-\r\nLength\r\n10.5mm\r\nDetection color\r\n黑色\r\nOperating Temperature\r\n-30℃~+80℃\r\nName\r\nTYPE-C 6P LT-10.5\r\nDescription\r\n连接器类型:Type-C;协议标准:USB 3.1;公母:母;安装方式:立贴;触点数量:6P;端口数量:1;额定电流 - 电源:3A;工作温度:-30℃~+80℃;\r\nUnique ID\r\ngge1\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I1\r\nDevice\r\nTYPE-C 6P LT-10.5\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nJ2\r\nFOOTPRINT\r\nCONN-TH_B3B-PH-K-S\r\nPARTTYPE\r\nB3B-PH-K-S(LF)(SN)\r\nDESCRIPTION\r\n插针结构:1x3P;间距:2mm;安装方式:直插;参考系列:PH;总PIN数:3P;排数:1;每排PIN数:3;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nCONN-TH_B3B-PH-K-S\r\nDesignator\r\nJ2\r\nLCSC Part Name\r\n1x3P 间距:2mm 直插 系列:PH\r\nSupplier Part\r\nC131339\r\nManufacturer\r\nJST\r\nManufacturer Part\r\nB3B-PH-K-S(LF)(SN)\r\nSupplier Footprint\r\n插件,P=2mm\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/B3B-PH-K-S(LF)(SN)/142632.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nCONN-TH_B3B-PH-K-S\r\nPins Structure\r\n1x3P\r\nPitch\r\n2mm\r\nMounting Type\r\n直插\r\nReference Series\r\nPH\r\nNumber of Pins\r\n3P\r\nNumber of Rows\r\n1\r\nNumber of PINs Per Row\r\n3\r\nRow Spacing\r\n-\r\nCurrent Rating\r\n2A\r\nContact Material\r\n黄铜\r\nContact Plating\r\n锡\r\nOperating Temperature\r\n-25℃~+85℃\r\nVoltage Rating\r\n100V\r\nPlastic Material\r\nPA66\r\nFlame Retardant Rating\r\nUL94V-0\r\nSupplementary Features\r\n打K脚\r\nColor\r\n白色\r\nZ-Height of the Board\r\n6mm\r\nX-Length of Bottom Edge on Board (Spacing Line)\r\n7.9mm\r\nY-Width of Bottom Edge on Board\r\n4.5mm\r\nName\r\nB3B-PH-K-S(LF)(SN)\r\nDescription\r\n插针结构:1x3P;间距:2mm;安装方式:直插;参考系列:PH;总PIN数:3P;排数:1;每排PIN数:3;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;\r\nUnique ID\r\ngge2\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I2\r\nDevice\r\nB3B-PH-K-S(LF)(SN)\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR1\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF5101T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR1\r\nLCSC Part Name\r\n厚膜电阻 5.1kΩ ±1%\r\nSupplier Part\r\nC23186\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF5101T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n5.1kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n5.1kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge8\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I8\r\nDevice\r\n0603WAF5101T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR2\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF5101T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR2\r\nLCSC Part Name\r\n厚膜电阻 5.1kΩ ±1%\r\nSupplier Part\r\nC23186\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF5101T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n5.1kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n5.1kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge9\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I9\r\nDevice\r\n0603WAF5101T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR3\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF4701T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR3\r\nLCSC Part Name\r\n厚膜电阻 4.7kΩ ±1%\r\nSupplier Part\r\nC23162\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF4701T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF4701T5E/23889.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n4.7kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n4.7kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:4.7kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge10\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I10\r\nDevice\r\n0603WAF4701T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR4\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF4702T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:47kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR4\r\nLCSC Part Name\r\n厚膜电阻 47kΩ ±1%\r\nSupplier Part\r\nC25819\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF4702T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF4702T5E/26562.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n47kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n47kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:47kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge11\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I11\r\nDevice\r\n0603WAF4702T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR5\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF8201T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:8.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR5\r\nLCSC Part Name\r\n8.2kΩ ±1% 100mW 厚膜电阻\r\nSupplier Part\r\nC25981\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF8201T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF8201T5E/26724.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n8.2kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n8.2kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:8.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge12\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I12\r\nDevice\r\n0603WAF8201T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR6\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF2203T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:220kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR6\r\nLCSC Part Name\r\n220kΩ ±1% 100mW 厚膜电阻\r\nSupplier Part\r\nC22961\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF2203T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF2203T5E/23688.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n220kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n220kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:220kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge13\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I13\r\nDevice\r\n0603WAF2203T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR7\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF3302T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:33kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR7\r\nLCSC Part Name\r\n厚膜电阻 33kΩ ±1%\r\nSupplier Part\r\nC4216\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF3302T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF3302T5E/4623.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n33kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n33kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:33kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge14\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I14\r\nDevice\r\n0603WAF3302T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nR8\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF2201T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:2.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nR0603\r\nDesignator\r\nR8\r\nLCSC Part Name\r\n厚膜电阻 2.2kΩ ±1%\r\nSupplier Part\r\nC4190\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF2201T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF2201T5E/4597.html\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n2.2kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n2.2kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:2.2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nUnique ID\r\ngge15\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I15\r\nDevice\r\n0603WAF2201T5E\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU1\r\nFOOTPRINT\r\nQFN-16_L3.0-W3.0-P0.50-TL-EP1.7\r\nPARTTYPE\r\nBQ24074RGTR\r\nDESCRIPTION\r\n工作电压:4.35V~10.2V;最大充电电流:1.5A;电池类型:锂电池;电池节数:1;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nQFN-16_L3.0-W3.0-P0.50-TL-EP1.7\r\nDesignator\r\nU1\r\nLCSC Part Name\r\n1.5A USB友好型锂离子电池充电器和电源路径管理IC\r\nSupplier Part\r\nC54313\r\nManufacturer\r\nTI(德州仪器)\r\nManufacturer Part\r\nBQ24074RGTR\r\nSupplier Footprint\r\nQFN-16-EP(3x3)\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/bq24074.pdf\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nQFN-16_L3.0-W3.0-P0.50-EP1.7\r\nThe Chip Type\r\n充电芯片\r\nVoltage - Supply\r\n4.35V~10.2V\r\nCharge Current - Max\r\n1.5A\r\nCharging Saturation Voltage\r\n4.2V\r\nEnd-Off Voltage\r\n-\r\nType of Battery\r\n锂电池\r\nNumber of Cells\r\n1\r\nOperating Temperature\r\n-40℃~+125℃\r\nBattery Temperature Detection\r\n支持\r\n0V Battery Charge\r\n不支持\r\nSupply Current (Iq)\r\n6.5uA\r\nBalance Current\r\n-\r\nInterface\r\n-\r\nName\r\nBQ24074RGTR\r\nDescription\r\n工作电压:4.35V~10.2V;最大充电电流:1.5A;电池类型:锂电池;电池节数:1;\r\nUnique ID\r\ngge3\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I3\r\nDevice\r\nBQ24074RGTR\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU2\r\nFOOTPRINT\r\nSOIC-8_L4.9-W3.9-P1.27-LS6.0-BL\r\nPARTTYPE\r\nTLC555IDR\r\nDESCRIPTION\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nComponent Kind\r\nStandard\r\nName\r\nTLC555IDR\r\nDesignator\r\nU2\r\nFootprint\r\nSOIC-8_L4.9-W3.9-P1.27-LS6.0-BL\r\nLCSC Part Name\r\nLinCMOS定时器\r\nSupplier Part\r\nC6987\r\nManufacturer\r\nTI(德州仪器)\r\nManufacturer Part\r\nTLC555IDR\r\nSupplier Footprint\r\nSOIC-8\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/tlc555.pdf\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nSOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27\r\nTimer Number\r\n1\r\nVoltage - Supply\r\n3V~15V\r\nOutput Current\r\n100mA\r\nSupply Current\r\n170uA\r\nOperating Temperature\r\n-40℃~+85℃\r\nFeatures\r\n复位功能\r\nDescription\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nUnique ID\r\ngge4\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I4\r\nDevice\r\nTLC555IDR\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU3\r\nFOOTPRINT\r\nSOIC-8_L4.9-W3.9-P1.27-LS6.0-BL\r\nPARTTYPE\r\nTLC555IDR\r\nDESCRIPTION\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nComponent Kind\r\nStandard\r\nName\r\nTLC555IDR\r\nDesignator\r\nU3\r\nFootprint\r\nSOIC-8_L4.9-W3.9-P1.27-LS6.0-BL\r\nLCSC Part Name\r\nLinCMOS定时器\r\nSupplier Part\r\nC6987\r\nManufacturer\r\nTI(德州仪器)\r\nManufacturer Part\r\nTLC555IDR\r\nSupplier Footprint\r\nSOIC-8\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/tlc555.pdf\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nSOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27\r\nTimer Number\r\n1\r\nVoltage - Supply\r\n3V~15V\r\nOutput Current\r\n100mA\r\nSupply Current\r\n170uA\r\nOperating Temperature\r\n-40℃~+85℃\r\nFeatures\r\n复位功能\r\nDescription\r\nTLC555 2.1MHz、250μA、低功耗计时器\r\nUnique ID\r\ngge5\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I5\r\nDevice\r\nTLC555IDR\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n[\r\nDESIGNATOR\r\nU4\r\nFOOTPRINT\r\nTSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL\r\nPARTTYPE\r\nTLV7011DBVR\r\nDESCRIPTION\r\n比较器数:单路;输入失调电压(Vos):500uV;输入偏置电流(Ib):5pA;轨到轨:轨到轨输入;\r\nComponent Kind\r\nStandard\r\nFootprint\r\nTSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL\r\nDesignator\r\nU4\r\nLCSC Part Name\r\n小尺寸、低功耗、低电压比较器\r\nSupplier Part\r\nC702117\r\nManufacturer\r\nTI(德州仪器)\r\nManufacturer Part\r\nTLV7011DBVR\r\nSupplier Footprint\r\nSOT-23-5\r\nJLCPCB Part Class\r\nExtended Part\r\nDatasheet\r\nhttps://www.ti.com/cn/lit/ds/symlink/tlv7021.pdf\r\nSupplier\r\nLCSC\r\nAdd into BOM\r\nyes\r\n3D Model Title\r\nTSOT-23-5_L2.9-W1.6-H1.00-LS2.8-P0.95\r\nNumber of Channels\r\n单路\r\nVos - Input Offset Voltage\r\n500uV\r\nIb - Input Bias Current\r\n5pA\r\nPropagation Delay Time\r\n260ns\r\nInput Hysteresis Voltage (Vhys)\r\n4.2mV\r\nCommon Mode Rejection Ratio(CMRR)\r\n78dB\r\nOutput Type\r\n推挽\r\nOutput Mode\r\nCMOS\r\nRail to Rail\r\n轨到轨输入\r\nQuiescent Current\r\n5uA\r\nOperating Temperature\r\n-40℃~+125℃\r\nMaximum Power Supply Range (Vdd-Vss)\r\n6V\r\nSingle Supply\r\n1.6V~5.5V\r\nInput Offset Current(Ios)\r\n1pA\r\nResponse Time (tr)\r\n5ns\r\nFeatures\r\n-\r\nName\r\nTLV7011DBVR\r\nDescription\r\n比较器数:单路;输入失调电压(Vos):500uV;输入偏置电流(Ib):5pA;轨到轨:轨到轨输入;\r\nUnique ID\r\ngge6\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n$1I6\r\nDevice\r\nTLV7011DBVR\r\nPCB Layer\r\nTopLayer\r\nConvert to PCB\r\nyes\r\n\r\n*\r\n]\r\n(\r\nVBUS \r\nC1-1 CL10B105KA8NNNC-1 Passive \r\nC10-1 CL10B105KA8NNNC-1 Passive \r\nJ1-B9 TYPE-C 6P LT-10.5-B9 Passive \r\nJ1-A9 TYPE-C 6P LT-10.5-A9 Passive \r\nU1-13 BQ24074RGTR-13 Passive \r\n)\r\n(\r\nGND \r\nC1-2 CL10B105KA8NNNC-2 Passive \r\nC2-2 CL31B106KBHNNNE-2 Passive \r\nC3-2 CL31B106KBHNNNE-2 Passive \r\nC4-2 CL31B106KBHNNNE-2 Passive \r\nC5-2 CL10B103KB8NNNC-2 Passive \r\nC6-2 CL10B104KB8NNNC-2 Passive \r\nC7-2 CL10B103KB8NNNC-2 Passive \r\nC8-2 CL10B103KB8NNNC-2 Passive \r\nC9-2 CL10B104KB8NNNC-2 Passive \r\nC10-2 CL10B105KA8NNNC-2 Passive \r\nC11-2 CL10B104KB8NNNC-2 Passive \r\nJ1-7 TYPE-C 6P LT-10.5-7 Passive \r\nJ1-8 TYPE-C 6P LT-10.5-8 Passive \r\nJ1-9 TYPE-C 6P LT-10.5-9 Passive \r\nJ1-B12 TYPE-C 6P LT-10.5-B12 Passive \r\nJ1-A12 TYPE-C 6P LT-10.5-A12 Passive \r\nJ2-2 B3B-PH-K-S(LF)(SN)-2 Passive \r\nR1-2 0603WAF5101T5E-2 Passive \r\nR2-2 0603WAF5101T5E-2 Passive \r\nR3-2 0603WAF4701T5E-2 Passive \r\nR4-2 0603WAF4702T5E-2 Passive \r\nR5-2 0603WAF8201T5E-2 Passive \r\nU1-4 BQ24074RGTR-4 Passive \r\nU1-5 BQ24074RGTR-5 Passive \r\nU1-6 BQ24074RGTR-6 Passive \r\nU1-8 BQ24074RGTR-8 Passive \r\nU1-17 BQ24074RGTR-17 Passive \r\nU2-1 TLC555IDR-1 Passive \r\nU3-1 TLC555IDR-1 Passive \r\nU4-2 TLV7011DBVR-2 Passive \r\n)\r\n(\r\nBAT \r\nC2-1 CL31B106KBHNNNE-1 Passive \r\nJ2-1 B3B-PH-K-S(LF)(SN)-1 Passive \r\nU1-2 BQ24074RGTR-2 Passive \r\nU1-3 BQ24074RGTR-3 Passive \r\n)\r\n(\r\nSYS \r\nC3-1 CL31B106KBHNNNE-1 Passive \r\nC6-1 CL10B104KB8NNNC-1 Passive \r\nC9-1 CL10B104KB8NNNC-1 Passive \r\nC11-1 CL10B104KB8NNNC-1 Passive \r\nR8-1 0603WAF2201T5E-1 Passive \r\nU1-10 BQ24074RGTR-10 Passive \r\nU1-11 BQ24074RGTR-11 Passive \r\nU2-4 TLC555IDR-4 Passive \r\nU2-8 TLC555IDR-8 Passive \r\nU3-4 TLC555IDR-4 Passive \r\nU3-8 TLC555IDR-8 Passive \r\nU4-5 TLV7011DBVR-5 Passive \r\n)\r\n(\r\nENVELOPE \r\nC4-1 CL31B106KBHNNNE-1 Passive \r\nR6-2 0603WAF2203T5E-2 Passive \r\nU2-2 TLC555IDR-2 Passive \r\nU2-6 TLC555IDR-6 Passive \r\nU4-4 TLV7011DBVR-4 Passive \r\n)\r\n(\r\nSLOW_CTRL \r\nC5-1 CL10B103KB8NNNC-1 Passive \r\nU2-5 TLC555IDR-5 Passive \r\n)\r\n(\r\nCARRIER \r\nC7-1 CL10B103KB8NNNC-1 Passive \r\nR7-2 0603WAF3302T5E-2 Passive \r\nU3-2 TLC555IDR-2 Passive \r\nU3-6 TLC555IDR-6 Passive \r\nU4-3 TLV7011DBVR-3 Passive \r\n)\r\n(\r\nFAST_CTRL \r\nC8-1 CL10B103KB8NNNC-1 Passive \r\nU3-5 TLC555IDR-5 Passive \r\n)\r\n(\r\nLED_A \r\nD1-1 KT-0603R-1 Passive \r\nR8-2 0603WAF2201T5E-2 Passive \r\n)\r\n(\r\nPWM_SINK \r\nD1-2 KT-0603R-2 Passive \r\nU4-1 TLV7011DBVR-1 Passive \r\n)\r\n(\r\nCC1 \r\nJ1-A5 TYPE-C 6P LT-10.5-A5 Passive \r\nR1-1 0603WAF5101T5E-1 Passive \r\n)\r\n(\r\nCC2 \r\nJ1-B5 TYPE-C 6P LT-10.5-B5 Passive \r\nR2-1 0603WAF5101T5E-1 Passive \r\n)\r\n(\r\nNTC \r\nJ2-3 B3B-PH-K-S(LF)(SN)-3 Passive \r\nU1-1 BQ24074RGTR-1 Passive \r\n)\r\n(\r\nILIM \r\nR3-1 0603WAF4701T5E-1 Passive \r\nU1-12 BQ24074RGTR-12 Passive \r\n)\r\n(\r\nTMR \r\nR4-1 0603WAF4702T5E-1 Passive \r\nU1-14 BQ24074RGTR-14 Passive \r\n)\r\n(\r\nISET \r\nR5-1 0603WAF8201T5E-1 Passive \r\nU1-16 BQ24074RGTR-16 Passive \r\n)\r\n(\r\nSLOW_OUT \r\nR6-1 0603WAF2203T5E-1 Passive \r\nU2-3 TLC555IDR-3 Passive \r\n)\r\n(\r\nFAST_OUT \r\nR7-1 0603WAF3302T5E-1 Passive \r\nU3-3 TLC555IDR-3 Passive \r\n)\r\n"
+  },
+  "reopenedVerification": {
+    "status": "pass",
+    "sameNetlist": true,
+    "fullyConnected": true,
+    "drcPassed": true,
+    "hasCopper": true,
+    "networkCount": 18
+  },
+  "routingWidthVerification": {
+    "status": "pass",
+    "checks": [
+      {
+        "net": "VBUS",
+        "expectedMil": 8,
+        "tracks": 19,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "CC1",
+        "expectedMil": 6,
+        "tracks": 5,
+        "minimumMil": 5,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "CC2",
+        "expectedMil": 6,
+        "tracks": 8,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "BAT",
+        "expectedMil": 8,
+        "tracks": 16,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "NTC",
+        "expectedMil": 6,
+        "tracks": 3,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "SYS",
+        "expectedMil": 8,
+        "tracks": 51,
+        "minimumMil": 5,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "GND",
+        "expectedMil": 6,
+        "tracks": 127,
+        "minimumMil": 5,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "ILIM",
+        "expectedMil": 6,
+        "tracks": 4,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "TMR",
+        "expectedMil": 6,
+        "tracks": 5,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "ISET",
+        "expectedMil": 6,
+        "tracks": 9,
+        "minimumMil": 5,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "SLOW_OUT",
+        "expectedMil": 6,
+        "tracks": 4,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "ENVELOPE",
+        "expectedMil": 6,
+        "tracks": 21,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "SLOW_CTRL",
+        "expectedMil": 6,
+        "tracks": 9,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "FAST_OUT",
+        "expectedMil": 6,
+        "tracks": 5,
+        "minimumMil": 5,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "CARRIER",
+        "expectedMil": 6,
+        "tracks": 18,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "FAST_CTRL",
+        "expectedMil": 6,
+        "tracks": 6,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "PWM_SINK",
+        "expectedMil": 6,
+        "tracks": 6,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "net": "LED_A",
+        "expectedMil": 6,
+        "tracks": 4,
+        "mismatches": [],
+        "passed": true
+      }
+    ]
+  },
+  "placementVerified": true,
+  "outlineCount": 1,
+  "outlineVerified": true,
+  "status": "pass",
+  "artifacts": [
+    "gerber.zip",
+    "pcb.png",
+    "bom.tsv"
+  ],
+  "manufacturing": {
+    "status": "pass",
+    "expected": {
+      "vias": true,
+      "platedPads": true,
+      "unplatedPads": false,
+      "bottomCopper": true
+    },
+    "issues": [],
+    "files": [
+      {
+        "name": "Gerber_TopLayer.GTL",
+        "bytes": 13902
+      },
+      {
+        "name": "Gerber_BottomLayer.GBL",
+        "bytes": 2947
+      },
+      {
+        "name": "Gerber_BoardOutlineLayer.GKO",
+        "bytes": 739
+      },
+      {
+        "name": "Drill_PTH_Through.DRL",
+        "bytes": 938
+      },
+      {
+        "name": "Drill_PTH_Through_Via.DRL",
+        "bytes": 701
+      }
+    ]
+  },
+  "finishedAt": "2026-12-11T10:37:39.731Z"
+}

@@ -6,7 +6,7 @@ import { parseCircuit, verifyNoConnect, verifySchematic } from './circuit.ts';
 import { verifyRouting, verifyRoutingWidths } from './verify-routing.ts';
 import { breathingMetrics } from './examples/breathing-metrics.ts';
 
-const fixture = new URL('./examples/555-breathing-verified/', import.meta.url);
+const fixture = new URL('./examples/555-breathing-layout-verified/', import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, fixture), 'utf8');
 
 test('555 练习的实际网表、物料和重开 PCB 符合电路定义', () => {
@@ -34,6 +34,19 @@ test('555 练习的实际网表、物料和重开 PCB 符合电路定义', () =>
   assert.equal(metrics.status, 'calculated');
   assert.ok(Math.abs(metrics.breathingPeriodSeconds - 3.05) < 0.01);
   assert.ok(Math.abs(metrics.pwmCarrierHz - 2186) < 1);
+});
+
+test('实导图纸把两组定时器控制端的网络标签分别放开', () => {
+  const page = read('pcb/project/sch/Schematic1/P1.esch2');
+  const labels = page.split(/\r?\n/).flatMap(line => {
+    if (!line.startsWith('{"type":"ATTR",') || !line.includes('"key":"NET"')) return [];
+    const record = JSON.parse(line.slice(line.indexOf('||') + 2).replace(/\|$/, ''));
+    return record.valueVisible ? [record] : [];
+  });
+  const positions = (net: string) => labels.filter(label => label.value === net)
+    .map(label => [label.x, label.y]).sort(([x1], [x2]) => x1 - x2);
+  assert.deepEqual(positions('SLOW_CTRL'), [[880, 605], [935, 650]]);
+  assert.deepEqual(positions('FAST_CTRL'), [[880, 265], [935, 320]]);
 });
 
 test('即使错误接线写进了生成计划，独立检查仍拒绝比较器反接', () => {
