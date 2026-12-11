@@ -1,0 +1,80 @@
+{
+  "rc": {
+    "checkedAt": "2026-12-11T09:50:26.916Z",
+    "edaVersion": "4.1.117",
+    "copper": 21,
+    "vias": 0,
+    "networks": 3,
+    "drc": 0,
+    "ratlines": 0,
+    "manufacturing": {
+      "status": "pass",
+      "expected": {
+        "vias": false,
+        "platedPads": true,
+        "unplatedPads": false,
+        "bottomCopper": true
+      },
+      "issues": [],
+      "files": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "bytes": 1379
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "bytes": 1238
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "bytes": 739
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "bytes": 396
+        }
+      ]
+    }
+  },
+  "breathingLight": {
+    "checkedAt": "2026-12-11T09:51:38.626Z",
+    "edaVersion": "4.1.117",
+    "copper": 320,
+    "vias": 26,
+    "networks": 18,
+    "drc": 0,
+    "ratlines": 0,
+    "manufacturing": {
+      "status": "pass",
+      "expected": {
+        "vias": true,
+        "platedPads": true,
+        "unplatedPads": false,
+        "bottomCopper": true
+      },
+      "issues": [],
+      "files": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "bytes": 13902
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "bytes": 2947
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "bytes": 739
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "bytes": 938
+        },
+        {
+          "name": "Drill_PTH_Through_Via.DRL",
+          "bytes": 701
+        }
+      ]
+    }
+  }
+}

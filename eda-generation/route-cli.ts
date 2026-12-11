@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { openLceda, runLceda, cleanupLceda, waitForLcedaProject } from '../eda-acceptance/lceda.ts';
 import { verifyRouting, verifyRoutingWidths } from './verify-routing.ts';
+import { pcbDrillRequirements, verifyManufacturing } from './verify-manufacturing.ts';
 import type { Inspection } from './verify-routing.ts';
 import { parseCircuit, verifySchematic } from './circuit.ts';
 import { readNetlist } from '../eda-acceptance/exports.ts';
@@ -253,10 +254,23 @@ async function main() {
       const image=await eda.dmt_EditorControl.getCurrentRenderedAreaImage();
       return {gerber:await encoded(gerber),bom:await bom.text(),image:await encoded(image)};
     `) as { gerber: string; bom: string; image: string };
-    writeFileSync(join(run, 'gerber.zip'), Buffer.from(artifacts.gerber, 'base64'));
+    const gerber = Buffer.from(artifacts.gerber, 'base64');
+    writeFileSync(join(run, 'gerber.zip'), gerber);
     writeFileSync(join(run, 'pcb.png'), Buffer.from(artifacts.image, 'base64'));
     writeFileSync(join(run, 'bom.tsv'), artifacts.bom, 'utf8');
     evidence.artifacts = ['gerber.zip', 'pcb.png', 'bom.tsv'];
+    const pcbFolder = join(run, 'project', 'pcb');
+    const boards = readdirSync(pcbFolder).filter(name => name.endsWith('.epcb2'));
+    if (boards.length !== 1) throw Error('制造文件核对要求工程内有一块已保存的 PCB');
+    const drill = pcbDrillRequirements(readFileSync(join(pcbFolder, boards[0]), 'utf8'), persisted.viaCount > 0);
+    const manufacturing = verifyManufacturing(gerber, {
+      ...drill, bottomCopper: drill.platedPads || drill.vias || persisted.copper.some(line => line.layer === 2),
+    });
+    evidence.manufacturing = manufacturing;
+    if (manufacturing.status !== 'pass') {
+      evidence.status = 'fail';
+      evidence.error = '制造文件核对失败，' + manufacturing.issues.join('、');
+    }
   }
   evidence.finishedAt = new Date().toISOString();
   save('result.json', evidence);

@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -231,8 +231,13 @@ async function main() {
     { stdio: 'inherit', windowsHide: true, timeout: 600000 });
   if (routed.error) throw routed.error;
   evidence.routingExitCode = routed.status;
-  if (routed.status === 2) throw new VerificationFailure('PCB 增量同步或锁定检查失败，查看 pcb/result.json');
-  if (routed.status !== 0) throw Error('PCB 操作失败，查看 pcb/result.json');
+  if (routed.status !== 0) {
+    const report = join(run, 'pcb', 'result.json');
+    const reason = existsSync(report) ? JSON.parse(readFileSync(report, 'utf8')).error : undefined;
+    const message = reason ?? 'PCB 增量同步或检查失败，查看 pcb/result.json';
+    if (routed.status === 2) throw new VerificationFailure(message);
+    throw Error(message);
+  }
   const finalPcb = JSON.parse(readFileSync(join(run, 'pcb', 'pcb-after.json'), 'utf8')) as PcbSnapshot;
   evidence.pcbPreservation = verifyPreservation(originalPcb, finalPcb, request.replacements.map(part => part.ref),
     request.addition ? { ref: request.addition.ref, nets: request.addition.connections.map(item => item.net) } : undefined);

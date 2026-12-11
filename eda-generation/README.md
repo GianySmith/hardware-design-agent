@@ -121,6 +121,10 @@ node eda-generation/route-cli.ts
 
 脚本会保存任务状态、PCB 检查结果、原理图与 PCB 网表，关闭工程后重新打开并再次检查。通过本例验收后导出 Gerber、BOM 和预览图。退出码 0 表示本例通过，2 表示检查失败，1 表示运行错误。失败目录保留当前工程和证据。
 
+制造导出后还会核对 Gerber ZIP 中的铜层、板框与所需钻孔文件。校验读取已保存 PCB 的封装焊盘和过孔情况，逐项检查对应文件能否解压、CRC 和基本结束标记。文件缺失时任务返回失败并保存具体原因。每个受检文件的名称和字节数保存在 PCB 结果的 `manufacturing` 字段。验收范围覆盖文件完整性，CAM 几何仍以加工预览复核为准。 [嘉立创制版文件说明](https://prodocs.lceda.cn/en/pcb/export-pcb-fabrication-file-gerber/index.html)
+
+RC 和 555 示例已通过嘉立创 V4.1.117 实测。555 的通孔焊盘和 26 个 PCB 过孔由两个钻孔文件导出。 [两种工程的实测记录](examples/manufacturing-verification.json)
+
 ## 首轮实测
 
 4 个器件、4 个网络生成了 18 段铜线，剩余飞线 0，官方 DRC 违规 0。原理图和 PCB 的网络端点组一致。关闭并重新打开后再次得到相同结论。

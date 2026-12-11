@@ -112,6 +112,9 @@ export function describeDesign(folder: string) {
       `${circuit.components.length} 个器件 · ${circuit.nets.length} 个网络 · ${circuit.board.widthMm} × ${circuit.board.heightMm} mm 双层板`,
       `ERC 错误 ${errors ?? '未知'}，警告 ${warnings ?? '未知'}；PCB 飞线 ${pcb.reopenedInspection?.ratlines?.total ?? '未知'}，DRC 违规 ${pcb.reopenedInspection?.drc?.totalCount ?? '未知'}`,
       `实际铜线 ${pcb.reopenedInspection?.copper?.length ?? '未知'} 段；保存后关闭重开检查 ${pcb.reopenedVerification?.status ?? '未知'}`,
+      ...(pcb.manufacturing?.status === 'pass' ? [
+        `Gerber 铜层和板框已核对，压缩包内有 ${pcb.manufacturing.files.filter((file: { name: string }) => /\.DRL$/i.test(file.name)).length} 个钻孔文件。`,
+      ] : []),
       ...(result.resumedFrom && result.wiring ? [
         `恢复时复用 ${result.wiring.reusedWires} 段原理图导线、${result.wiring.reusedLabels} 个标签，补齐 ${result.wiring.newWires} 段导线、${result.wiring.newLabels} 个标签。`,
       ] : []),
