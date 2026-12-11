@@ -47,6 +47,30 @@ build-info.json 记录源码基准提交、工作区是否有未提交修改，�
 ./desktop/verify-package.ps1 -ApplicationFolder desktop/dist/my-build -Target desktop/runs/install-test -Report desktop/runs/install-test.json
 ```
 
+## 使用安装版复跑三个案例
+
+在源码根目录运行以下命令，路径指向已经解包的应用。示例使用嘉立创专业版 V4.1.117。三个案例运行同一安装版自带的 Node 和程序模块。
+
+```powershell
+$env:LCEDA_SHOW_WINDOWS = '1'
+$app = (Resolve-Path 'desktop/runs/install-test').Path
+& (Join-Path $app 'runtime/node.exe') desktop/verification/replay-release.ts $app desktop/runs/release-replay
+```
+
+脚本先把保存的真实 DeepSeek 回复交给安装版规划器，再用嘉立创生成可编辑的 RC 板。第二例就用这块新板换料，重新导出基准数据、核对原布线是否保留，并验证新 BOM 与截止频率。第三例重放缺参数的需求，确认只得到补充问题。结果保存在 `desktop/runs/release-replay/release-replay.json`，同目录还保存每次计划和执行的工程证据。运行无需模型密钥，适合核对同版本的执行结果。实时模型流程见[自然语言新建和改版命令](../eda-generation/README.md)。
+
+Preview.5 已完成同版本复跑。RC 板生成 21 段铜线，换料后逐段保留铜线，缺参数案例停在待确认。回放中原理图预览由嘉立创从此次生成和修改的两份工程导出。 [三例记录](examples/release-replay/result.json) · [72 秒实测回放](examples/release-replay/hardware-agent-replay.mp4)
+
+本机有 FFmpeg 时，可以把该次实际输入、工程预览和核对结果做成视频回放。命令读取已完成的三个案例。
+
+```powershell
+./desktop/verification/render-replay-video.ps1 -ReplayFolder desktop/runs/release-replay -OutputFolder desktop/runs/replay-video
+```
+
+对已有记录重新导出原理图预览，可运行 `desktop/verification/reexport-replay-previews.ts`，传入回放目录和新输出目录。生成视频时用 `-SchematicPreviews` 指向该输出目录。
+
+## 开发测试
+
 开发测试可将配置与设计数据隔离在工作区：
 
 ```powershell

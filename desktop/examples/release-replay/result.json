@@ -1,0 +1,43 @@
+{
+  "release": "Preview.5",
+  "sourceCommit": "2969aadae678a33cf3f6cda56d51d6edd0d16d0b",
+  "node": "v24.18.0",
+  "edaVersion": "4.1.117",
+  "planning": "archived-model-replies",
+  "cases": {
+    "new": {
+      "status": "pass",
+      "model": "deepseek-flash",
+      "archivedReply": "eda-generation/examples/rc-generated/planning/planning-record.json",
+      "sha256": "cd504d4bbf7bbf6f05da4ff7200d62203c34025d52cfa49c577be9eaba2828cc",
+      "copper": 21,
+      "erc": {
+        "errors": 0,
+        "warnings": 0,
+        "unknown": 0
+      },
+      "drc": 0,
+      "ratlines": 0,
+      "manufacturing": "pass"
+    },
+    "revision": {
+      "status": "pass",
+      "model": "deepseek-flash",
+      "archivedReply": "eda-generation/examples/rc-revision-agent/planning/planning-record.json",
+      "sha256": "6f03f7402c32b17673f6724b710d76d96c902a076de9ef0aab45946ef0d62706",
+      "copperPreserved": 21,
+      "nominalFrequencyHz": 79.57747154594766,
+      "bom": "pass",
+      "manufacturing": "pass"
+    },
+    "clarification": {
+      "status": "indeterminate",
+      "model": "deepseek-flash",
+      "archivedReply": "eda-generation/examples/clarification/planning-record.json",
+      "sha256": "885e4f3035eeb7f3b436cbab46d94ca1da9cc7ec3e2a499e8d79e9b063e10256",
+      "questions": [
+        "请补充滤波器的具体电气参数：截止频率（或 R、C 数值）、单端还是差分、通道数（几路 RC）、输入/输出接口形式（如排针、焊盘、端子）、是否需要预留测试点，以及允许的板尺寸上限（例如 20×15mm）。"
+      ]
+    }
+  }
+}

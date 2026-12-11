@@ -8,6 +8,7 @@ import { parseCircuit, readNoConnectCode, verifyNoConnect, verifySchematic } fro
 import { compareBom, readBom } from '../eda-acceptance/exports.ts';
 import { deviceQuery } from './device-query.ts';
 import { baselineFingerprint } from './revision-review.ts';
+import { exportSchematicPreviewCode } from './schematic-preview.ts';
 import { planSchematicWiring, readSchematicWiringCode } from './schematic-wiring.ts';
 import type { SchematicGeometry } from './schematic-wiring.ts';
 
@@ -276,15 +277,7 @@ async function main() {
   const bomCheck = compareBom(expectedBom, schematicBom);
   evidence.bomVerification = bomCheck;
   if (bomCheck.status !== 'pass') throw Error('原理图 BOM 与已核实的器件规格不同');
-  invoke('缩放实际原理图画布', `return await eda.dmt_EditorControl.zoomToAllPrimitives(${JSON.stringify(tab)});`);
-  const image = invoke('导出实际原理图预览', `
-    await new Promise(resolve=>setTimeout(resolve,600));
-    const image=await eda.dmt_EditorControl.getCurrentRenderedAreaImage(${JSON.stringify(tab)});
-    const bytes=new Uint8Array(await image.arrayBuffer()),chunks=[];
-    for(let offset=0;offset<bytes.length;offset+=8192)
-      chunks.push(String.fromCharCode(...bytes.subarray(offset,offset+8192)));
-    return btoa(chunks.join(''));
-  `) as string;
+  const image = invoke('导出已保存原理图的 PNG', exportSchematicPreviewCode) as string;
   writeFileSync(join(run, 'schematic.png'), Buffer.from(image, 'base64'));
   if ((evidence.verification as { status: string }).status !== 'pass') throw Error('实际网表与电路定义不同');
   const erc = {

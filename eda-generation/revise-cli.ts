@@ -11,6 +11,7 @@ import type { SchematicPart } from './revision.ts';
 import { pcbSnapshotCode, verifyPreservation } from './pcb-preservation.ts';
 import type { PcbSnapshot } from './pcb-preservation.ts';
 import { rcMetrics } from './rc-metrics.ts';
+import { exportSchematicPreviewCode } from './schematic-preview.ts';
 import type { PartSpecification } from './rc-metrics.ts';
 import { parseArgs } from 'node:util';
 import { baselineFingerprint } from './revision-review.ts';
@@ -213,14 +214,7 @@ async function main() {
     process.exitCode = evidence.status === 'fail' ? 2 : 3;
     return;
   }
-  invoke('缩放改版原理图', `return await eda.dmt_EditorControl.zoomToAllPrimitives(${JSON.stringify(tab)});`);
-  const image = invoke('保存改版原理图实际画布', `
-    await new Promise(resolve=>setTimeout(resolve,600));
-    const f=await eda.dmt_EditorControl.getCurrentRenderedAreaImage(${JSON.stringify(tab)});
-    const bytes=new Uint8Array(await f.arrayBuffer()),chunks=[];
-    for(let i=0;i<bytes.length;i+=8192)chunks.push(String.fromCharCode(...bytes.subarray(i,i+8192)));
-    return btoa(chunks.join(''));
-  `) as string;
+  const image = invoke('导出已保存改版原理图的 PNG', exportSchematicPreviewCode) as string;
   writeFileSync(join(run, 'schematic.png'), Buffer.from(image, 'base64'));
   close();
   save('result.json', evidence);
