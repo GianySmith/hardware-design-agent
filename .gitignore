@@ -6,4 +6,5 @@ node_modules/
 eda-generation/runs/
 desktop/dist/
 desktop/runs/
+node.exe
 *.log
