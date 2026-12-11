@@ -1,6 +1,6 @@
 {
-  "release": "Preview.5",
-  "sourceCommit": "2969aadae678a33cf3f6cda56d51d6edd0d16d0b",
+  "release": "Preview.6",
+  "sourceCommit": "6b710d3bc6b1d6df681057687dda827e2fe23e65",
   "node": "v24.18.0",
   "edaVersion": "4.1.117",
   "planning": "archived-model-replies",
@@ -18,7 +18,8 @@
       },
       "drc": 0,
       "ratlines": 0,
-      "manufacturing": "pass"
+      "manufacturing": "pass",
+      "schematicSha256": "72159dc7c21ad183aaf9a0c0b9cb30700397fc8a29b8b9dc848575296c3603d8"
     },
     "revision": {
       "status": "pass",
@@ -28,7 +29,8 @@
       "copperPreserved": 21,
       "nominalFrequencyHz": 79.57747154594766,
       "bom": "pass",
-      "manufacturing": "pass"
+      "manufacturing": "pass",
+      "schematicSha256": "1857fa2b14124de30eea9a364e9bcf761c4b360f42eb6e8d95ed11e20a08b70b"
     },
     "clarification": {
       "status": "indeterminate",
@@ -39,5 +41,8 @@
         "请补充滤波器的具体电气参数：截止频率（或 R、C 数值）、单端还是差分、通道数（几路 RC）、输入/输出接口形式（如排针、焊盘、端子）、是否需要预留测试点，以及允许的板尺寸上限（例如 20×15mm）。"
       ]
     }
-  }
+  },
+  "installerSha256": "cac602ab98c2db8f38b636b13f07d4aa7541176d328ee53722f1ee1de0ee22d6",
+  "verifiedInstallFiles": 59,
+  "videoSha256": "4b7eb0b97333c88079892cfb14a9881087238983c0ee0daa4afead40f2f168e7"
 }

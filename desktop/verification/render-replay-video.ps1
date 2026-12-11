@@ -72,6 +72,19 @@ if ($SchematicPreviews) {
   $newSchematic = Join-Path $previews 'new.png'
   $revisedSchematic = Join-Path $previews 'revision.png'
 }
+if ((Get-FileHash -LiteralPath $newSchematic).Hash -eq (Get-FileHash -LiteralPath $revisedSchematic).Hash) {
+  throw '新建和换料后的原理图预览相同，请从实际工程重新导出图纸'
+}
+$logPath = Join-Path $replay 'execution.log'
+$timeline = @()
+if (Test-Path -LiteralPath $logPath) {
+  $timeline = @(Get-Content -LiteralPath $logPath -Encoding UTF8 |
+    Where-Object { $_ -match '创建空工程|从原理图导入器件与网络|启动嘉立创自动布线|重新打开后核对铜线' } |
+    Select-Object -First 4 | ForEach-Object {
+      $time = [DateTimeOffset]::Parse($_.Substring(0,24)).ToOffset([TimeSpan]::FromHours(8)).ToString('HH:mm:ss')
+      $time + '  ' + $_.Substring(25)
+    })
+}
 
 Add-Frame 1 '从功能需求到可编辑工程' {
   param($g)
@@ -84,7 +97,11 @@ Add-Frame 2 '确认计划后，从空工程生成 RC 板' {
   $nets = $newPlan.plan.nets | ForEach-Object { "$($_.name)   $($_.pins -join '、')" }
   Paint-Text $g ($parts -join '    ') 34 65 215 1470 80 $accent $true
   Paint-Text $g ($nets -join "`n") 30 65 310 655 300 $dark
-  Paint-Text $g '创建空工程、放置器件、写导线和标签、导入 PCB、自动布线' 28 65 720 1470 94 $muted
+  if ($timeline.Count) {
+    Paint-Text $g ($timeline -join "`n") 26 65 510 600 250 $muted
+  } else {
+    Paint-Text $g '创建空工程、放置器件、写导线和标签、导入 PCB、自动布线' 28 65 720 1470 94 $muted
+  }
   Paint-Image $g $newSchematic 700 303 820 395
 }
 Add-Frame 3 '重开工程核对实际结果' {
