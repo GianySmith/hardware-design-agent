@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'nod
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { openLceda, runLceda, cleanupLceda } from '../eda-acceptance/lceda.ts';
+import { openLceda, runLceda, cleanupLceda, waitForLcedaProject } from '../eda-acceptance/lceda.ts';
 import { verifyRouting, verifyRoutingWidths } from './verify-routing.ts';
 import type { Inspection } from './verify-routing.ts';
 import { parseCircuit, verifySchematic } from './circuit.ts';
@@ -68,25 +68,32 @@ function invoke(step: string, code: string) {
   return runLceda('invoke', '--session', session!, '--ext-uuid', 'eda', '--code', code);
 }
 
+type ProjectBoard = { pcb: { uuid: string }; schematic: { uuid: string } };
+
+async function openProject(step: string) {
+  const path = join(run, 'project', sourceFile);
+  const opened = openLceda(path.replaceAll('\\', '/'), values.visible);
+  session = opened.sessionId;
+  if (!session || !opened.path || resolve(opened.path) !== path) throw Error('嘉立创未打开本次 PCB 副本');
+  const index = JSON.parse(readFileSync(path, 'utf8'));
+  const pcbIds = new Set(Object.keys(index.profile?.pcbs ?? {}));
+  if (!pcbIds.size) throw Error('PCB 索引为空');
+  const matches = (project: { data?: ProjectBoard[] }) =>
+    project.data?.find(board => pcbIds.has(board.pcb?.uuid) && board.schematic?.uuid);
+  console.log(step);
+  const project = await waitForLcedaProject<{ data?: ProjectBoard[] }>(session, info => !!matches(info), step);
+  save('project-info.json', project);
+  return matches(project)!;
+}
+
 async function main() {
   mkdirSync(dirname(run), { recursive: true });
   mkdirSync(run, { recursive: false });
   initialized = true;
   cpSync(fixtures, join(run, 'project'), { recursive: true, errorOnExist: true, force: false });
-  const opened = openLceda(join(run, 'project', sourceFile).replaceAll('\\', '/'), values.visible);
-  session = opened.sessionId;
-  if (!session) throw new Error('EDA 没有返回会话');
-  const project = invoke('等待工程加载', `
-    for (let i = 0; i < 40; i++) {
-      const info = await eda.dmt_Project.getCurrentProjectInfo();
-      if(info?.data?.[0]?.pcb?.uuid) return info;
-      await new Promise(r=>setTimeout(r,500));
-    }
-    throw Error('工程未加载 PCB');
-  `) as { data: { pcb: { uuid: string }; schematic: { uuid: string } }[] };
-  save('project-info.json', project);
-  const pcb = project.data[0].pcb.uuid;
-  const schematic = project.data[0].schematic.uuid;
+  const project = await openProject('等待工程加载');
+  const pcb = project.pcb.uuid;
+  const schematic = project.schematic.uuid;
   const page = invoke('读取原理图', 'return (await eda.dmt_Schematic.getAllSchematicPagesInfo())[0];') as { uuid: string };
   invoke('激活原理图', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(page.uuid)});`);
   evidence.schematic = invoke('导出原理图网表', `
@@ -190,18 +197,10 @@ async function main() {
   save('result.json', evidence);
   runLceda('session', 'close', '--session', session, '--destroy');
   session = undefined;
-  const reopened = openLceda(join(run, 'project', sourceFile).replaceAll('\\', '/'), values.visible);
-  session = reopened.sessionId;
-  if (!session) throw new Error('重新打开没有返回会话');
+  const reopened = await openProject('等待 PCB 副本重新打开');
+  if (reopened.pcb.uuid !== pcb) throw Error('重新打开的 PCB 文档与本次布线记录不符');
   invoke('重新加载并激活 PCB', `
-    let project;
-    for(let i=0;i<40;i++){
-      project=await eda.dmt_Project.getCurrentProjectInfo();
-      if(project?.data?.[0]?.pcb?.uuid)break;
-      await new Promise(r=>setTimeout(r,500));
-    }
-    if(!project?.data?.[0]?.pcb?.uuid)throw Error('重新加载工程失败');
-    const tab=await eda.dmt_EditorControl.openDocument(project.data[0].pcb.uuid);
+    const tab=await eda.dmt_EditorControl.openDocument(${JSON.stringify(pcb)});
     await eda.dmt_EditorControl.waitForDocumentReady(tab);
     return tab;
   `);
@@ -221,15 +220,23 @@ async function main() {
     } else {
       const expected = [0, 0, 'L', board.width, 0, board.width, -board.height, 0, -board.height, 0, 0];
       const actual = after.outlines[0]?.polygon;
+      evidence.outlineCount = after.outlines.length;
       evidence.outlineVerified = after.outlines.length === 1 && Array.isArray(actual) && actual.length === expected.length &&
         expected.every((value, index) => typeof value === 'number' ? typeof actual[index] === 'number' &&
           Math.abs(actual[index] - value) < 1e-4 : actual[index] === value);
     }
   }
-  evidence.status = (evidence.verification as { status: string }).status === 'pass' && verified.status === 'pass' && widths.status === 'pass' &&
-    (!circuit || evidence.placementVerified === true &&
-      (before ? (evidence.preservation as { status: string }).status === 'pass' : evidence.outlineVerified === true)) &&
-    (!addition || evidence.addedRoutingVerified === true) ? 'pass' : 'fail';
+  const problems: string[] = [];
+  if ((evidence.verification as { status: string }).status !== 'pass') problems.push('布线后的网表、连通性、铜线或 DRC 未通过');
+  if (verified.status !== 'pass') problems.push('重开后 PCB 的网表、连通性、铜线或 DRC 未通过');
+  if (widths.status !== 'pass') problems.push('重开后的网络线宽不符合计划');
+  if (circuit && !evidence.placementVerified) problems.push('重开后的器件位置、层或朝向不符合计划');
+  if (before && (evidence.preservation as { status: string }).status !== 'pass') problems.push('改版未保留锁定的 PCB 图元');
+  if (circuit && !before && !evidence.outlineVerified)
+    problems.push('重开后要求 1 个符合计划尺寸的板框，实际读到 ' + evidence.outlineCount + ' 个板框');
+  if (addition && !evidence.addedRoutingVerified) problems.push('新增器件缺少预期的补线');
+  evidence.status = problems.length ? 'fail' : 'pass';
+  if (problems.length) evidence.error = problems.join('。');
   if (evidence.status === 'pass') {
     const artifacts = invoke('导出制造资料和 PCB 预览', `
       async function encoded(file){

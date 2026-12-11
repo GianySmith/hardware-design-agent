@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { configureModel } from '../eda-acceptance/agent.ts';
@@ -11,7 +11,7 @@ import { baselineFingerprint, makeRevisionReview } from '../eda-generation/revis
 import type { RevisionRequest } from '../eda-generation/revision.ts';
 
 export const engineRoot = fileURLToPath(new URL('../', import.meta.url));
-export type AppRequest = { operation: 'check' | 'example' | 'plan' | 'apply' | 'load' | 'open' | 'resume' | 'review';
+export type AppRequest = { operation: 'check' | 'example' | 'plan' | 'apply' | 'load' | 'open' | 'resume' | 'review' | 'inspect-run';
   kind?: 'new' | 'revision'; requirement?: string; baseline?: string; workspace: string;
   planFolder?: string; digest?: string; design?: string; runFolder?: string; example?: 'normal' | 'missing' | 'unsupported' | 'test-point' };
 export type AppContext = { progress(text: string): void; cancelled(): boolean; cancelFile: string };
@@ -37,6 +37,20 @@ export function designFolder(input: string) {
 function uniqueRun(workspace: string, suffix: string) {
   const folder = join(resolve(workspace), 'runs', new Date().toISOString().replace(/[:.]/g, '-') + '-' + suffix + '-' + randomUUID().slice(0, 6));
   mkdirSync(folder, { recursive: true }); return folder;
+}
+
+function readGenerationTask(input: string) {
+  const run = resolve(input);
+  if (basename(run) !== 'engineering') throw Error('请选择生成任务的 task.json 记录');
+  const job = dirname(run);
+  const task = json(join(job, 'task.json'));
+  if (task.version !== 1 || task.kind !== 'new') throw Error('此记录不是可恢复的新建任务');
+  const frozen = join(job, 'confirmed-plan');
+  const plan = describePlan(frozen);
+  if (plan.kind !== 'new' || plan.digest !== task.digest) throw Error('已确认的设计计划发生变更，须重新核对');
+  const record = join(run, 'result.json');
+  const result = existsSync(record) ? json(record) : undefined;
+  return { run, frozen, task, plan, result };
 }
 
 async function command(script: string, args: string[], context: AppContext) {
@@ -69,14 +83,16 @@ export function promoteDesign(run: string, kind: 'new' | 'revision') {
   const routing = join(run, kind === 'revision' ? 'pcb' : result.routingFolder ?? 'pcb');
   const pcb = json(join(routing, 'result.json'));
   if (result.status !== 'pass' || pcb.status !== 'pass') throw Error('检查未通过，不能保存为已完成设计');
-  const folder = join(run, 'design'); mkdirSync(folder);
+  const destination = join(run, 'design');
+  const folder = mkdtempSync(join(run, 'design-pending-'));
   cpSync(join(routing, 'project'), join(folder, 'project'), { recursive: true });
   for (const name of ['circuit.json', 'schematic.png']) cpSync(join(run, name), join(folder, name));
   for (const name of ['pcb.png', 'bom.tsv', 'gerber.zip']) cpSync(join(routing, name), join(folder, name));
   save(join(folder, 'verification.json'), { engineResult: result, pcbResult: pcb });
   save(join(folder, 'design.json'), { version: 1, name: json(join(run, 'circuit.json')).name,
     createdAt: new Date().toISOString(), node: process.version, fingerprint: baselineFingerprint(folder).digest });
-  return folder;
+  renameSync(folder, destination);
+  return destination;
 }
 
 export function describeDesign(folder: string) {
@@ -96,6 +112,9 @@ export function describeDesign(folder: string) {
       `${circuit.components.length} 个器件 · ${circuit.nets.length} 个网络 · ${circuit.board.widthMm} × ${circuit.board.heightMm} mm 双层板`,
       `ERC 错误 ${errors ?? '未知'}，警告 ${warnings ?? '未知'}；PCB 飞线 ${pcb.reopenedInspection?.ratlines?.total ?? '未知'}，DRC 违规 ${pcb.reopenedInspection?.drc?.totalCount ?? '未知'}`,
       `实际铜线 ${pcb.reopenedInspection?.copper?.length ?? '未知'} 段；保存后关闭重开检查 ${pcb.reopenedVerification?.status ?? '未知'}`,
+      ...(result.resumedFrom && result.wiring ? [
+        `恢复时复用 ${result.wiring.reusedWires} 段原理图导线、${result.wiring.reusedLabels} 个标签，补齐 ${result.wiring.newWires} 段导线、${result.wiring.newLabels} 个标签。`,
+      ] : []),
       ...(result.request?.addition && result.pcbPreservation?.status === 'pass' ? [
         `新增 ${result.request.addition.ref}，补线 ${result.pcbPreservation.addedCopper.length} 段，原有走线与布局经过重开核对。`,
       ] : []),
@@ -161,6 +180,15 @@ export async function appAction(request: AppRequest, context: AppContext): Promi
     if (!request.planFolder) throw Error('请选择计划记录');
     return describePlan(resolve(request.planFolder));
   }
+  if (request.operation === 'inspect-run') {
+    if (!request.runFolder) throw Error('请先选择生成任务');
+    const previous = readGenerationTask(request.runFolder);
+    const design = join(previous.run, 'design');
+    if (previous.result?.status === 'pass' && existsSync(join(design, 'design.json'))) return describeDesign(design);
+    return { status: 'recoverable', folder: dirname(previous.run), runFolder: previous.run, canResume: true,
+      requirement: previous.plan.requirement, details: previous.plan.details,
+      message: previous.result?.error ?? '已读取确认记录，可以在新副本继续生成。' };
+  }
   if (request.operation === 'plan') {
     if (!request.requirement?.trim() || request.requirement.length > 8000 || !['new', 'revision'].includes(request.kind ?? ''))
       throw Error('请填写 1–8000 字的设计需求');
@@ -195,10 +223,22 @@ export async function appAction(request: AppRequest, context: AppContext): Promi
       ? [join(frozen, 'circuit.json'), run] : [saved.baseline, frozen, run, '--confirm', saved.engineDigest], context);
   } else if (request.operation === 'resume') {
     if (!request.runFolder) throw Error('没有可继续的生成任务');
-    run = resolve(request.runFolder); kind = 'new';
-    if (json(join(run, 'result.json')).status === 'pass') throw Error('该设计已经完成，可直接打开结果');
-    parseCircuit(json(join(run, 'circuit.json')));
-    exit = await command('generate-cli.ts', ['--resume', run], context);
+    const previous = readGenerationTask(request.runFolder);
+    if (previous.result?.status === 'pass') {
+      const design = join(previous.run, 'design');
+      return describeDesign(existsSync(join(design, 'design.json')) ? design : promoteDesign(previous.run, 'new'));
+    }
+    kind = 'new';
+    const job = uniqueRun(request.workspace, 'resume');
+    run = join(job, 'engineering');
+    const frozen = join(job, 'confirmed-plan');
+    cpSync(previous.frozen, frozen, { recursive: true });
+    if (desktopPlanDigest(frozen, kind) !== previous.task.digest) throw Error('复制时计划发生变化，请重新核对');
+    save(join(job, 'task.json'), { ...previous.task, resumedFrom: previous.run });
+    const circuit = join(frozen, 'circuit.json');
+    const hasRecord = previous.result && existsSync(join(previous.run, 'circuit.json'));
+    exit = await command('generate-cli.ts', hasRecord
+      ? ['--resume', previous.run, '--output', run, circuit] : [circuit, run], context);
   } else throw Error('不支持的应用操作');
   const result = existsSync(join(run, 'result.json')) ? json(join(run, 'result.json')) : null;
   if (exit === 0 && result?.status === 'pass') {
@@ -206,6 +246,6 @@ export async function appAction(request: AppRequest, context: AppContext): Promi
   }
   return { status: context.cancelled() ? 'cancelled' : exit === 3 ? 'indeterminate' : 'fail', folder: run,
     message: result?.error ?? '任务未通过全部检查，请查看运行记录和保留的工程。',
-    canResume: kind === 'new' && existsSync(join(run, 'circuit.json')) && existsSync(join(run, 'project')),
+    canResume: kind === 'new',
     runFolder: run };
 }

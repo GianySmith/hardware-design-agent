@@ -80,6 +80,12 @@ public sealed class HardwareAgent {
    var file=new Microsoft.Win32.OpenFileDialog{Title="打开已保存的计划",Filter="计划记录|desktop-plan.json"};
    if(file.ShowDialog(window)==true)Start(new Dictionary<string,object>{{"operation","review"},{"planFolder",Path.GetDirectoryName(file.FileName)}});
   };
+  Control<Button>("LoadRunButton").Click+=(s,e)=> {
+   var file=new Microsoft.Win32.OpenFileDialog{Title="打开生成任务",Filter="生成任务记录|task.json",CheckFileExists=true};
+   if(file.ShowDialog(window)!=true)return;
+   var run=Path.Combine(Path.GetDirectoryName(file.FileName),"engineering");
+   Start(new Dictionary<string,object>{{"operation","inspect-run"},{"runFolder",run}});
+  };
   Control<Button>("ChooseBaselineButton").Click+=(s,e)=>ChooseDesign(true);
   Control<Button>("OpenEdaButton").Click+=(s,e)=>Start(new Dictionary<string,object>{{"operation","open"},{"design",currentDesign}});
   Control<Button>("FolderButton").Click+=(s,e)=> { if(Directory.Exists(currentFolder))Process.Start("explorer.exe",Quote(currentFolder)); };
@@ -99,14 +105,15 @@ public sealed class HardwareAgent {
  }
  void ClearPlan() {
   planFolder="";digest="";approval.IsChecked=false;approval.IsEnabled=false;
+  resumeFolder="";Control<Button>("ResumeButton").Visibility=Visibility.Collapsed;
   parts.ItemsSource=null;Control<TextBlock>("PlanRequirement").Text="计划将在此列出器件、目标值、连接与保留约束。";details.Text="";
   UpdateButtons();
  }
  void UpdateButtons() {
   if(window==null)return;
-  foreach(string name in new[]{"PlanButton","SettingsButton","ExampleButton","TestPointButton","MissingButton","ViewExampleButton","LoadButton","LoadPlanButton","ChooseBaselineButton"})Control<Button>(name).IsEnabled=!busy;
+  foreach(string name in new[]{"PlanButton","SettingsButton","ExampleButton","TestPointButton","MissingButton","ViewExampleButton","LoadButton","LoadPlanButton","ChooseBaselineButton","LoadRunButton","ResumeButton"})Control<Button>(name).IsEnabled=!busy;
   requirement.IsEnabled=!busy;kind.IsEnabled=!busy;
-  Control<Button>("CancelButton").IsEnabled=busy&&operation!="check"&&operation!="load"&&operation!="example"&&operation!="open";
+  Control<Button>("CancelButton").IsEnabled=busy&&(operation=="plan"||operation=="apply"||operation=="resume");
   Control<Button>("ExecuteButton").IsEnabled=!busy&&!String.IsNullOrEmpty(digest)&&approval.IsChecked==true;
   Control<Button>("OpenEdaButton").IsEnabled=!busy&&!String.IsNullOrEmpty(currentDesign);
   Control<Button>("FolderButton").IsEnabled=!busy&&Directory.Exists(currentFolder);
@@ -198,6 +205,7 @@ public sealed class HardwareAgent {
    }
    if(!String.IsNullOrEmpty(Text(data,"folder")))currentFolder=Text(data,"folder");
    if(status=="pending_review") {
+    resumeFolder="";Control<Button>("ResumeButton").Visibility=Visibility.Collapsed;
     if(operation=="review") {
      settingInput=true;kind.SelectedIndex=Text(data,"kind")=="revision"?1:0;requirement.Text=Text(data,"requirement");settingInput=false;
      baseline=Text(data,"baseline");baselineLabel.Text=baseline;
@@ -207,10 +215,16 @@ public sealed class HardwareAgent {
     var rows=new List<PartRow>();foreach(object value in Array(data,"parts")){var row=value as Dictionary<string,object>;if(row!=null)rows.Add(new PartRow{Reference=Text(row,"Reference"),Current=Text(row,"Current"),Target=Text(row,"Target")});}
     parts.ItemsSource=rows;Control<TabControl>("WorkTabs").SelectedIndex=0;
     stageTitle.Text="请核对设计计划";stageText.Text="确认目标值、料号、连接和保留约束后，再执行工程操作。";
-   } else if((operation=="load"||operation=="open"||status=="pass")&&!String.IsNullOrEmpty(Text(data,"design"))) {
+   } else if(status=="recoverable") {
+    settingInput=true;kind.SelectedIndex=0;requirement.Text=Text(data,"requirement");settingInput=false;ClearPlan();
+    Control<TextBlock>("PlanRequirement").Text=Text(data,"requirement");details.Text=Text(data,"details");
+    resumeFolder=Text(data,"runFolder");Control<Button>("ResumeButton").Visibility=Visibility.Visible;
+    Control<TabControl>("WorkTabs").SelectedIndex=0;
+    stageTitle.Text="可以继续生成";stageText.Text=Text(data,"message");
+   } else if((operation=="load"||operation=="open"||operation=="inspect-run"||status=="pass")&&!String.IsNullOrEmpty(Text(data,"design"))) {
     currentDesign=Text(data,"design");currentFolder=currentDesign;summary.Text=Text(data,"summary");
     LoadImage("SchematicImage",Text(data,"schematicImage"));LoadImage("PcbImage",Text(data,"pcbImage"));
-    stageTitle.Text=operation=="load"?"已读取保存的设计":operation=="open"?"工程已在嘉立创打开":"本例检查通过";
+    stageTitle.Text=operation=="load"||operation=="inspect-run"?"已读取保存的设计":operation=="open"?"工程已在嘉立创打开":"本例检查通过";
     stageText.Text=status=="indeterminate"?"设计需要重新核对，以下为已保存的检查记录。":operation=="load"?"当前展示所选设计的已保存记录。":"可查看图纸、制造资料和逐项检查记录。";
     Control<TabControl>("WorkTabs").SelectedIndex=2;Control<Button>("ResumeButton").Visibility=Visibility.Collapsed;
     if(operation!="load"&&operation!="open"){baseline=currentDesign;baselineLabel.Text=baseline;digest="";planFolder="";approval.IsChecked=false;}

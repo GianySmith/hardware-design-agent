@@ -1,21 +1,37 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { spawnSync } from 'node:child_process';
-import { openLceda, runLceda } from '../eda-acceptance/lceda.ts';
+import { openLceda, runLceda, waitForLcedaProject } from '../eda-acceptance/lceda.ts';
 import { parseCircuit, readNoConnectCode, verifyNoConnect, verifySchematic } from './circuit.ts';
 import { compareBom, readBom } from '../eda-acceptance/exports.ts';
 import { deviceQuery } from './device-query.ts';
+import { baselineFingerprint } from './revision-review.ts';
+import { planSchematicWiring, readSchematicWiringCode } from './schematic-wiring.ts';
+import type { SchematicGeometry } from './schematic-wiring.ts';
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { resume: { type: 'string' } } });
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { resume: { type: 'string' }, output: { type: 'string' } } });
 if (positionals.length > (values.resume ? 1 : 2)) throw Error('用法为 generate-cli.ts [电路定义] [新输出目录]，或 --resume <已有运行目录>');
-const run = resolve(values.resume ?? positionals[1] ?? fileURLToPath(new URL('./runs/generated-' + Date.now(), import.meta.url)));
-const planFile = positionals[0] ?? (values.resume ? join(run, 'circuit.json') : 'eda-generation/examples/rc-filter.json');
+if (values.output && !values.resume) throw Error('--output 用于指定恢复后的新目录');
+const resumeFrom = values.resume ? resolve(values.resume) : undefined;
+const run = resolve(values.output ?? resumeFrom ?? positionals[1] ?? fileURLToPath(new URL('./runs/generated-' + Date.now(), import.meta.url)));
+if (values.output && resumeFrom) {
+  const difference = relative(resumeFrom, run);
+  if (difference === '' || !(difference === '..' || difference.startsWith('..' + sep) || isAbsolute(difference)))
+    throw Error('恢复输出须使用原运行目录以外的新目录');
+}
+const planFile = positionals[0] ?? (resumeFrom ? join(resumeFrom, 'circuit.json') : 'eda-generation/examples/rc-filter.json');
 const plan = parseCircuit(JSON.parse(readFileSync(resolve(planFile), 'utf8')));
 let session: string | undefined;
-const evidence: Record<string, unknown> = { startedAt: new Date().toISOString(), plan };
+const evidence: Record<string, unknown> = { startedAt: new Date().toISOString(), plan, ...(resumeFrom ? { resumedFrom: resumeFrom } : {}) };
 let initialized = false;
+
+function saveEvidence() {
+  const temporary = join(run, 'result-' + process.pid + '.tmp');
+  writeFileSync(temporary, JSON.stringify(evidence, null, 2) + '\n');
+  renameSync(temporary, join(run, 'result.json'));
+}
 
 function invoke(step: string, code: string) {
   console.log(step);
@@ -40,16 +56,9 @@ type ProjectInfo = {
   data: { pcb?: { uuid: string }; schematic?: { uuid: string; name: string; page: { name: string; uuid: string }[] } }[];
 };
 
-async function waitForProject(step: string, matches: (project: ProjectInfo) => boolean) {
+function waitForProject(step: string, matches: (project: ProjectInfo) => boolean) {
   console.log(step);
-  const deadline = Date.now() + 60000;
-  do {
-    const project = runLceda('invoke', '--session', session!, '--ext-uuid', 'eda', '--timeout', '8000', '--code',
-      'return await eda.dmt_Project.getCurrentProjectInfo();') as ProjectInfo | undefined;
-    if (project && matches(project)) return project;
-    await new Promise(resolve => setTimeout(resolve, 1000));
-  } while (Date.now() < deadline);
-  throw Error(step + '超时');
+  return waitForLcedaProject(session!, matches, step);
 }
 
 async function createSkeleton() {
@@ -82,21 +91,34 @@ async function createSkeleton() {
 }
 
 async function main() {
-  if (!values.resume) {
+  if (resumeFrom) {
+    const original = JSON.parse(readFileSync(join(resumeFrom, 'circuit.json'), 'utf8'));
+    const record = JSON.parse(readFileSync(join(resumeFrom, 'result.json'), 'utf8'));
+    if (record.status === 'pass') throw Error('该设计已经完成，可直接打开结果');
+    if (!isDeepStrictEqual(original, plan) || !isDeepStrictEqual(record.plan, plan))
+      throw Error('恢复时的电路定义与原运行记录不同');
+  }
+  if (!resumeFrom || values.output) {
     mkdirSync(dirname(run), { recursive: true });
     mkdirSync(run);
-  } else {
-    const savedPlan = parseCircuit(JSON.parse(readFileSync(join(run, 'circuit.json'), 'utf8')));
-    if (JSON.stringify(savedPlan) !== JSON.stringify(plan)) throw Error('恢复时的电路定义与原运行不同');
   }
   initialized = true;
   writeFileSync(join(run, 'circuit.json'), JSON.stringify(plan, null, 2) + '\n');
+  saveEvidence();
   if (plan.questions.length) {
     evidence.status = 'indeterminate';
     process.exitCode = 3;
     return;
   }
-  if (!values.resume) await createSkeleton();
+  if (resumeFrom && values.output && existsSync(join(resumeFrom, 'project'))) {
+    const sourceDefinition = readFileSync(join(resumeFrom, 'circuit.json'));
+    const fingerprint = baselineFingerprint(resumeFrom, sourceDefinition).digest;
+    cpSync(join(resumeFrom, 'project'), join(run, 'project'), { recursive: true, errorOnExist: true, force: false });
+    if (baselineFingerprint(run, sourceDefinition).digest !== fingerprint || baselineFingerprint(resumeFrom).digest !== fingerprint)
+      throw Error('复制期间原运行工程发生变化，未打开该副本');
+    evidence.resumedProjectDigest = fingerprint;
+  }
+  if (!existsSync(join(run, 'project'))) await createSkeleton();
   const index = readdirSync(join(run, 'project')).filter(file => file.endsWith('.eprj3'));
   if (index.length !== 1) throw Error('本次运行应只有一个工程索引文件');
   const localProject = join(run, 'project', index[0]);
@@ -121,7 +143,7 @@ async function main() {
   const target = await openLocal();
   const identity = { projectId: target.projectId, schematicName: target.schematicName, pageName: target.pageName };
   evidence.target = target;
-  writeFileSync(join(run, 'result.json'), JSON.stringify(evidence, null, 2));
+  saveEvidence();
   const parts = [];
   for (const component of plan.components) {
     const part = invoke('从真实器件库放置 ' + component.ref, `
@@ -130,6 +152,10 @@ async function main() {
       if(existing.ok){
         if(existing.value.properties?.['Supplier Part']!==${JSON.stringify(component.lcsc)})
           throw Error('已有位号的物料与定义不同 '+JSON.stringify(existing.value));
+        const expected=${JSON.stringify(component.schematic)};
+        const {x,y,rotation}=existing.value;
+        if(![x,y,rotation].every(Number.isFinite)||Math.abs(x-expected.x)>0.001||Math.abs(y-expected.y)>0.001||
+          ((rotation%360)+360)%360!==expected.rotation)throw Error('已有位号的位置或方向与定义不同 '+${JSON.stringify(component.ref)});
         if(existing.value.properties['Manufacturer Part']!==device.otherProperty['Manufacturer Part']){
           const replaced=await eda.sch_SourcePrimitiveComponent.replace({
             ...${JSON.stringify(identity)},primitiveId:existing.value.primitiveId,libraryUuid:lib,name:device.name});
@@ -158,7 +184,7 @@ async function main() {
       result.push({ref,part:part.value,pins:pins.value});
     }
     return result;
-  `);
+  `) as SchematicGeometry[];
   evidence.geometry = geometry;
   const existingNetlist = invoke('检查已保存的连接', `
     const file=await eda.sch_ManufactureData.getNetlistFile('current','Protel2');
@@ -168,43 +194,31 @@ async function main() {
   let alreadyConnected = false;
   try { alreadyConnected = verifySchematic(plan, existingNetlist).status === 'pass'; }
   catch { /* A new schematic has no network blocks before connections are added. */ }
-  if (!alreadyConnected) {
-    invoke('按真实引脚连接网络', `
-    const identity=${JSON.stringify(identity)};
-    const geometry=${JSON.stringify(geometry)};
-    const nets=${JSON.stringify(plan.nets)};
-    const noConnect=new Set(${JSON.stringify(plan.noConnect ?? [])});
-    const expected=new Map(nets.flatMap(net=>net.pins.map(pin=>[pin,net.name])));
-    for(const part of geometry){
-      const actual=new Set(part.pins.map(pin=>part.ref+'.'+pin.pinNumber));
-      for(const endpoint of [...expected.keys(),...noConnect]){
-        if(endpoint.startsWith(part.ref+'.')&&!actual.has(endpoint))throw Error('器件库中不存在引脚 '+endpoint);
-      }
-      for(const pin of part.pins){
-        const endpoint=part.ref+'.'+pin.pinNumber;
-        if(!expected.has(endpoint)&&!noConnect.has(endpoint))throw Error('引脚未定义连接或 NC '+endpoint);
-      }
+  if (!alreadyConnected || resumeFrom) {
+    const existing = invoke('读取已保存的导线与网络标签', readSchematicWiringCode) as Parameters<typeof planSchematicWiring>[2];
+    const wiring = planSchematicWiring(plan, geometry, existing, !!resumeFrom);
+    const applied = { reusedWires: wiring.reusedWires, reusedLabels: wiring.reusedLabels, newWires: 0, newLabels: 0 };
+    evidence.wiring = applied;
+    const batchSize = 8;
+    for (let index = 0; index < wiring.steps.length; index += batchSize) {
+      const batch = wiring.steps.slice(index, index + batchSize);
+      invoke(`补齐原理图连接 ${index + 1}–${index + batch.length}/${wiring.steps.length}`, `
+        const identity=${JSON.stringify(identity)};
+        for(const {endpoint,net,line,needsWire} of ${JSON.stringify(batch)}){
+          if(needsWire){
+            const wire=await eda.sch_SourcePrimitiveWire.add({...identity,net,line});
+            if(!wire.ok)throw Error(endpoint+' '+JSON.stringify(wire.error));
+          }
+          const [,,x,y]=line;
+          const label=await eda.sch_SourcePrimitiveAttribute.addNetLabel({...identity,net,x,y,rotation:0});
+          if(!label.ok)throw Error(endpoint+' '+JSON.stringify(label.error));
+        }
+        return true;
+      `);
+      applied.newWires += batch.filter(step => step.needsWire).length;
+      applied.newLabels += batch.length;
+      saveEvidence();
     }
-    const existing=await eda.sch_PrimitiveWire.getAll();
-    if(existing.length)throw Error('已存在导线，需核对上次中断状态后继续');
-    const created=[];
-    for(const part of geometry)for(const pin of part.pins){
-      const endpoint=part.ref+'.'+pin.pinNumber;
-      if(noConnect.has(endpoint))continue;
-      const net=expected.get(endpoint);
-      const labelLength=Math.max(30,Math.ceil((net.length*5+14)/10)*10);
-      const directions={left:[-labelLength,0],right:[30,0],top:[0,30],bottom:[0,-30]};
-      const offset=directions[pin.side];
-      if(!offset)throw Error('未知引脚方向 '+pin.side);
-      const x=pin.x+offset[0],y=pin.y+offset[1];
-      const wire=await eda.sch_SourcePrimitiveWire.add({...identity,net,line:[pin.x,pin.y,x,y]});
-      if(!wire.ok)throw Error(JSON.stringify(wire.error));
-      const label=await eda.sch_SourcePrimitiveAttribute.addNetLabel({...identity,net,x,y,rotation:0});
-      if(!label.ok)throw Error(JSON.stringify(label.error));
-      created.push({endpoint:part.ref+'.'+pin.pinNumber,net,wire:wire.value,label:label.value});
-    }
-    return created;
-  `);
   }
   if (plan.noConnect?.length) {
     evidence.noConnectWrites = invoke('设置明确指定的非连接标记', `
@@ -285,7 +299,7 @@ async function main() {
     return;
   }
   evidence.status = 'schematic-generated';
-  writeFileSync(join(run, 'result.json'), JSON.stringify(evidence, null, 2));
+  saveEvidence();
   close();
   const routingFolder = existsSync(join(run, 'pcb')) ? 'pcb-' + Date.now() : 'pcb';
   evidence.routingFolder = routingFolder;
@@ -294,6 +308,9 @@ async function main() {
     { stdio: 'inherit', windowsHide: true, timeout: 600000 });
   if (routed.error) throw routed.error;
   evidence.routingExitCode = routed.status;
+  const pcbRecord = join(run, routingFolder, 'result.json');
+  if (routed.status !== 0 && existsSync(pcbRecord))
+    evidence.error = JSON.parse(readFileSync(pcbRecord, 'utf8')).error ?? 'PCB 检查未通过，详见 ' + routingFolder + '/result.json';
   if (routed.status === 0) {
     const pcbBom = readBom(readFileSync(join(run, routingFolder, 'bom.tsv'), 'utf8'));
     const pcbBomCheck = compareBom(schematicBom, pcbBom);
@@ -306,7 +323,7 @@ async function main() {
   }
   evidence.status = routed.status === 0 ? erc.warnings ? 'indeterminate' : 'pass' : 'fail';
   process.exitCode = routed.status === 0 ? erc.warnings ? 3 : 0 : routed.status === 2 ? 2 : 1;
-  writeFileSync(join(run, 'result.json'), JSON.stringify(evidence, null, 2));
+  saveEvidence();
   console.log('完整生成结果 '+run);
 }
 
@@ -318,6 +335,6 @@ main().catch(error => {
 }).finally(() => {
   try { close(); }
   finally {
-    if (initialized) writeFileSync(join(run, 'result.json'), JSON.stringify(evidence, null, 2) + '\n');
+    if (initialized) saveEvidence();
   }
 });

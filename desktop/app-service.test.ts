@@ -39,6 +39,18 @@ test('桌面执行入口拒绝与已核对摘要不同的计划', () => temporar
   assert.equal(existsSync(join(folder, 'runs')), false);
 }));
 
+test('导出中断后可以重新保存通过检查的设计', () => temporary(folder => {
+  const run = join(folder, 'engineering');
+  const fixture = fileURLToPath(new URL('../eda-generation/examples/rc-revision-agent/execution/', import.meta.url));
+  cpSync(fixture, run, { recursive: true });
+  const missing = join(run, 'pcb', 'gerber.zip');
+  rmSync(missing);
+  assert.throws(() => promoteDesign(run, 'revision'), /ENOENT/);
+  assert.equal(existsSync(join(run, 'design')), false);
+  cpSync(join(fixture, 'pcb', 'gerber.zip'), missing);
+  assert.equal(describeDesign(promoteDesign(run, 'revision')).status, 'pass');
+}));
+
 test('计划摘要同时覆盖展示的器件规格与实际电路，展示记录变化须重新核对', () => temporary(folder => {
   const plan = join(folder, 'plan');
   cpSync(fileURLToPath(new URL('../eda-generation/examples/rc-generated/planning/', import.meta.url)), plan, { recursive: true });
@@ -49,6 +61,29 @@ test('计划摘要同时覆盖展示的器件规格与实际电路，展示记�
   const record = JSON.parse(readFileSync(join(plan, 'planning-record.json'), 'utf8'));
   record.parts[0].properties.Value = 'changed display'; writeFileSync(join(plan, 'planning-record.json'), JSON.stringify(record));
   assert.throws(() => describePlan(plan), /计划已经变化/);
+}));
+
+test('重开生成任务时恢复已确认的需求，绑定变化时拒绝续跑', () => temporary(async workspace => {
+  const job = join(workspace, 'interrupted');
+  const frozen = join(job, 'confirmed-plan');
+  const run = join(job, 'engineering');
+  cpSync(fileURLToPath(new URL('../eda-generation/examples/rc-generated/planning/', import.meta.url)), frozen, { recursive: true });
+  cpSync(fileURLToPath(new URL('../eda-generation/examples/rc-generated/circuit.json', import.meta.url)), join(frozen, 'circuit.json'));
+  const digest = desktopPlanDigest(frozen, 'new');
+  writeFileSync(join(frozen, 'desktop-plan.json'), JSON.stringify({ version: 2, kind: 'new', digest, engineDigest: '' }));
+  writeFileSync(join(job, 'task.json'), JSON.stringify({ version: 1, kind: 'new', digest }));
+  const context = { progress() {}, cancelled: () => false, cancelFile: join(workspace, 'cancel') };
+  const saved = await appAction({ operation: 'inspect-run', runFolder: run, workspace }, context);
+  assert.equal(saved.status, 'recoverable');
+  assert.equal(saved.runFolder, run);
+  assert.equal(saved.canResume, true);
+  assert.equal(saved.requirement, JSON.parse(readFileSync(join(frozen, 'circuit.json'), 'utf8')).requirement);
+
+  const circuit = JSON.parse(readFileSync(join(frozen, 'circuit.json'), 'utf8'));
+  circuit.board.widthMm += 1;
+  writeFileSync(join(frozen, 'circuit.json'), JSON.stringify(circuit));
+  await assert.rejects(appAction({ operation: 'resume', runFolder: run, workspace }, context), /计划已经变化/);
+  assert.equal(existsSync(join(workspace, 'runs')), false);
 }));
 
 test('停止标记阻止后续模型调用及 EDA 操作，不影响已有结果文件', () => temporary(async folder => {

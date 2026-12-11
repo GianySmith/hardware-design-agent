@@ -1,0 +1,275 @@
+{
+  "partial": {
+    "wires": [
+      {
+        "id": "023f7c1f98619f44",
+        "line": [
+          285,
+          495,
+          255,
+          495
+        ]
+      },
+      {
+        "id": "b67e9cf3815bbed2",
+        "line": [
+          520,
+          480,
+          550,
+          480
+        ]
+      },
+      {
+        "id": "c1ecf6df8178effe",
+        "line": [
+          480,
+          480,
+          450,
+          480
+        ]
+      },
+      {
+        "id": "313f2cd4a37542db",
+        "line": [
+          630,
+          600,
+          600,
+          600
+        ]
+      },
+      {
+        "id": "691d792e369604e7",
+        "line": [
+          670,
+          600,
+          700,
+          600
+        ]
+      },
+      {
+        "id": "a51ebb54e656730a",
+        "line": [
+          785,
+          505,
+          755,
+          505
+        ]
+      },
+      {
+        "id": "5b799397a44befe7",
+        "line": [
+          785,
+          495,
+          755,
+          495
+        ]
+      }
+    ],
+    "labels": [
+      {
+        "id": "5cce334b46c9f612",
+        "parent": "b67e9cf3815bbed2",
+        "net": "OUT",
+        "x": 550,
+        "y": 480,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "74a44b977cdd4a15",
+        "parent": "c1ecf6df8178effe",
+        "net": "IN",
+        "x": 450,
+        "y": 480,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "ab89efe3025ff6fe",
+        "parent": "313f2cd4a37542db",
+        "net": "OUT",
+        "x": 600,
+        "y": 600,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "6b86f35c3f0dc3a8",
+        "parent": "691d792e369604e7",
+        "net": "GND",
+        "x": 700,
+        "y": 600,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "e4178843a86df60d",
+        "parent": "a51ebb54e656730a",
+        "net": "OUT",
+        "x": 755,
+        "y": 505,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "e239ff706be58937",
+        "parent": "5b799397a44befe7",
+        "net": "GND",
+        "x": 755,
+        "y": 495,
+        "rotation": 0,
+        "visible": true
+      }
+    ]
+  },
+  "recovered": {
+    "wires": [
+      {
+        "id": "023f7c1f98619f44",
+        "line": [
+          285,
+          495,
+          255,
+          495
+        ]
+      },
+      {
+        "id": "b67e9cf3815bbed2",
+        "line": [
+          520,
+          480,
+          550,
+          480
+        ]
+      },
+      {
+        "id": "c1ecf6df8178effe",
+        "line": [
+          480,
+          480,
+          450,
+          480
+        ]
+      },
+      {
+        "id": "313f2cd4a37542db",
+        "line": [
+          630,
+          600,
+          600,
+          600
+        ]
+      },
+      {
+        "id": "691d792e369604e7",
+        "line": [
+          670,
+          600,
+          700,
+          600
+        ]
+      },
+      {
+        "id": "a51ebb54e656730a",
+        "line": [
+          785,
+          505,
+          755,
+          505
+        ]
+      },
+      {
+        "id": "5b799397a44befe7",
+        "line": [
+          785,
+          495,
+          755,
+          495
+        ]
+      },
+      {
+        "id": "1ccc7900a0b0477f",
+        "line": [
+          285,
+          505,
+          255,
+          505
+        ]
+      }
+    ],
+    "labels": [
+      {
+        "id": "9bbd05fe59a79530",
+        "parent": "023f7c1f98619f44",
+        "net": "GND",
+        "x": 255,
+        "y": 495,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "5cce334b46c9f612",
+        "parent": "b67e9cf3815bbed2",
+        "net": "OUT",
+        "x": 550,
+        "y": 480,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "74a44b977cdd4a15",
+        "parent": "c1ecf6df8178effe",
+        "net": "IN",
+        "x": 450,
+        "y": 480,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "ab89efe3025ff6fe",
+        "parent": "313f2cd4a37542db",
+        "net": "OUT",
+        "x": 600,
+        "y": 600,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "6b86f35c3f0dc3a8",
+        "parent": "691d792e369604e7",
+        "net": "GND",
+        "x": 700,
+        "y": 600,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "e4178843a86df60d",
+        "parent": "a51ebb54e656730a",
+        "net": "OUT",
+        "x": 755,
+        "y": 505,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "e239ff706be58937",
+        "parent": "5b799397a44befe7",
+        "net": "GND",
+        "x": 755,
+        "y": 495,
+        "rotation": 0,
+        "visible": true
+      },
+      {
+        "id": "df6c1bbe2c33bf4e",
+        "parent": "1ccc7900a0b0477f",
+        "net": "IN",
+        "x": 255,
+        "y": 505,
+        "rotation": 0,
+        "visible": true
+      }
+    ]
+  }
+}

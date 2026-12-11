@@ -1,0 +1,73 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-12-11T09:41:23.045Z",
+  "edaVersion": "4.1.117",
+  "sourceDigest": "e08e91f93f65d0258b609e69af9441ac8c9c9f3d7a7fd815b86259aa1b8ea4fc",
+  "draftDigest": "59c1452411e28d77bf0677f77b64e479e9370e754577ac1a27c5d9615d52a223",
+  "wiring": {
+    "reusedWires": 7,
+    "reusedLabels": 6,
+    "newWires": 1,
+    "newLabels": 2
+  },
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "unknown": 0
+  },
+  "pcb": {
+    "copper": 21,
+    "ratlines": 0,
+    "drc": 0,
+    "outlineVerified": true,
+    "placementVerified": true,
+    "netlist": true
+  },
+  "bom": "pass",
+  "gerberContents": [
+    {
+      "name": "Gerber_TopLayer.GTL",
+      "bytes": 1379
+    },
+    {
+      "name": "Gerber_BottomLayer.GBL",
+      "bytes": 1238
+    },
+    {
+      "name": "Gerber_TopSilkscreenLayer.GTO",
+      "bytes": 3587
+    },
+    {
+      "name": "Gerber_BottomSilkscreenLayer.GBO",
+      "bytes": 631
+    },
+    {
+      "name": "Gerber_TopSolderMaskLayer.GTS",
+      "bytes": 1200
+    },
+    {
+      "name": "Gerber_BottomSolderMaskLayer.GBS",
+      "bytes": 1203
+    },
+    {
+      "name": "Gerber_BoardOutlineLayer.GKO",
+      "bytes": 739
+    },
+    {
+      "name": "Gerber_DrillDrawingLayer.GDD",
+      "bytes": 77224
+    },
+    {
+      "name": "Drill_PTH_Through.DRL",
+      "bytes": 396
+    },
+    {
+      "name": "FlyingProbeTesting.json",
+      "bytes": 2071
+    },
+    {
+      "name": "PCB下单必读.txt",
+      "bytes": 94
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 
 每个完成的设计保存为独立 design 文件夹，包含 design.json、circuit.json、可编辑 project、图纸预览、BOM、Gerber 和 verification.json。后续在“选择已有设计”中打开 design.json。用户在 EDA 中改动文件后，原检查状态会显示为待核对，并明确标为上次检查记录。
 
-“打开计划”可以继续查看已保存的 desktop-plan.json，仍需再次勾选核对。计划摘要覆盖展示的器件规格、原文、实际执行定义和基准工程；修改后须重新规划。“停止任务”会等待当前 API 或 EDA 调用返回，再停止后续操作、清理本次会话并保留工程。可恢复的生成任务显示“继续上次生成”；部分连接写入后的精细恢复仍受引擎限制。
+“打开计划”读取已保存的 desktop-plan.json。计划摘要覆盖展示的器件规格、原文、实际执行定义和基准工程。新建板执行中断后，重启应用，点击“打开生成任务”，选择执行目录中的 task.json，再点击“继续上次生成”。程序从当时确认的计划和草稿创建新副本，补齐缺失的原理图导线或网络标签。原任务保留在原目录。恢复后的 PCB 重新执行布局、布线和检查。改版任务保留独立的执行记录。
 
 “查看示例成品”读取随包的历史 RC 实测结果，界面会标为已保存记录。它不代表本次新执行。
 
@@ -23,6 +23,8 @@
 [模型记录](examples/ui-smoke/planning/planning-record.json) · [独立应用运行说明](examples/ui-smoke/run.json) · [可编辑工程](examples/ui-smoke/design/project) · [复验证据](examples/ui-smoke/design/verification.json)
 
 安装版 Preview.1 已校验 55 个随包文件。用安装后的应用执行自然语言换料，将 R1 改为 20 kΩ 并同步 BOM。关闭重开后核对通过，原有 21 段铜线保留，飞线和 DRC 违规均为 0。 [安装校验](examples/package-smoke/run.json) · [换料复验](examples/package-smoke/revision.json)
+
+桌面执行服务已完成 RC 断点恢复联测。复用 7 段导线和 6 个标签，并补齐 1 段导线与 2 个标签。重开后飞线、DRC 违规及 ERC 错误和警告均为 0，完成 BOM 和含通孔钻孔的 Gerber 导出。 [恢复复验](examples/recovery/result.json) · [原理图图元对比](examples/recovery/wiring-comparison.json)
 
 ![真实独立应用运行结果](examples/ui-smoke/desktop-preview.jpg)
 
@@ -50,6 +52,13 @@ build-info.json 记录源码基准提交、工作区是否有未提交修改，�
 ```powershell
 ./desktop/dist/my-build/HardwareDesignAgent.exe --profile "$PWD/desktop/runs/profile" --workspace "$PWD/desktop/runs/workspace"
 node --test desktop/*.test.ts eda-generation/*.test.ts eda-acceptance/*.test.ts
+```
+
+安装本机嘉立创专业版后，可以用下面的命令复现原理图断点恢复。脚本会为 RC 示例创建新副本，模拟一段导线和另一处网络标签尚未写入，调用桌面应用的本机执行服务续跑，并在重开后逐项比对原草稿的图元和最终工程。
+
+```powershell
+$env:LCEDA_SHOW_WINDOWS = '1'
+node desktop/verification/interrupted-generation.ts
 ```
 
 配置默认保存在本机 LocalAppData/HardwareDesignAgent，设计默认保存在 Documents/HardwareDesignAgent。安装目录中不保存用户密钥或生成任务。

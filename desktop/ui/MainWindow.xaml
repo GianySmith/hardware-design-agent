@@ -104,6 +104,7 @@
      <StackPanel>
       <TextBlock x:Name="ResultSummary" Text="结果将包含实际工程、检查证据和制造资料。" Foreground="#53627A" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,11"/>
       <WrapPanel><Button x:Name="LoadPlanButton" Content="打开计划" FontSize="11" Padding="11,7" Margin="0,0,7,0"/>
+       <Button x:Name="LoadRunButton" Content="打开生成任务" FontSize="11" Padding="11,7" Margin="0,0,7,0"/>
        <Button x:Name="LoadButton" Content="打开已有设计" FontSize="11" Padding="11,7" Margin="0,0,7,0"/>
        <Button x:Name="OpenEdaButton" Content="用嘉立创打开" FontSize="11" Padding="11,7" Margin="0,0,7,0" IsEnabled="False"/>
        <Button x:Name="FolderButton" Content="打开运行记录" FontSize="11" Padding="11,7" IsEnabled="False"/>

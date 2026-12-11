@@ -24,7 +24,11 @@ node eda-generation/generate-cli.ts eda-generation/examples/rc-generated/circuit
 
 客户端先在默认工程目录新建空工程，再复制到本次输出目录后生成器件与连线。脚本按实际引脚几何写入导线和网络标签，并以导出网表逐脚核对；电气检查中的警告会使整体结果保持待确认。无电气错误时继续 PCB 导入、布线、关闭重开核对与制造导出。
 
-在 parts 放置阶段或连接已经完整的运行中，可使用 `--resume <已有运行目录>` 恢复，程序核对原电路定义和已有器件。部分连接写入后与目标不一致时会停止并保留工程，细粒度修复仍待完善。
+原理图生成中断后可在新目录继续。程序先核对原电路定义与草稿文件摘要，再按已有器件的料号、坐标和朝向定位引脚。它会复用与计划一致的导线和网络标签，只补缺失的图元。若遇到已移动的标签、额外分支或重复导线，运行记录会指出冲突。恢复后重新导出网表并执行 ERC、PCB 布线和重开检查。
+
+```powershell
+node eda-generation/generate-cli.ts --resume eda-generation/runs/my-rc-board --output eda-generation/runs/my-rc-recovered
+```
 
 ## 需求生成实测
 

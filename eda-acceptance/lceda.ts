@@ -21,6 +21,24 @@ export function openLceda(path?: string, visible = false) {
   return runLceda('open', ...args, '--headless', String(headless)) as { sessionId: string; path?: string };
 }
 
+export async function waitForLcedaProject<T>(sessionId: string, matches: (project: T) => boolean, step: string) {
+  const deadline = Date.now() + 60000;
+  let lastTimeout: Error | undefined;
+  do {
+    // Probe once per request. The renderer can complete loading between probes.
+    try {
+      const project = runLceda('invoke', '--session', sessionId, '--ext-uuid', 'eda', '--timeout', '8000',
+        '--code', 'return await eda.dmt_Project.getCurrentProjectInfo();') as T | undefined;
+      if (project && matches(project)) return project;
+    } catch (error) {
+      if (!(error instanceof PageLookupTimeout)) throw error;
+      lastTimeout = error;
+    }
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  } while (Date.now() < deadline);
+  throw Error(step + '超时', { cause: lastTimeout });
+}
+
 // Used only to cancel the caller's known job during cleanup after a stop request.
 export function cleanupLceda(command: string, ...args: string[]): unknown {
   return executeLceda(command, args);
