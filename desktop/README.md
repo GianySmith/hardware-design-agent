@@ -18,6 +18,10 @@
 
 ## 实际界面运行
 
+用 Preview.6 安装版打开已保存的 RC 计划，确认后可以从空工程生成原理图和 PCB。该次桌面实测使用隔离配置，实际完成 21 段铜线和重开检查，ERC 错误、警告、飞线及 DRC 违规均为 0。视频前半段取自实际操作窗口，后半段展示同版本跑过的换料和缺参数案例。 [91 秒桌面演示](examples/desktop-demo/desktop-demo.mp4) · [界面执行记录](examples/desktop-demo/result.json)
+
+没有模型密钥时，可以解压 RC 示例计划，点击“打开计划”，选择 `desktop-plan.json` 并核对后执行。该次新建仍通过本机嘉立创 CLI 生成工程和制造资料。 [RC 示例计划 ZIP](examples/desktop-demo/rc-sample-plan.zip)
+
 已通过桌面按钮载入公开 RC 需求、真实调用 DeepSeek Flash、展示并核对计划、生成空工程、布局布线和关闭重开复验。实际结果为 4 个器件、3 个网络、21 段铜线，ERC 错误与警告、飞线和 DRC 违规均为 0。该次规划与执行使用随包 Node 运行；API 凭据从启动进程环境读取，没有写入安装包或模型记录。
 
 [模型记录](examples/ui-smoke/planning/planning-record.json) · [独立应用运行说明](examples/ui-smoke/run.json) · [可编辑工程](examples/ui-smoke/design/project) · [复验证据](examples/ui-smoke/design/verification.json)

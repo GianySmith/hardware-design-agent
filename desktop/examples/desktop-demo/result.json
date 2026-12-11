@@ -1,0 +1,50 @@
+{
+  "release": "Preview.6",
+  "sourceCommit": "6b710d3bc6b1d6df681057687dda827e2fe23e65",
+  "installerSha256": "cac602ab98c2db8f38b636b13f07d4aa7541176d328ee53722f1ee1de0ee22d6",
+  "recordedSteps": "WPF user interface on an isolated workspace; keyframes from observed actual input and execution",
+  "planDigest": "e766284c3fa714e5fee03206fa30f7c6fb786c30f8edc7b56a4898644f5cff3a",
+  "planSha256": "abc56735c22495d2a8d2e6b93625f080541426ffc89e811ef433ddea41bbd5da",
+  "videoSha256": "6b35e554beaad3a07c6277a7bc0db4cc7143c564267d4ccfc9dce38e86a34ccc",
+  "videoSeconds": 91,
+  "captureCount": 9,
+  "startedAt": "2026-12-11T10:17:09.8Z",
+  "finishedAt": "2026-12-11T10:18:55.434Z",
+  "engineStatus": "pass",
+  "erc": {
+    "errors": 0,
+    "warnings": 0,
+    "unknown": 0
+  },
+  "copper": 21,
+  "drc": 0,
+  "ratlines": 0,
+  "manufacturing": {
+    "status": "pass",
+    "expected": {
+      "vias": false,
+      "platedPads": true,
+      "unplatedPads": false,
+      "bottomCopper": true
+    },
+    "issues": [],
+    "files": [
+      {
+        "name": "Gerber_TopLayer.GTL",
+        "bytes": 1379
+      },
+      {
+        "name": "Gerber_BottomLayer.GBL",
+        "bytes": 1238
+      },
+      {
+        "name": "Gerber_BoardOutlineLayer.GKO",
+        "bytes": 739
+      },
+      {
+        "name": "Drill_PTH_Through.DRL",
+        "bytes": 396
+      }
+    ]
+  }
+}
