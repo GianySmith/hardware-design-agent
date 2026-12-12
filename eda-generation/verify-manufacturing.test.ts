@@ -10,6 +10,8 @@ test('嘉立创新建 RC、已换料 RC 和 555 制造包符合已放置封装�
     { folder: 'rc-generated', archive: 'gerber.zip', vias: false },
     { folder: 'rc-revised', archive: 'pcb/gerber.zip', vias: false },
     { folder: '555-breathing-layout-verified/pcb', archive: 'gerber.zip', vias: true },
+    { folder: '555-incremental-verified/r7/pcb', archive: 'gerber.zip', vias: true },
+    { folder: '555-incremental-verified/testpoint/pcb', archive: 'gerber.zip', vias: true },
   ]) {
     const drill = pcbDrillRequirements(fixture(folder, 'project/pcb/PCB1.epcb2').toString('utf8'), vias);
     assert.deepEqual(drill, { platedPads: true, unplatedPads: false, vias });

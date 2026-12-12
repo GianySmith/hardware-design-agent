@@ -1,0 +1,152 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-12-12T00:18:18.814Z",
+  "appVersion": "0.1.0-preview",
+  "packageVerified": true,
+  "packageBaseCommit": "a6e6306cf1e5c66a96a35f0ba2eb167b28950265",
+  "sourceTreeChanged": true,
+  "planning": {
+    "provider": "deepseek-flash",
+    "confirmationDigest": "c32476ba9cddd905890345767ccad182c757dbe2986c1fca72708496ca27e2be",
+    "confirmedAt": "2026-12-12T00:16:22.961Z",
+    "request": {
+      "requirement": "在 RC 低通板的输出端 P2.1 加一个 Keystone 5014 测试点 TP1，使用立创料号 C238128。在原理图 (910, 660) 放置 TP1，PCB 顶层坐标为 (25 mm, 20 mm)，两处旋转均为 0°。锁定原有器件、板框和铜线，只允许在输出网络新增测试点的连线。",
+      "replacements": [],
+      "addition": {
+        "ref": "TP1",
+        "lcsc": "C238128",
+        "schematic": {
+          "x": 910,
+          "y": 660,
+          "rotation": 0
+        },
+        "pcb": {
+          "xMm": 25,
+          "yMm": 20,
+          "rotation": 0
+        },
+        "connections": [
+          {
+            "pin": "1",
+            "net": "OUT"
+          }
+        ]
+      }
+    }
+  },
+  "layout": {
+    "status": "pass",
+    "sufficientEvidence": true,
+    "preserved": {
+      "components": true,
+      "copper": true,
+      "vias": true,
+      "outlines": true
+    },
+    "recreatedComponents": [],
+    "copperCount": 26,
+    "viaCount": 0,
+    "addedComponent": {
+      "id": "39de71091202455c",
+      "uid": "gge5",
+      "ref": "TP1",
+      "x": 984.252,
+      "y": -787.4016,
+      "rotation": 0,
+      "layer": 1
+    },
+    "addedCopper": [
+      {
+        "id": "cee0639b6b540970",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 984.3,
+        "startY": -787.4,
+        "endX": 985.087,
+        "endY": -787.375,
+        "width": 10,
+        "locked": false
+      },
+      {
+        "id": "526c287919255e5b",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 985.087,
+        "startY": -787.375,
+        "endX": 922.095,
+        "endY": -724.383,
+        "width": 10,
+        "locked": false
+      },
+      {
+        "id": "2dbb2ddde41ef9bb",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 922.095,
+        "startY": -724.383,
+        "endX": 811.859,
+        "endY": -724.383,
+        "width": 10,
+        "locked": false
+      },
+      {
+        "id": "590b0cc0c6814cab",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 811.859,
+        "startY": -724.383,
+        "endX": 776.426,
+        "endY": -688.95,
+        "width": 10,
+        "locked": false
+      },
+      {
+        "id": "9974b756577d5add",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 776.426,
+        "startY": -688.95,
+        "endX": 776.8,
+        "endY": -689,
+        "width": 10,
+        "locked": false
+      }
+    ],
+    "addedVias": []
+  },
+  "manufacturing": {
+    "status": "pass",
+    "expected": {
+      "vias": false,
+      "platedPads": true,
+      "unplatedPads": false,
+      "bottomCopper": true
+    },
+    "issues": [],
+    "files": [
+      {
+        "name": "Gerber_TopLayer.GTL",
+        "bytes": 1580
+      },
+      {
+        "name": "Gerber_BottomLayer.GBL",
+        "bytes": 1289
+      },
+      {
+        "name": "Gerber_BoardOutlineLayer.GKO",
+        "bytes": 739
+      },
+      {
+        "name": "Drill_PTH_Through.DRL",
+        "bytes": 454
+      }
+    ]
+  },
+  "assertions": {
+    "modelPlanPassed": true,
+    "enginePassed": true,
+    "localAddition": true,
+    "reopenedPassed": true,
+    "manufacturingPassed": true
+  }
+}

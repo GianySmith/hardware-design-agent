@@ -5,6 +5,7 @@ import { compareBom, readBom } from '../eda-acceptance/exports.ts';
 import { parseCircuit, verifyNoConnect, verifySchematic } from './circuit.ts';
 import { verifyRouting, verifyRoutingWidths } from './verify-routing.ts';
 import { breathingMetrics } from './examples/breathing-metrics.ts';
+import { verifyPreservation } from './pcb-preservation.ts';
 
 const fixture = new URL('./examples/555-breathing-layout-verified/', import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, fixture), 'utf8');
@@ -47,6 +48,55 @@ test('实导图纸把两组定时器控制端的网络标签分别放开', () =>
     .map(label => [label.x, label.y]).sort(([x1], [x2]) => x1 - x2);
   assert.deepEqual(positions('SLOW_CTRL'), [[880, 605], [935, 650]]);
   assert.deepEqual(positions('FAST_CTRL'), [[880, 265], [935, 320]]);
+});
+
+test('555 改版用实际阻值计算载波，只接受明确获准的新增端点', () => {
+  const netlist = read('schematic.net');
+  const bom = read('bom.tsv').replace(/33kΩ/g, '47kΩ');
+  const updated = breathingMetrics(netlist, bom, { resistances: { R7: 47000 } });
+  assert.equal(updated.status, 'calculated');
+  assert.ok(Math.abs(updated.pwmCarrierHz - 1534.8) < 1);
+  assert.equal(breathingMetrics(netlist, bom).status, 'fail');
+
+  const probeNetlist = netlist.replace(/^(C5-1[^\r\n]*)/m, '$1\nTP1-1 KEYSTONE5014-1 Passive');
+  const probe = breathingMetrics(probeNetlist, bom,
+    { resistances: { R7: 47000 }, addedPins: new Map([['SLOW_CTRL', ['TP1-1']]]) });
+  assert.equal(probe.status, 'calculated');
+  assert.equal(breathingMetrics(probeNetlist, bom, { resistances: { R7: 47000 } }).status, 'fail');
+});
+
+test('实跑 555 换料的重开快照保留全部旧铜线、过孔和板框', () => {
+  const evidence = new URL('./examples/555-incremental-verified/r7/', import.meta.url);
+  const json = (path: string) => JSON.parse(readFileSync(new URL(path, evidence), 'utf8'));
+  const before = json('pcb-before.json');
+  const after = json('pcb/pcb-after.json');
+  const result = json('result.json');
+  const pcb = json('pcb/result.json');
+  const preservation = verifyPreservation(before, after, ['R7']);
+  assert.equal(preservation.status, 'pass');
+  assert.equal(preservation.copperCount, 320);
+  assert.equal(preservation.viaCount, 26);
+  assert.equal(pcb.reopenedInspection.drc.totalCount, 0);
+  assert.equal(pcb.reopenedInspection.ratlines.total, 0);
+  assert.equal(result.breathingMetrics.after.actualMaterial.R7.supplierPart, 'C25819');
+  assert.ok(Math.abs(result.breathingMetrics.after.pwmCarrierHz - 1534.8) < 1);
+});
+
+test('实跑 555 测试点只在 SLOW_CTRL 新增铜线与过孔', () => {
+  const evidence = new URL('./examples/555-incremental-verified/testpoint/', import.meta.url);
+  const json = (path: string) => JSON.parse(readFileSync(new URL(path, evidence), 'utf8'));
+  const before = json('pcb-before.json');
+  const after = json('pcb/pcb-after.json');
+  const pcb = json('pcb/result.json');
+  const preservation = verifyPreservation(before, after, [], { ref: 'TP1', nets: ['SLOW_CTRL'] });
+  assert.equal(preservation.status, 'pass');
+  assert.equal(before.copper.length, 320);
+  assert.equal(before.vias.length, 26);
+  assert.equal(preservation.addedCopper?.length, 5);
+  assert.equal(preservation.addedVias?.length, 1);
+  assert.equal(pcb.reopenedInspection.drc.totalCount, 0);
+  assert.equal(pcb.reopenedInspection.ratlines.total, 0);
+  assert.equal(json('result.json').breathingMetrics.after.status, 'calculated');
 });
 
 test('即使错误接线写进了生成计划，独立检查仍拒绝比较器反接', () => {

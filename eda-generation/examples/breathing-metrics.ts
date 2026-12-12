@@ -5,7 +5,12 @@ const chargerSheet = 'https://www.ti.com/lit/ds/symlink/bq24074.pdf';
 const timerSheet = 'https://www.ti.com/lit/ds/symlink/tlc555.pdf';
 const comparatorSheet = 'https://www.ti.com/lit/ds/symlink/tlv7011.pdf';
 
-export function breathingMetrics(netlist: string, bomText: string) {
+type BreathingExpectations = {
+  resistances?: Partial<Record<'R6' | 'R7' | 'R8', number>>;
+  addedPins?: ReadonlyMap<string, readonly string[]>;
+};
+
+export function breathingMetrics(netlist: string, bomText: string, expected: BreathingExpectations = {}) {
   const bom = readBom(bomText);
   const byPin = new Map(readNetlist(netlist).flatMap(net => net.members.map(pin => [pin, net] as const)));
   const checks: { id: string; status: 'pass' | 'fail'; evidence: unknown }[] = [];
@@ -14,8 +19,10 @@ export function breathingMetrics(netlist: string, bomText: string) {
   };
   const group = (id: string, pins: string[], exact = false) => {
     const actual = byPin.get(pins[0]);
-    const valid = !!actual && pins.every(pin => byPin.get(pin) === actual) && (!exact || pins.length === actual.members.length);
-    check(id, valid, { expectedPins: pins, actualNet: actual?.name ?? null, actualPins: actual?.members ?? [] });
+    const expectedPins = [...pins, ...(actual ? expected.addedPins?.get(actual.name) ?? [] : [])];
+    const valid = !!actual && expectedPins.every(pin => byPin.get(pin) === actual) &&
+      (!exact || expectedPins.length === actual.members.length);
+    check(id, valid, { expectedPins, actualNet: actual?.name ?? null, actualPins: actual?.members ?? [] });
   };
   const value = (ref: string, kind: 'R' | 'C', minimum: number, maximum = minimum) => {
     const raw = bom.get(ref)?.displayedValue ?? '';
@@ -70,9 +77,9 @@ export function breathingMetrics(netlist: string, bomText: string) {
   }
   group('led_anode_series_resistor', ['R8-2', 'D1-1'], true);
   group('led_active_low_comparator_output', ['U4-1', 'D1-2'], true);
-  const rSlow = value('R6', 'R', 220000), cSlow = value('C4', 'C', 10e-6);
-  const rCarrier = value('R7', 'R', 33000), cCarrier = value('C7', 'C', 10e-9);
-  value('R8', 'R', 2200);
+  const rSlow = value('R6', 'R', expected.resistances?.R6 ?? 220000), cSlow = value('C4', 'C', 10e-6);
+  const rCarrier = value('R7', 'R', expected.resistances?.R7 ?? 33000), cCarrier = value('C7', 'C', 10e-9);
+  const rLed = value('R8', 'R', expected.resistances?.R8 ?? 2200);
 
   const references = { charger: chargerSheet, timers: timerSheet, comparator: comparatorSheet };
   if (checks.some(item => item.status === 'fail')) return { status: 'fail' as const, checks, references };
@@ -80,6 +87,7 @@ export function breathingMetrics(netlist: string, bomText: string) {
     status: 'calculated' as const, checks, references,
     breathingPeriodSeconds: 2 * Math.LN2 * rSlow! * cSlow!,
     pwmCarrierHz: 1 / (2 * Math.LN2 * rCarrier! * cCarrier!),
+    ledSeriesResistanceOhms: rLed!,
     programmedChargeCurrentMa: 890000 / rIset!,
     usb100InputLimitMa: { minimum: 90, typical: 95, maximum: 100 },
     nominalFastChargeSafetyHours: 0.48 * rTimer! / 3600,

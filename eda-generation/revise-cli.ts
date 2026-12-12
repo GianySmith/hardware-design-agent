@@ -2,7 +2,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { openLceda, runLceda } from '../eda-acceptance/lceda.ts';
+import { openLceda, runLceda, waitForLcedaProject } from '../eda-acceptance/lceda.ts';
 import { compareBom, readBom } from '../eda-acceptance/exports.ts';
 import { parseCircuit, readNoConnectCode, verifyNoConnect, verifySchematic } from './circuit.ts';
 import { deviceQuery } from './device-query.ts';
@@ -10,7 +10,8 @@ import { parseRevision, revisionPlan, verifySchematicRevision } from './revision
 import type { SchematicPart } from './revision.ts';
 import { pcbSnapshotCode, verifyPreservation } from './pcb-preservation.ts';
 import type { PcbSnapshot } from './pcb-preservation.ts';
-import { rcMetrics } from './rc-metrics.ts';
+import { parseElectricalValue, rcMetrics } from './rc-metrics.ts';
+import { breathingMetrics } from './examples/breathing-metrics.ts';
 import { exportSchematicPreviewCode } from './schematic-preview.ts';
 import type { PartSpecification } from './rc-metrics.ts';
 import { parseArgs } from 'node:util';
@@ -60,23 +61,18 @@ async function main() {
     session = opened.sessionId;
     if (!session) throw Error('无法创建本次改版会话');
     if (typeof opened.path !== 'string' || resolve(opened.path) !== resolve(projectPath)) throw Error('嘉立创打开的路径与改版副本不同');
-    console.log('等待工作区加载并核对工程树');
-    const deadline = Date.now() + 60000;
-    do {
-      const state = runLceda('invoke', '--session', session, '--ext-uuid', 'eda', '--timeout', '8000', '--code', `
-        const project=await eda.dmt_Project.getCurrentProjectInfo();
-        return {projectId:project?.uuid,boards:project?.data?.map(board=>({pcb:board.pcb?.uuid,pages:board.schematic?.page?.map(page=>page.uuid)}))};
-      `) as { projectId?: string; boards?: { pcb?: string; pages?: string[] }[] };
-      save('last-open.json', state);
-      if (state?.boards?.some(board => board.pcb === pcbs[0] && board.pages?.includes(sheets[0]))) {
-        const tab = invoke('打开原理图', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(sheets[0])});`);
-        if (typeof tab !== 'string') throw Error('原理图页打开失败：' + JSON.stringify(tab));
-        invoke('等待原理图画布就绪', `return await eda.dmt_EditorControl.waitForDocumentReady(${JSON.stringify(tab)});`);
-        return tab;
-      }
-      await new Promise(resolve => setTimeout(resolve, 1000));
-    } while (Date.now() < deadline);
-    throw Error('嘉立创未加载目标工程树，查看 last-open.json');
+    const step = '等待工作区加载并核对工程树';
+    console.log(step);
+    type Project = { uuid?: string; data?: { pcb?: { uuid: string }; schematic?: { page?: { uuid: string }[] } }[] };
+    await waitForLcedaProject<Project>(session, project => {
+      const boards = project.data?.map(board => ({ pcb: board.pcb?.uuid, pages: board.schematic?.page?.map(page => page.uuid) }));
+      save('last-open.json', { projectId: project.uuid, boards });
+      return !!boards?.some(board => board.pcb === pcbs[0] && board.pages?.includes(sheets[0]));
+    }, step);
+    const tab = invoke('打开原理图', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(sheets[0])});`);
+    if (typeof tab !== 'string' || !tab) throw Error('原理图页打开失败：' + JSON.stringify(tab));
+    invoke('等待原理图画布就绪', `return await eda.dmt_EditorControl.waitForDocumentReady(${JSON.stringify(tab)});`);
+    return tab;
   }
   await open();
   const target = invoke('确定改版目标', `
@@ -235,12 +231,29 @@ async function main() {
   const finalPcb = JSON.parse(readFileSync(join(run, 'pcb', 'pcb-after.json'), 'utf8')) as PcbSnapshot;
   evidence.pcbPreservation = verifyPreservation(originalPcb, finalPcb, request.replacements.map(part => part.ref),
     request.addition ? { ref: request.addition.ref, nets: request.addition.connections.map(item => item.net) } : undefined);
-  const pcbBom = readBom(readFileSync(join(run, 'pcb', 'bom.tsv'), 'utf8'));
+  const pcbBomText = readFileSync(join(run, 'pcb', 'bom.tsv'), 'utf8');
+  const pcbBom = readBom(pcbBomText);
   evidence.pcbBomVerification = compareBom(newBom, pcbBom);
   const metrics = evidence.metrics as { before: { status: string }; after: { status: string } } | undefined;
+  if (baseline.name === 'usb-c-555-breathing') {
+    const resistances = (parts: PartSpecification[]) => Object.fromEntries(['R6', 'R7', 'R8'].map(ref => [
+      ref, parseElectricalValue(parts.find(part => part.ref === ref)?.value ?? '', 'R') ?? NaN,
+    ]));
+    const addedPins = new Map<string, string[]>();
+    for (const { pin, net } of request.addition?.connections ?? []) {
+      addedPins.set(net, [...(addedPins.get(net) ?? []), request.addition!.ref + '-' + pin]);
+    }
+    const pcbResult = JSON.parse(readFileSync(join(run, 'pcb', 'result.json'), 'utf8'));
+    evidence.breathingMetrics = {
+      before: breathingMetrics(original.netlist, original.bom, { resistances: resistances(specifications(baseline.components)) }),
+      after: breathingMetrics(pcbResult.reopenedInspection.netlist, pcbBomText, { resistances: resistances(specs), addedPins }),
+    };
+  }
+  const breathing = evidence.breathingMetrics as { before: ReturnType<typeof breathingMetrics>; after: ReturnType<typeof breathingMetrics> } | undefined;
   evidence.status = (evidence.pcbPreservation as { status: string }).status !== 'pass' ||
     (evidence.pcbBomVerification as { status: string }).status !== 'pass' ? 'fail'
-    : metrics && [metrics.before.status, metrics.after.status].some(status => status !== 'calculated') ? 'indeterminate' : 'pass';
+    : [metrics, breathing].some(pair => pair && (pair.before.status !== 'calculated' || pair.after.status !== 'calculated'))
+      ? 'indeterminate' : 'pass';
   evidence.finalProject = join(run, 'pcb', 'project');
   process.exitCode = evidence.status === 'pass' ? 0 : evidence.status === 'fail' ? 2 : 3;
   console.log('增量改版结果 ' + join(run, 'result.json'));
@@ -264,6 +277,16 @@ main().catch(error => {
         request.addition ? `新增 ${request.addition.ref}，允许在指定网络增加端点和铜线。原有器件与走线按改版前快照逐项复验。`
           : '按请求替换料号，并复验连接与已有铜线。'];
       if (evidence.error) lines.push('', '停止原因：' + evidence.error);
+      const comparison = evidence.breathingMetrics as { before: ReturnType<typeof breathingMetrics>; after: ReturnType<typeof breathingMetrics> } | undefined;
+      if (comparison?.before.status === 'calculated' && comparison.after.status === 'calculated') {
+        const { before, after } = comparison;
+        lines.push('', '## 555 名义参数', '',
+          '| 参数 | 改版前 | 改版后 |', '| --- | ---: | ---: |',
+          `| 呼吸周期 | ${before.breathingPeriodSeconds.toFixed(2)} s | ${after.breathingPeriodSeconds.toFixed(2)} s |`,
+          `| 载波频率 | ${before.pwmCarrierHz.toFixed(1)} Hz | ${after.pwmCarrierHz.toFixed(1)} Hz |`,
+          `| LED 串联电阻 | ${before.ledSeriesResistanceOhms} Ω | ${after.ledSeriesResistanceOhms} Ω |`,
+          '', ...after.assumptions.map(assumption => '- ' + assumption));
+      } else if (comparison) lines.push('', '555 名义参数待核对。未通过的检查见 result.json。');
       writeFileSync(join(run, 'report.md'), lines.join('\n') + '\n');
     }
   }

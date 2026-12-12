@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "baselineDigest": "9c854625de78f66c78e91914b0de38e99b0a7fef5f0e8602a40a6680133a16ad",
+  "requirement": "在 555 呼吸灯板的 SLOW_CTRL 网络新增 Keystone 5014 测试点 TP1，料号 C238128，原理图坐标 (1170, 640)，PCB 顶层坐标 (22.5 mm, 15.5 mm)，两处旋转均为 0°，保持现有器件、走线和板框，只在 SLOW_CTRL 网络新增连线。",
+  "proposal": {
+    "request": {
+      "requirement": "在 555 呼吸灯板的 SLOW_CTRL 网络新增 Keystone 5014 测试点 TP1，料号 C238128，原理图坐标 (1170, 640)，PCB 顶层坐标 (22.5 mm, 15.5 mm)，两处旋转均为 0°，保持现有器件、走线和板框，只在 SLOW_CTRL 网络新增连线。",
+      "replacements": [],
+      "addition": {
+        "ref": "TP1",
+        "lcsc": "C238128",
+        "schematic": {
+          "x": 1170,
+          "y": 640,
+          "rotation": 0
+        },
+        "pcb": {
+          "xMm": 22.5,
+          "yMm": 15.5,
+          "rotation": 0
+        },
+        "connections": [
+          {
+            "pin": "1",
+            "net": "SLOW_CTRL"
+          }
+        ]
+      }
+    },
+    "sources": [
+      "在 555 呼吸灯板的 SLOW_CTRL 网络新增 Keystone 5014 测试点 TP1，料号 C238128，原理图坐标 (1170, 640)，PCB 顶层坐标 (22.5 mm, 15.5 mm)，两处旋转均为 0°，保持现有器件、走线和板框，只在 SLOW_CTRL 网络新增连线。"
+    ],
+    "questions": []
+  },
+  "digest": "c18bfc497bee2088b6f08fd23e890addbc6ca9e22266d21f4185a630e9683c69",
+  "confirmedAt": "2026-12-12T00:19:16.368Z"
+}

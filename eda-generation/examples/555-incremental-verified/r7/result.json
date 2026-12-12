@@ -1,0 +1,1687 @@
+{
+  "source": "<run-root>\\standard-baseline",
+  "startedAt": "2026-12-12T00:10:44.954Z",
+  "request": {
+    "requirement": "把载波定时电阻 R7 从 33 kΩ 同封装替换为 47 kΩ，使用立创编号 C25819，保持原连接、器件位置、板框与所有原有铜线。",
+    "replacements": [
+      {
+        "ref": "R7",
+        "lcsc": "C25819",
+        "expectedValue": "47kΩ"
+      }
+    ]
+  },
+  "locks": [
+    "schematic identities and pin geometry",
+    "existing endpoints",
+    "PCB component identities and placement",
+    "copper",
+    "vias",
+    "outline"
+  ],
+  "currentStep": "replace R7",
+  "schematicPreservation": {
+    "status": "pass",
+    "problems": []
+  },
+  "netlistVerification": {
+    "status": "pass",
+    "expectedNetworks": 18,
+    "actualNetworks": 18
+  },
+  "noConnectVerification": {
+    "status": "pass",
+    "expected": [
+      "U1.15",
+      "U1.7",
+      "U1.9",
+      "U2.7",
+      "U3.7"
+    ],
+    "observed": [
+      "U1.15",
+      "U1.7",
+      "U1.9",
+      "U2.7",
+      "U3.7"
+    ]
+  },
+  "erc": [],
+  "bomVerification": {
+    "status": "pass"
+  },
+  "routingExitCode": 0,
+  "pcbPreservation": {
+    "status": "pass",
+    "sufficientEvidence": true,
+    "preserved": {
+      "components": true,
+      "copper": true,
+      "vias": true,
+      "outlines": true
+    },
+    "recreatedComponents": [
+      {
+        "ref": "R7",
+        "uid": "gge14",
+        "beforeId": "fdcdde0cbabbf550",
+        "afterId": "3205a5b535080260"
+      }
+    ],
+    "copperCount": 320,
+    "viaCount": 26
+  },
+  "pcbBomVerification": {
+    "status": "pass",
+    "differences": []
+  },
+  "breathingMetrics": {
+    "before": {
+      "status": "calculated",
+      "checks": [
+        {
+          "id": "U1_model",
+          "status": "pass",
+          "evidence": {
+            "expected": "BQ24074RGTR",
+            "actual": "BQ24074RGTR"
+          }
+        },
+        {
+          "id": "U2_model",
+          "status": "pass",
+          "evidence": {
+            "expected": "TLC555IDR",
+            "actual": "TLC555IDR"
+          }
+        },
+        {
+          "id": "U3_model",
+          "status": "pass",
+          "evidence": {
+            "expected": "TLC555IDR",
+            "actual": "TLC555IDR"
+          }
+        },
+        {
+          "id": "U4_model",
+          "status": "pass",
+          "evidence": {
+            "expected": "TLV7011DBVR",
+            "actual": "TLV7011DBVR"
+          }
+        },
+        {
+          "id": "D1_model",
+          "status": "pass",
+          "evidence": {
+            "expected": "KT-0603R",
+            "actual": "KT-0603R"
+          }
+        },
+        {
+          "id": "usb_vbus_input",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-A9",
+              "J1-B9",
+              "U1-13",
+              "C1-1",
+              "C10-1"
+            ],
+            "actualNet": "VBUS",
+            "actualPins": [
+              "J1-B9",
+              "J1-A9",
+              "U1-13",
+              "C1-1",
+              "C10-1"
+            ]
+          }
+        },
+        {
+          "id": "C1_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "1uF",
+            "minimum": 0.000001,
+            "maximum": 0.000001,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "C10_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "1uF",
+            "minimum": 0.000001,
+            "maximum": 0.000001,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "cc1_pull_down",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-A5",
+              "R1-1"
+            ],
+            "actualNet": "CC1",
+            "actualPins": [
+              "J1-A5",
+              "R1-1"
+            ]
+          }
+        },
+        {
+          "id": "cc2_pull_down",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-B5",
+              "R2-1"
+            ],
+            "actualNet": "CC2",
+            "actualPins": [
+              "J1-B5",
+              "R2-1"
+            ]
+          }
+        },
+        {
+          "id": "R1_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "5.1kΩ",
+            "minimum": 5100,
+            "maximum": 5100,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "R2_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "5.1kΩ",
+            "minimum": 5100,
+            "maximum": 5100,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "ground_usb100_charge_enable",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-A12",
+              "J1-B12",
+              "J1-7",
+              "J1-8",
+              "J1-9",
+              "J2-2",
+              "R1-2",
+              "R2-2",
+              "U1-4",
+              "U1-5",
+              "U1-6",
+              "U1-8",
+              "U1-17",
+              "C1-2",
+              "C10-2"
+            ],
+            "actualNet": "GND",
+            "actualPins": [
+              "J1-7",
+              "J1-B12",
+              "J1-A12",
+              "J1-8",
+              "J1-9",
+              "J2-2",
+              "U1-4",
+              "U1-5",
+              "U1-6",
+              "U1-8",
+              "U1-17",
+              "U2-1",
+              "U3-1",
+              "U4-2",
+              "R1-2",
+              "R2-2",
+              "R3-2",
+              "R4-2",
+              "R5-2",
+              "C1-2",
+              "C2-2",
+              "C3-2",
+              "C4-2",
+              "C5-2",
+              "C6-2",
+              "C7-2",
+              "C8-2",
+              "C9-2",
+              "C10-2",
+              "C11-2"
+            ]
+          }
+        },
+        {
+          "id": "battery_connector_and_bypass",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J2-1",
+              "U1-2",
+              "U1-3",
+              "C2-1"
+            ],
+            "actualNet": "BAT",
+            "actualPins": [
+              "J2-1",
+              "U1-2",
+              "U1-3",
+              "C2-1"
+            ]
+          }
+        },
+        {
+          "id": "external_battery_thermistor",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J2-3",
+              "U1-1"
+            ],
+            "actualNet": "NTC",
+            "actualPins": [
+              "J2-3",
+              "U1-1"
+            ]
+          }
+        },
+        {
+          "id": "system_power_path",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U1-10",
+              "U1-11",
+              "C3-1",
+              "U2-4",
+              "U2-8",
+              "U3-4",
+              "U3-8",
+              "U4-5",
+              "R8-1"
+            ],
+            "actualNet": "SYS",
+            "actualPins": [
+              "U1-10",
+              "U1-11",
+              "U2-4",
+              "U2-8",
+              "U3-4",
+              "U3-8",
+              "U4-5",
+              "R8-1",
+              "C3-1",
+              "C6-1",
+              "C9-1",
+              "C11-1"
+            ]
+          }
+        },
+        {
+          "id": "separate_power_and_temperature_nets",
+          "status": "pass",
+          "evidence": [
+            {
+              "pin": "J1-A9",
+              "net": "VBUS"
+            },
+            {
+              "pin": "J1-A12",
+              "net": "GND"
+            },
+            {
+              "pin": "J2-1",
+              "net": "BAT"
+            },
+            {
+              "pin": "J2-3",
+              "net": "NTC"
+            },
+            {
+              "pin": "U1-10",
+              "net": "SYS"
+            }
+          ]
+        },
+        {
+          "id": "charge_program_return",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-A12",
+              "R3-2",
+              "R4-2",
+              "R5-2",
+              "C2-2",
+              "C3-2"
+            ],
+            "actualNet": "GND",
+            "actualPins": [
+              "J1-7",
+              "J1-B12",
+              "J1-A12",
+              "J1-8",
+              "J1-9",
+              "J2-2",
+              "U1-4",
+              "U1-5",
+              "U1-6",
+              "U1-8",
+              "U1-17",
+              "U2-1",
+              "U3-1",
+              "U4-2",
+              "R1-2",
+              "R2-2",
+              "R3-2",
+              "R4-2",
+              "R5-2",
+              "C1-2",
+              "C2-2",
+              "C3-2",
+              "C4-2",
+              "C5-2",
+              "C6-2",
+              "C7-2",
+              "C8-2",
+              "C9-2",
+              "C10-2",
+              "C11-2"
+            ]
+          }
+        },
+        {
+          "id": "charge_input_current_resistor",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U1-12",
+              "R3-1"
+            ],
+            "actualNet": "ILIM",
+            "actualPins": [
+              "U1-12",
+              "R3-1"
+            ]
+          }
+        },
+        {
+          "id": "charge_safety_timer",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U1-14",
+              "R4-1"
+            ],
+            "actualNet": "TMR",
+            "actualPins": [
+              "U1-14",
+              "R4-1"
+            ]
+          }
+        },
+        {
+          "id": "charge_fast_current_resistor",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U1-16",
+              "R5-1"
+            ],
+            "actualNet": "ISET",
+            "actualPins": [
+              "U1-16",
+              "R5-1"
+            ]
+          }
+        },
+        {
+          "id": "default_charge_termination",
+          "status": "pass",
+          "evidence": {
+            "pin": "U1-15",
+            "actualNet": null
+          }
+        },
+        {
+          "id": "R3_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "4.7kΩ",
+            "minimum": 1100,
+            "maximum": 8000,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "R4_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "47kΩ",
+            "minimum": 18000,
+            "maximum": 72000,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "R5_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "8.2kΩ",
+            "minimum": 590,
+            "maximum": 8900,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "C2_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "10uF",
+            "minimum": 0.0000047,
+            "maximum": 0.000047,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "C3_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "10uF",
+            "minimum": 0.0000047,
+            "maximum": 0.000047,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "envelope_output",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U2-3",
+              "R6-1"
+            ],
+            "actualNet": "SLOW_OUT",
+            "actualPins": [
+              "U2-3",
+              "R6-1"
+            ]
+          }
+        },
+        {
+          "id": "envelope_threshold_trigger_and_comparator",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U2-2",
+              "U2-6",
+              "R6-2",
+              "C4-1",
+              "U4-4"
+            ],
+            "actualNet": "ENVELOPE",
+            "actualPins": [
+              "U2-2",
+              "U2-6",
+              "U4-4",
+              "R6-2",
+              "C4-1"
+            ]
+          }
+        },
+        {
+          "id": "envelope_control_bypass",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U2-5",
+              "C5-1"
+            ],
+            "actualNet": "SLOW_CTRL",
+            "actualPins": [
+              "U2-5",
+              "C5-1"
+            ]
+          }
+        },
+        {
+          "id": "carrier_output",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U3-3",
+              "R7-1"
+            ],
+            "actualNet": "FAST_OUT",
+            "actualPins": [
+              "U3-3",
+              "R7-1"
+            ]
+          }
+        },
+        {
+          "id": "carrier_threshold_trigger_and_comparator",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U3-2",
+              "U3-6",
+              "R7-2",
+              "C7-1",
+              "U4-3"
+            ],
+            "actualNet": "CARRIER",
+            "actualPins": [
+              "U3-2",
+              "U3-6",
+              "U4-3",
+              "R7-2",
+              "C7-1"
+            ]
+          }
+        },
+        {
+          "id": "carrier_control_bypass",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U3-5",
+              "C8-1"
+            ],
+            "actualNet": "FAST_CTRL",
+            "actualPins": [
+              "U3-5",
+              "C8-1"
+            ]
+          }
+        },
+        {
+          "id": "timer_and_comparator_return",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-A12",
+              "U2-1",
+              "U3-1",
+              "U4-2",
+              "C4-2",
+              "C5-2",
+              "C7-2",
+              "C8-2"
+            ],
+            "actualNet": "GND",
+            "actualPins": [
+              "J1-7",
+              "J1-B12",
+              "J1-A12",
+              "J1-8",
+              "J1-9",
+              "J2-2",
+              "U1-4",
+              "U1-5",
+              "U1-6",
+              "U1-8",
+              "U1-17",
+              "U2-1",
+              "U3-1",
+              "U4-2",
+              "R1-2",
+              "R2-2",
+              "R3-2",
+              "R4-2",
+              "R5-2",
+              "C1-2",
+              "C2-2",
+              "C3-2",
+              "C4-2",
+              "C5-2",
+              "C6-2",
+              "C7-2",
+              "C8-2",
+              "C9-2",
+              "C10-2",
+              "C11-2"
+            ]
+          }
+        },
+        {
+          "id": "U2-7_unused_discharge",
+          "status": "pass",
+          "evidence": {
+            "pin": "U2-7",
+            "actualNet": null
+          }
+        },
+        {
+          "id": "U3-7_unused_discharge",
+          "status": "pass",
+          "evidence": {
+            "pin": "U3-7",
+            "actualNet": null
+          }
+        },
+        {
+          "id": "led_anode_series_resistor",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "R8-2",
+              "D1-1"
+            ],
+            "actualNet": "LED_A",
+            "actualPins": [
+              "D1-1",
+              "R8-2"
+            ]
+          }
+        },
+        {
+          "id": "led_active_low_comparator_output",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U4-1",
+              "D1-2"
+            ],
+            "actualNet": "PWM_SINK",
+            "actualPins": [
+              "U4-1",
+              "D1-2"
+            ]
+          }
+        },
+        {
+          "id": "R6_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "220kΩ",
+            "minimum": 220000,
+            "maximum": 220000,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "C4_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "10uF",
+            "minimum": 0.00001,
+            "maximum": 0.00001,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "R7_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "33kΩ",
+            "minimum": 33000,
+            "maximum": 33000,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "C7_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "10nF",
+            "minimum": 1e-8,
+            "maximum": 1e-8,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "R8_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "2.2kΩ",
+            "minimum": 2200,
+            "maximum": 2200,
+            "unit": "ohm"
+          }
+        }
+      ],
+      "references": {
+        "charger": "https://www.ti.com/lit/ds/symlink/bq24074.pdf",
+        "timers": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+        "comparator": "https://www.ti.com/lit/ds/symlink/tlv7011.pdf"
+      },
+      "breathingPeriodSeconds": 3.0498475944637593,
+      "pwmCarrierHz": 2185.90157710449,
+      "ledSeriesResistanceOhms": 2200,
+      "programmedChargeCurrentMa": 108.53658536585365,
+      "usb100InputLimitMa": {
+        "minimum": 90,
+        "typical": 95,
+        "maximum": 100
+      },
+      "nominalFastChargeSafetyHours": 6.266666666666667,
+      "actualMaterial": {
+        "R1": {
+          "supplier": "LCSC",
+          "supplierPart": "C23186",
+          "manufacturerPart": "0603WAF5101T5E",
+          "footprint": "R0603",
+          "displayedValue": "5.1kΩ"
+        },
+        "R2": {
+          "supplier": "LCSC",
+          "supplierPart": "C23186",
+          "manufacturerPart": "0603WAF5101T5E",
+          "footprint": "R0603",
+          "displayedValue": "5.1kΩ"
+        },
+        "R4": {
+          "supplier": "LCSC",
+          "supplierPart": "C25819",
+          "manufacturerPart": "0603WAF4702T5E",
+          "footprint": "R0603",
+          "displayedValue": "47kΩ"
+        },
+        "R5": {
+          "supplier": "LCSC",
+          "supplierPart": "C25981",
+          "manufacturerPart": "0603WAF8201T5E",
+          "footprint": "R0603",
+          "displayedValue": "8.2kΩ"
+        },
+        "R6": {
+          "supplier": "LCSC",
+          "supplierPart": "C22961",
+          "manufacturerPart": "0603WAF2203T5E",
+          "footprint": "R0603",
+          "displayedValue": "220kΩ"
+        },
+        "C4": {
+          "supplier": "LCSC",
+          "supplierPart": "C89632",
+          "manufacturerPart": "CL31B106KBHNNNE",
+          "footprint": "C1206",
+          "displayedValue": "10uF"
+        },
+        "R7": {
+          "supplier": "LCSC",
+          "supplierPart": "C4216",
+          "manufacturerPart": "0603WAF3302T5E",
+          "footprint": "R0603",
+          "displayedValue": "33kΩ"
+        },
+        "C7": {
+          "supplier": "LCSC",
+          "supplierPart": "C1589",
+          "manufacturerPart": "CL10B103KB8NNNC",
+          "footprint": "C0603",
+          "displayedValue": "10nF"
+        },
+        "R8": {
+          "supplier": "LCSC",
+          "supplierPart": "C4190",
+          "manufacturerPart": "0603WAF2201T5E",
+          "footprint": "R0603",
+          "displayedValue": "2.2kΩ"
+        },
+        "U1": {
+          "supplier": "LCSC",
+          "supplierPart": "C54313",
+          "manufacturerPart": "BQ24074RGTR",
+          "footprint": "QFN-16_L3.0-W3.0-P0.50-TL-EP1.7",
+          "displayedValue": ""
+        },
+        "U2": {
+          "supplier": "LCSC",
+          "supplierPart": "C6987",
+          "manufacturerPart": "TLC555IDR",
+          "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+          "displayedValue": ""
+        },
+        "U3": {
+          "supplier": "LCSC",
+          "supplierPart": "C6987",
+          "manufacturerPart": "TLC555IDR",
+          "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+          "displayedValue": ""
+        },
+        "U4": {
+          "supplier": "LCSC",
+          "supplierPart": "C702117",
+          "manufacturerPart": "TLV7011DBVR",
+          "footprint": "TSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+          "displayedValue": ""
+        },
+        "D1": {
+          "supplier": "LCSC",
+          "supplierPart": "C2286",
+          "manufacturerPart": "KT-0603R",
+          "footprint": "LED-SMD_L1.6-W0.8-R-RD",
+          "displayedValue": ""
+        }
+      },
+      "assumptions": [
+        "振荡按标称 RC、理想电源轨驱动以及 1/3 和 2/3 电源阈值计算。",
+        "USB100 是输入电流限值。实际充电电流还受系统负载、电源路径和热调节影响。",
+        "板端只验证 TS 到电池连接器的路径。电池包里的温感型号、接线与温度边界需实物验证。",
+        "旁路电容检查使用 BOM 标称值。直流偏置后的有效容值和实际灯效未测量。"
+      ]
+    },
+    "after": {
+      "status": "calculated",
+      "checks": [
+        {
+          "id": "U1_model",
+          "status": "pass",
+          "evidence": {
+            "expected": "BQ24074RGTR",
+            "actual": "BQ24074RGTR"
+          }
+        },
+        {
+          "id": "U2_model",
+          "status": "pass",
+          "evidence": {
+            "expected": "TLC555IDR",
+            "actual": "TLC555IDR"
+          }
+        },
+        {
+          "id": "U3_model",
+          "status": "pass",
+          "evidence": {
+            "expected": "TLC555IDR",
+            "actual": "TLC555IDR"
+          }
+        },
+        {
+          "id": "U4_model",
+          "status": "pass",
+          "evidence": {
+            "expected": "TLV7011DBVR",
+            "actual": "TLV7011DBVR"
+          }
+        },
+        {
+          "id": "D1_model",
+          "status": "pass",
+          "evidence": {
+            "expected": "KT-0603R",
+            "actual": "KT-0603R"
+          }
+        },
+        {
+          "id": "usb_vbus_input",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-A9",
+              "J1-B9",
+              "U1-13",
+              "C1-1",
+              "C10-1"
+            ],
+            "actualNet": "VBUS",
+            "actualPins": [
+              "J1-B9",
+              "J1-A9",
+              "U1-13",
+              "C1-1",
+              "C10-1"
+            ]
+          }
+        },
+        {
+          "id": "C1_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "1uF",
+            "minimum": 0.000001,
+            "maximum": 0.000001,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "C10_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "1uF",
+            "minimum": 0.000001,
+            "maximum": 0.000001,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "cc1_pull_down",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-A5",
+              "R1-1"
+            ],
+            "actualNet": "CC1",
+            "actualPins": [
+              "J1-A5",
+              "R1-1"
+            ]
+          }
+        },
+        {
+          "id": "cc2_pull_down",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-B5",
+              "R2-1"
+            ],
+            "actualNet": "CC2",
+            "actualPins": [
+              "J1-B5",
+              "R2-1"
+            ]
+          }
+        },
+        {
+          "id": "R1_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "5.1kΩ",
+            "minimum": 5100,
+            "maximum": 5100,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "R2_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "5.1kΩ",
+            "minimum": 5100,
+            "maximum": 5100,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "ground_usb100_charge_enable",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-A12",
+              "J1-B12",
+              "J1-7",
+              "J1-8",
+              "J1-9",
+              "J2-2",
+              "R1-2",
+              "R2-2",
+              "U1-4",
+              "U1-5",
+              "U1-6",
+              "U1-8",
+              "U1-17",
+              "C1-2",
+              "C10-2"
+            ],
+            "actualNet": "GND",
+            "actualPins": [
+              "J1-7",
+              "J1-8",
+              "J1-9",
+              "J1-B12",
+              "J1-A12",
+              "J2-2",
+              "R1-2",
+              "R2-2",
+              "R3-2",
+              "R4-2",
+              "R5-2",
+              "U1-4",
+              "U1-5",
+              "U1-6",
+              "U1-8",
+              "U1-17",
+              "U2-1",
+              "U3-1",
+              "U4-2",
+              "C1-2",
+              "C2-2",
+              "C3-2",
+              "C4-2",
+              "C5-2",
+              "C6-2",
+              "C7-2",
+              "C8-2",
+              "C9-2",
+              "C10-2",
+              "C11-2"
+            ]
+          }
+        },
+        {
+          "id": "battery_connector_and_bypass",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J2-1",
+              "U1-2",
+              "U1-3",
+              "C2-1"
+            ],
+            "actualNet": "BAT",
+            "actualPins": [
+              "J2-1",
+              "U1-2",
+              "U1-3",
+              "C2-1"
+            ]
+          }
+        },
+        {
+          "id": "external_battery_thermistor",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J2-3",
+              "U1-1"
+            ],
+            "actualNet": "NTC",
+            "actualPins": [
+              "J2-3",
+              "U1-1"
+            ]
+          }
+        },
+        {
+          "id": "system_power_path",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U1-10",
+              "U1-11",
+              "C3-1",
+              "U2-4",
+              "U2-8",
+              "U3-4",
+              "U3-8",
+              "U4-5",
+              "R8-1"
+            ],
+            "actualNet": "SYS",
+            "actualPins": [
+              "U1-10",
+              "U1-11",
+              "U2-4",
+              "U2-8",
+              "U3-4",
+              "U3-8",
+              "U4-5",
+              "C3-1",
+              "C6-1",
+              "C9-1",
+              "C11-1",
+              "R8-1"
+            ]
+          }
+        },
+        {
+          "id": "separate_power_and_temperature_nets",
+          "status": "pass",
+          "evidence": [
+            {
+              "pin": "J1-A9",
+              "net": "VBUS"
+            },
+            {
+              "pin": "J1-A12",
+              "net": "GND"
+            },
+            {
+              "pin": "J2-1",
+              "net": "BAT"
+            },
+            {
+              "pin": "J2-3",
+              "net": "NTC"
+            },
+            {
+              "pin": "U1-10",
+              "net": "SYS"
+            }
+          ]
+        },
+        {
+          "id": "charge_program_return",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-A12",
+              "R3-2",
+              "R4-2",
+              "R5-2",
+              "C2-2",
+              "C3-2"
+            ],
+            "actualNet": "GND",
+            "actualPins": [
+              "J1-7",
+              "J1-8",
+              "J1-9",
+              "J1-B12",
+              "J1-A12",
+              "J2-2",
+              "R1-2",
+              "R2-2",
+              "R3-2",
+              "R4-2",
+              "R5-2",
+              "U1-4",
+              "U1-5",
+              "U1-6",
+              "U1-8",
+              "U1-17",
+              "U2-1",
+              "U3-1",
+              "U4-2",
+              "C1-2",
+              "C2-2",
+              "C3-2",
+              "C4-2",
+              "C5-2",
+              "C6-2",
+              "C7-2",
+              "C8-2",
+              "C9-2",
+              "C10-2",
+              "C11-2"
+            ]
+          }
+        },
+        {
+          "id": "charge_input_current_resistor",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U1-12",
+              "R3-1"
+            ],
+            "actualNet": "ILIM",
+            "actualPins": [
+              "R3-1",
+              "U1-12"
+            ]
+          }
+        },
+        {
+          "id": "charge_safety_timer",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U1-14",
+              "R4-1"
+            ],
+            "actualNet": "TMR",
+            "actualPins": [
+              "R4-1",
+              "U1-14"
+            ]
+          }
+        },
+        {
+          "id": "charge_fast_current_resistor",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U1-16",
+              "R5-1"
+            ],
+            "actualNet": "ISET",
+            "actualPins": [
+              "R5-1",
+              "U1-16"
+            ]
+          }
+        },
+        {
+          "id": "default_charge_termination",
+          "status": "pass",
+          "evidence": {
+            "pin": "U1-15",
+            "actualNet": null
+          }
+        },
+        {
+          "id": "R3_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "4.7kΩ",
+            "minimum": 1100,
+            "maximum": 8000,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "R4_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "47kΩ",
+            "minimum": 18000,
+            "maximum": 72000,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "R5_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "8.2kΩ",
+            "minimum": 590,
+            "maximum": 8900,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "C2_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "10uF",
+            "minimum": 0.0000047,
+            "maximum": 0.000047,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "C3_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "10uF",
+            "minimum": 0.0000047,
+            "maximum": 0.000047,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "envelope_output",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U2-3",
+              "R6-1"
+            ],
+            "actualNet": "SLOW_OUT",
+            "actualPins": [
+              "R6-1",
+              "U2-3"
+            ]
+          }
+        },
+        {
+          "id": "envelope_threshold_trigger_and_comparator",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U2-2",
+              "U2-6",
+              "R6-2",
+              "C4-1",
+              "U4-4"
+            ],
+            "actualNet": "ENVELOPE",
+            "actualPins": [
+              "R6-2",
+              "U2-2",
+              "U2-6",
+              "U4-4",
+              "C4-1"
+            ]
+          }
+        },
+        {
+          "id": "envelope_control_bypass",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U2-5",
+              "C5-1"
+            ],
+            "actualNet": "SLOW_CTRL",
+            "actualPins": [
+              "U2-5",
+              "C5-1"
+            ]
+          }
+        },
+        {
+          "id": "carrier_output",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U3-3",
+              "R7-1"
+            ],
+            "actualNet": "FAST_OUT",
+            "actualPins": [
+              "U3-3",
+              "R7-1"
+            ]
+          }
+        },
+        {
+          "id": "carrier_threshold_trigger_and_comparator",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U3-2",
+              "U3-6",
+              "R7-2",
+              "C7-1",
+              "U4-3"
+            ],
+            "actualNet": "CARRIER",
+            "actualPins": [
+              "U3-2",
+              "U3-6",
+              "U4-3",
+              "R7-2",
+              "C7-1"
+            ]
+          }
+        },
+        {
+          "id": "carrier_control_bypass",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U3-5",
+              "C8-1"
+            ],
+            "actualNet": "FAST_CTRL",
+            "actualPins": [
+              "U3-5",
+              "C8-1"
+            ]
+          }
+        },
+        {
+          "id": "timer_and_comparator_return",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "J1-A12",
+              "U2-1",
+              "U3-1",
+              "U4-2",
+              "C4-2",
+              "C5-2",
+              "C7-2",
+              "C8-2"
+            ],
+            "actualNet": "GND",
+            "actualPins": [
+              "J1-7",
+              "J1-8",
+              "J1-9",
+              "J1-B12",
+              "J1-A12",
+              "J2-2",
+              "R1-2",
+              "R2-2",
+              "R3-2",
+              "R4-2",
+              "R5-2",
+              "U1-4",
+              "U1-5",
+              "U1-6",
+              "U1-8",
+              "U1-17",
+              "U2-1",
+              "U3-1",
+              "U4-2",
+              "C1-2",
+              "C2-2",
+              "C3-2",
+              "C4-2",
+              "C5-2",
+              "C6-2",
+              "C7-2",
+              "C8-2",
+              "C9-2",
+              "C10-2",
+              "C11-2"
+            ]
+          }
+        },
+        {
+          "id": "U2-7_unused_discharge",
+          "status": "pass",
+          "evidence": {
+            "pin": "U2-7",
+            "actualNet": null
+          }
+        },
+        {
+          "id": "U3-7_unused_discharge",
+          "status": "pass",
+          "evidence": {
+            "pin": "U3-7",
+            "actualNet": null
+          }
+        },
+        {
+          "id": "led_anode_series_resistor",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "R8-2",
+              "D1-1"
+            ],
+            "actualNet": "LED_A",
+            "actualPins": [
+              "D1-1",
+              "R8-2"
+            ]
+          }
+        },
+        {
+          "id": "led_active_low_comparator_output",
+          "status": "pass",
+          "evidence": {
+            "expectedPins": [
+              "U4-1",
+              "D1-2"
+            ],
+            "actualNet": "PWM_SINK",
+            "actualPins": [
+              "D1-2",
+              "U4-1"
+            ]
+          }
+        },
+        {
+          "id": "R6_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "220kΩ",
+            "minimum": 220000,
+            "maximum": 220000,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "C4_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "10uF",
+            "minimum": 0.00001,
+            "maximum": 0.00001,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "R7_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "47kΩ",
+            "minimum": 47000,
+            "maximum": 47000,
+            "unit": "ohm"
+          }
+        },
+        {
+          "id": "C7_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "10nF",
+            "minimum": 1e-8,
+            "maximum": 1e-8,
+            "unit": "F"
+          }
+        },
+        {
+          "id": "R8_value",
+          "status": "pass",
+          "evidence": {
+            "raw": "2.2kΩ",
+            "minimum": 2200,
+            "maximum": 2200,
+            "unit": "ohm"
+          }
+        }
+      ],
+      "references": {
+        "charger": "https://www.ti.com/lit/ds/symlink/bq24074.pdf",
+        "timers": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+        "comparator": "https://www.ti.com/lit/ds/symlink/tlv7011.pdf"
+      },
+      "breathingPeriodSeconds": 3.0498475944637593,
+      "pwmCarrierHz": 1534.7819583925143,
+      "ledSeriesResistanceOhms": 2200,
+      "programmedChargeCurrentMa": 108.53658536585365,
+      "usb100InputLimitMa": {
+        "minimum": 90,
+        "typical": 95,
+        "maximum": 100
+      },
+      "nominalFastChargeSafetyHours": 6.266666666666667,
+      "actualMaterial": {
+        "R1": {
+          "supplier": "LCSC",
+          "supplierPart": "C23186",
+          "manufacturerPart": "0603WAF5101T5E",
+          "footprint": "R0603",
+          "displayedValue": "5.1kΩ"
+        },
+        "R2": {
+          "supplier": "LCSC",
+          "supplierPart": "C23186",
+          "manufacturerPart": "0603WAF5101T5E",
+          "footprint": "R0603",
+          "displayedValue": "5.1kΩ"
+        },
+        "R4": {
+          "supplier": "LCSC",
+          "supplierPart": "C25819",
+          "manufacturerPart": "0603WAF4702T5E",
+          "footprint": "R0603",
+          "displayedValue": "47kΩ"
+        },
+        "R5": {
+          "supplier": "LCSC",
+          "supplierPart": "C25981",
+          "manufacturerPart": "0603WAF8201T5E",
+          "footprint": "R0603",
+          "displayedValue": "8.2kΩ"
+        },
+        "R6": {
+          "supplier": "LCSC",
+          "supplierPart": "C22961",
+          "manufacturerPart": "0603WAF2203T5E",
+          "footprint": "R0603",
+          "displayedValue": "220kΩ"
+        },
+        "C4": {
+          "supplier": "LCSC",
+          "supplierPart": "C89632",
+          "manufacturerPart": "CL31B106KBHNNNE",
+          "footprint": "C1206",
+          "displayedValue": "10uF"
+        },
+        "R7": {
+          "supplier": "LCSC",
+          "supplierPart": "C25819",
+          "manufacturerPart": "0603WAF4702T5E",
+          "footprint": "R0603",
+          "displayedValue": "47kΩ"
+        },
+        "C7": {
+          "supplier": "LCSC",
+          "supplierPart": "C1589",
+          "manufacturerPart": "CL10B103KB8NNNC",
+          "footprint": "C0603",
+          "displayedValue": "10nF"
+        },
+        "R8": {
+          "supplier": "LCSC",
+          "supplierPart": "C4190",
+          "manufacturerPart": "0603WAF2201T5E",
+          "footprint": "R0603",
+          "displayedValue": "2.2kΩ"
+        },
+        "U1": {
+          "supplier": "LCSC",
+          "supplierPart": "C54313",
+          "manufacturerPart": "BQ24074RGTR",
+          "footprint": "QFN-16_L3.0-W3.0-P0.50-TL-EP1.7",
+          "displayedValue": ""
+        },
+        "U2": {
+          "supplier": "LCSC",
+          "supplierPart": "C6987",
+          "manufacturerPart": "TLC555IDR",
+          "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+          "displayedValue": ""
+        },
+        "U3": {
+          "supplier": "LCSC",
+          "supplierPart": "C6987",
+          "manufacturerPart": "TLC555IDR",
+          "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+          "displayedValue": ""
+        },
+        "U4": {
+          "supplier": "LCSC",
+          "supplierPart": "C702117",
+          "manufacturerPart": "TLV7011DBVR",
+          "footprint": "TSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+          "displayedValue": ""
+        },
+        "D1": {
+          "supplier": "LCSC",
+          "supplierPart": "C2286",
+          "manufacturerPart": "KT-0603R",
+          "footprint": "LED-SMD_L1.6-W0.8-R-RD",
+          "displayedValue": ""
+        }
+      },
+      "assumptions": [
+        "振荡按标称 RC、理想电源轨驱动以及 1/3 和 2/3 电源阈值计算。",
+        "USB100 是输入电流限值。实际充电电流还受系统负载、电源路径和热调节影响。",
+        "板端只验证 TS 到电池连接器的路径。电池包里的温感型号、接线与温度边界需实物验证。",
+        "旁路电容检查使用 BOM 标称值。直流偏置后的有效容值和实际灯效未测量。"
+      ]
+    }
+  },
+  "status": "pass",
+  "finalProject": "<run-root>\\apply-r7-retry\\pcb\\project",
+  "finishedAt": "2026-12-12T00:12:56.594Z"
+}

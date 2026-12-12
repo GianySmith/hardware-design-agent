@@ -23,6 +23,27 @@ node eda-generation/examples/check-555-breathing.ts eda-generation/runs/555-demo
 
 检查脚本用最终 PCB 的重开网表与实导 BOM，独立核对 USB100 选择脚、CC 下拉、BAT 与 SYS 路径、温感针序、两颗 TLC555 的反馈连接及比较器极性。每一项输出实际网络名、引脚或物料值。验收测试还会注入比较器反接、温感错接和 CC 阻值错误。 [BQ24074 手册](https://www.ti.com/lit/ds/symlink/bq24074.pdf) · [TLC555 手册](https://www.ti.com/lit/ds/symlink/tlc555.pdf) · [TLV7011 手册](https://www.ti.com/lit/ds/symlink/tlv7011.pdf)
 
+## 增量改版
+
+从已复验的 26 器件案例提取基准目录。它包含 `design.json`、`circuit.json`、`verification.json` 和可编辑工程，可在桌面的“选择已有设计”打开，也可用于命令行。
+
+```powershell
+$env:LCEDA_SHOW_WINDOWS = '1'
+$baseline = 'eda-generation/runs/555-revision-baseline'
+$plan = 'eda-generation/runs/555-plan-r7'
+node eda-generation/examples/prepare-555-baseline.ts $baseline
+node eda-generation/revision-plan-cli.ts $baseline eda-generation/examples/555-replace-r7.txt $plan
+Get-Content "$plan/review.md" -Encoding utf8
+```
+
+核对目标料号、阻值和保留条件后，将报告底部的摘要传给执行程序。
+
+```powershell
+node eda-generation/revision-apply-cli.ts $baseline $plan eda-generation/runs/555-r7 --confirm '从计划复制的确认摘要'
+```
+
+新增测试点用同一基准，将规划输入换成 `eda-generation/examples/555-add-testpoint.txt`，并使用新计划目录和新输出目录。程序从重开工程的网表和 BOM 计算名义电路参数，同时逐项核对原有铜线、过孔、板框和器件位置。参数及计算假设见每次输出目录的 `report.md` 和 `result.json`。 [换料需求](555-replace-r7.txt) · [测试点需求](555-add-testpoint.txt)
+
 ## 实跑结果
 
 2026 年 12 月 10 日从空工程生成原理图并自动布线。原理图 ERC 为 0 错误、0 警告，18 个网络与预期逐引脚一致，5 个非连接标记全部读回。PCB 保存并重开后有 320 段铜线、26 个过孔，飞线和 DRC 违规均为 0。板框、器件位置和所有网络的铜线宽度通过复验，原理图与 PCB BOM 一致。 [原理图复验](555-breathing-verified/result.json) · [PCB 复验](555-breathing-verified/pcb/result.json)
@@ -34,3 +55,7 @@ node eda-generation/examples/check-555-breathing.ts eda-generation/runs/555-demo
 - [Gerber 与钻孔](555-breathing-layout-verified/pcb/gerber.zip) · [BOM](555-breathing-layout-verified/pcb/bom.tsv) · [基于实际物料的名义参数](555-breathing-layout-verified/function-verification.json)
 
 本次将人工整理的电路定义交给执行引擎。灯效、充电终止、温升及电池温感边界仍待样板实测。测试时涵盖两种 Type‑C 插入方向，以及带电池和无电池两种情况。
+
+2026 年 12 月 12 日从相同基准通过 DeepSeek Flash 规划 R7 同封装换料，执行时核对摘要，将 33 kΩ 换为 47 kΩ。重开后保留 320 段旧铜线和 26 个过孔，飞线和 DRC 违规均为 0。Gerber 同时包含焊盘和过孔钻孔文件。基于实际 BOM 的载波计算值为 2185.9 Hz → 1534.8 Hz，包络周期为 3.05 秒。 [模型规划记录](555-incremental-verified/r7/planning-record.json) · [改版复验](555-incremental-verified/r7/report.md) · [可编辑工程](555-incremental-verified/r7/pcb/project)
+
+同日从同一基准规划并新增 TP1。首次选位触发间距违规，原线保护检查检测到一段既有铜线被拆分。重新规划到 (22.5 mm, 15.5 mm) 后，TP1 接到 `SLOW_CTRL`，仅在该网络增加 5 段铜线和 1 个过孔。重开后全部 320 段旧铜线和 26 个旧过孔通过逐项核对，飞线和 DRC 违规均为 0，两份钻孔文件通过校验。 [模型规划记录](555-incremental-verified/testpoint/planning-record.json) · [改版复验](555-incremental-verified/testpoint/report.md) · [可编辑工程](555-incremental-verified/testpoint/pcb/project)

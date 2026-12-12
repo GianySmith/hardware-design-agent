@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "baselineDigest": "9c854625de78f66c78e91914b0de38e99b0a7fef5f0e8602a40a6680133a16ad",
+  "requirement": "把载波定时电阻 R7 从 33 kΩ 同封装替换为 47 kΩ，使用立创编号 C25819，保持原连接、器件位置、板框与所有原有铜线。",
+  "proposal": {
+    "request": {
+      "requirement": "把载波定时电阻 R7 从 33 kΩ 同封装替换为 47 kΩ，使用立创编号 C25819，保持原连接、器件位置、板框与所有原有铜线。",
+      "replacements": [
+        {
+          "ref": "R7",
+          "lcsc": "C25819",
+          "expectedValue": "47kΩ"
+        }
+      ]
+    },
+    "sources": [
+      "把载波定时电阻 R7 从 33 kΩ 同封装替换为 47 kΩ，使用立创编号 C25819，保持原连接、器件位置、板框与所有原有铜线。"
+    ],
+    "questions": []
+  },
+  "digest": "7f082cf03390a261a99c11ca90dcce8c198bb331cb3f108ae8d1703ea00ba902",
+  "confirmedAt": "2026-12-12T00:10:44.790Z"
+}

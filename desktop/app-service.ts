@@ -78,13 +78,14 @@ async function command(script: string, args: string[], context: AppContext) {
   });
 }
 
-export function promoteDesign(run: string, kind: 'new' | 'revision') {
+export function promoteDesign(run: string, kind: 'new' | 'revision', destination = join(run, 'design')) {
   const result = json(join(run, 'result.json'));
   const routing = join(run, kind === 'revision' ? 'pcb' : result.routingFolder ?? 'pcb');
   const pcb = json(join(routing, 'result.json'));
   if (result.status !== 'pass' || pcb.status !== 'pass') throw Error('检查未通过，不能保存为已完成设计');
-  const destination = join(run, 'design');
-  const folder = mkdtempSync(join(run, 'design-pending-'));
+  if (existsSync(destination)) throw Error('设计目录已存在，请选择新目录');
+  mkdirSync(dirname(destination), { recursive: true });
+  const folder = mkdtempSync(join(dirname(destination), 'design-pending-'));
   cpSync(join(routing, 'project'), join(folder, 'project'), { recursive: true });
   for (const name of ['circuit.json', 'schematic.png']) cpSync(join(run, name), join(folder, name));
   for (const name of ['pcb.png', 'bom.tsv', 'gerber.zip']) cpSync(join(routing, name), join(folder, name));
