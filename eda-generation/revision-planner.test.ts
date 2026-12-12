@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { parseCircuit } from './circuit.ts';
 import { parseDesignExports } from '../eda-acceptance/exports.ts';
-import { planRevision } from './revision-planner.ts';
+import { checkRevisionSources, planRevision } from './revision-planner.ts';
 import { baselineFingerprint, makeRevisionReview } from './revision-review.ts';
 import type { RevisionProposal } from './revision-planner.ts';
 import type { LibraryTools, PartInfo } from './generation-planner.ts';
@@ -24,6 +24,15 @@ const design = parseDesignExports({ ...raw, snapshot: { page: { id: generated.ta
 const request = JSON.parse(read('rc-revision.json'));
 const requirement = request.requirement;
 const proposal: RevisionProposal = { request, sources: [requirement], questions: [] };
+
+test('改版引用仅折叠空白和全半角标点，禁止漏句或变更数值与否定条件', () => {
+  const original = 'R7  换为 47 kΩ，禁止重布旧线。保留板框！';
+  const valid = ['R7\t换为 47 kΩ,禁止重布旧线.', '保留板框!'];
+  assert.deepEqual(checkRevisionSources(original, valid), valid);
+  assert.throws(() => checkRevisionSources(original, valid.slice(0, 1)), /漏掉完整需求句子/);
+  assert.throws(() => checkRevisionSources(original, [valid[0].replace('禁止', '允许'), valid[1]]), /逐字原文引用/);
+  assert.throws(() => checkRevisionSources(original, [valid[0].replace('47', '４７'), valid[1]]), /逐字原文引用/);
+});
 const actual = JSON.parse(read('rc-revised/catalog.json')).parts.C58594.device;
 const part: PartInfo = { lcsc: 'C58594', name: actual.name, properties: actual.otherProperty,
   footprint: actual.footprint, pins: ['1', '2'].map(pinNumber => ({ pinNumber, pinName: pinNumber, x: 0, y: 0 })) };

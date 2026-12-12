@@ -44,6 +44,15 @@ test('旧计划、无效原文引用和漏掉的整句均需补充后核对', ()
   assert.match(renderReview(missing, omission.requirement), /待补充/);
 });
 
+test('验收引用容忍空白折叠和标点宽度，仍核对否定词和完整原句', () => {
+  const requirement = '全板  连线保持不变，禁止换料。';
+  const review = (source: string) => reviewPlan({ requirement, plan: { questions: [],
+    checks: [{ type: 'keep_connectivity', networks: 'all' }], sources: [source] } }, baseline, requirement);
+  assert.deepEqual(review('全板\t连线保持不变,禁止换料.').issues, []);
+  assert.match(review('全板 连线保持不变,允许换料.').issues.join(' '), /逐字原文引用/);
+  assert.match(review('全板 连线保持不变,').issues.join(' '), /整句引用/);
+});
+
 test('确认绑定原文、检查项及基准内容，数组顺序变化不影响工程身份', () => {
   const review = reviewPlan(quoted, baseline, saved.requirement);
   const approval = { version: 1, digest: review.digest };

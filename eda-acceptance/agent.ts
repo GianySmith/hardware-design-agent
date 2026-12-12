@@ -9,6 +9,12 @@ export type Message = { role: 'system' | 'user'; content: string } | Reply |
 export type ToolDefinition = { type: string; function: { name: string; description: string; parameters: Record<string, unknown> } };
 export type Complete = (messages: Message[], toolDefinitions: ToolDefinition[]) => Promise<Reply>;
 
+export function modelJsonText(content: string | null): string {
+  const text = content?.trim() ?? '';
+  const fenced = /^```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/i.exec(text);
+  return fenced?.[1] ?? text;
+}
+
 const tools = [
   { type: 'function', function: { name: 'lookup_baseline_parts',
     description: '按基准版位号查询器件；references 为空时列出基准版的位号。',
@@ -75,7 +81,7 @@ export async function planRequirements(text: string, baseline: Design, complete:
       continue;
     }
     try {
-      return { plan: parseRequirements(reply.content ?? '', baseline), queried };
+      return { plan: parseRequirements(modelJsonText(reply.content), baseline), queried };
     } catch {
       if (++corrections > 2) throw new Error('模型未能生成有效检查项，请提供准确的位号、容值或网络名');
       messages.push(reply, { role: 'user', content: '上一次 JSON 未通过本地校验。只使用约定字段和工程中的真实位号或网络名，无法识别时填写 questions。' });
@@ -86,7 +92,7 @@ export async function planRequirements(text: string, baseline: Design, complete:
 
 export function configureModel(env = process.env, options: {
   maxTokens?: number;
-  onResponse?: (metadata: { id?: string; model?: string; created?: number; usage?: unknown }) => void;
+  onResponse?: (metadata: { id?: string; model?: string; created?: number; usage?: unknown; systemFingerprint?: string }) => void;
 } = {}) {
   const custom = env.EDA_AGENT_BASE_URL || env.EDA_AGENT_API_KEY || env.EDA_AGENT_MODEL;
   const baseUrl = custom ? env.EDA_AGENT_BASE_URL : 'https://api.deepseek.com';
@@ -99,21 +105,39 @@ export function configureModel(env = process.env, options: {
   if (base.protocol !== 'https:' || base.username || base.password || base.search || base.hash) {
     throw new Error('模型 API 基址应为 HTTPS 地址，不含认证信息、查询参数或片段');
   }
-  const endpoint = new URL(base.href.replace(/\/+$/, '') + '/chat/completions');
+  const address = base.href.replace(/\/+$/, '');
+  const endpoint = new URL(address.endsWith('/chat/completions') ? address : address + '/chat/completions');
+  const modelId = model.trim();
+  const timeout = Number(env.EDA_AGENT_TIMEOUT_MS?.trim() || 90000);
+  if (!Number.isSafeInteger(timeout) || timeout < 1 || timeout > 2147483647)
+    throw new Error('EDA_AGENT_TIMEOUT_MS 应填写有效的正整数毫秒数');
+  const deepSeek = endpoint.hostname === 'api.deepseek.com';
+  const dashScopeQwen = /^dashscope(?:-intl|-us)?\.aliyuncs\.com$/.test(endpoint.hostname) &&
+    /^qwen(?:3\.[5-9]|4)-(?:flash|plus|max|35b-a3b)(?:-|$)/i.test(modelId);
+  const zhipuGlm45 = ['open.bigmodel.cn', 'api.z.ai'].includes(endpoint.hostname) && /^glm-4\.5(?:-|$)/i.test(modelId);
+  const providerOptions = deepSeek || zhipuGlm45 ? { thinking: { type: 'disabled' } }
+    : dashScopeQwen ? { enable_thinking: false } : {};
   const complete: Complete = async (messages, toolDefinitions) => {
     if (env.EDA_AGENT_CANCEL_FILE && existsSync(env.EDA_AGENT_CANCEL_FILE)) throw new Error('任务已停止');
-    const response = await fetch(endpoint, {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000),
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key.trim()}` },
-      body: JSON.stringify({
-        model: model.trim(), messages, ...(toolDefinitions.length ? { tools: toolDefinitions, tool_choice: 'auto' } : {}),
-        response_format: { type: 'json_object' }, temperature: 0, max_tokens: options.maxTokens ?? 800,
-        ...(endpoint.hostname === 'api.deepseek.com' ? { thinking: { type: 'disabled' } } : {}),
-      }),
-    });
-    if (!response.ok) throw new Error(`模型接口请求失败（HTTP ${response.status}）`);
-    const payload = await response.json();
-    options.onResponse?.({ id: payload?.id, model: payload?.model, created: payload?.created, usage: payload?.usage });
+    const signal = AbortSignal.timeout(timeout);
+    const requestFormat = toolDefinitions.length ? { tools: toolDefinitions, tool_choice: 'auto' }
+      : deepSeek ? { response_format: { type: 'json_object' } } : {};
+    let payload;
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST', redirect: 'error', signal,
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key.trim()}` },
+        body: JSON.stringify({ model: modelId, messages, ...requestFormat, ...providerOptions,
+          temperature: 0, max_tokens: options.maxTokens ?? 800 }),
+      });
+      if (!response.ok) throw new Error(`模型接口请求失败（HTTP ${response.status}）`);
+      payload = await response.json();
+    } catch (error) {
+      if (signal.aborted) throw new Error(`模型接口在 ${timeout / 1000} 秒内未返回完整响应`, { cause: error });
+      throw error;
+    }
+    options.onResponse?.({ id: payload?.id, model: payload?.model, created: payload?.created, usage: payload?.usage,
+      systemFingerprint: payload?.system_fingerprint });
     if (env.EDA_AGENT_CANCEL_FILE && existsSync(env.EDA_AGENT_CANCEL_FILE)) throw new Error('任务已停止');
     const choice = payload?.choices?.[0];
     const reply = choice?.message;
@@ -126,5 +150,5 @@ export function configureModel(env = process.env, options: {
     }
     return { role: 'assistant', content: reply.content ?? null, ...(reply.tool_calls?.length ? { tool_calls: reply.tool_calls } : {}) };
   };
-  return { model: model.trim(), complete };
+  return { model: modelId, complete };
 }

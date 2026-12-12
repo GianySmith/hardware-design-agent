@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { configureModel, planRequirements } from './agent.ts';
+import { configureModel, modelJsonText, planRequirements } from './agent.ts';
 import { readDesign } from './exports.ts';
 import { evaluateRequirements, parseRequirements } from './requirements.ts';
 
@@ -76,4 +76,54 @@ test('纯位号重排的许可不覆盖未申报的容值改动', () => {
 test('自定义地址不会隐式复用 DeepSeek 凭据', () => {
   assert.throws(() => configureModel({ EDA_AGENT_BASE_URL: 'https://example.com', DEEPSEEK_API_KEY: 'test-key' }),
     /同时配置/);
+});
+
+test('模型请求分开工具与 JSON 模式，只给已知服务及型号传递思考选项', async t => {
+  const requests: { address: string; body: Record<string, unknown> }[] = [];
+  t.mock.method(globalThis, 'fetch', async (address: URL, options: RequestInit) => {
+    requests.push({ address: address.href, body: JSON.parse(String(options.body)) });
+    return Response.json({ model: 'publisher-model-id', system_fingerprint: 'fp-test',
+      choices: [{ finish_reason: 'stop', message: { content: '{}' } }] });
+  });
+  const messages = [{ role: 'user' as const, content: '输出 JSON' }];
+  const tools = [{ type: 'function', function: { name: 'lookup', description: '', parameters: {} } }];
+  const deepSeek = configureModel({ DEEPSEEK_API_KEY: 'test-key' }, {
+    onResponse: data => assert.equal(data.systemFingerprint, 'fp-test'),
+  });
+  await deepSeek.complete(messages, tools);
+  await deepSeek.complete(messages, []);
+  assert.deepEqual(requests[0].body.thinking, { type: 'disabled' });
+  assert.equal('response_format' in requests[0].body, false);
+  assert.deepEqual(requests[0].body.tools, tools);
+  assert.deepEqual(requests[1].body.response_format, { type: 'json_object' });
+  assert.equal('tools' in requests[1].body, false);
+
+  const custom = async (address: string, model: string) => {
+    await configureModel({ EDA_AGENT_BASE_URL: address, EDA_AGENT_MODEL: model, EDA_AGENT_API_KEY: 'test-key' })
+      .complete(messages, tools);
+    const request = requests.at(-1)!;
+    assert.equal('response_format' in request.body, false);
+    return request;
+  };
+  const qwen = await custom('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', 'qwen3.5-plus');
+  assert.equal(qwen.body.enable_thinking, false);
+  assert.equal(qwen.address, 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions');
+  const glm = await custom('https://open.bigmodel.cn/api/paas/v4', 'glm-4.5-air');
+  assert.deepEqual(glm.body.thinking, { type: 'disabled' });
+  const unknown = await custom('https://example.com/v1', 'qwen3.5-plus');
+  assert.equal('thinking' in unknown.body || 'enable_thinking' in unknown.body, false);
+});
+
+test('支持可配置超时与完整 JSON 围栏，保留夹杂说明的回复供本地校验拒绝', async t => {
+  assert.throws(() => configureModel({ DEEPSEEK_API_KEY: 'test-key', EDA_AGENT_TIMEOUT_MS: '0' }), /正整数/);
+  t.mock.method(globalThis, 'fetch', async (_url: URL, options: RequestInit) => {
+    await new Promise(resolve => setTimeout(resolve, 20));
+    options.signal!.throwIfAborted();
+    return Response.json({});
+  });
+  const { complete } = configureModel({ DEEPSEEK_API_KEY: 'test-key', EDA_AGENT_TIMEOUT_MS: '1' });
+  await assert.rejects(complete([], []), /0\.001 秒内未返回完整响应/);
+  const json = '```JSON\r\n{"questions":[]}\r\n```';
+  assert.deepEqual(JSON.parse(modelJsonText(json)), { questions: [] });
+  assert.throws(() => JSON.parse(modelJsonText('说明\n' + json)), SyntaxError);
 });

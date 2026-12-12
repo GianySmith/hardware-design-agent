@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import type { Design } from './exports.ts';
 import { parseRequirements } from './requirements.ts';
 import type { Check } from './requirements.ts';
+import { normalizeSourceQuote, sourceSentences } from './source-quotes.ts';
 
 export function describeCheck(check: Check) {
   switch (check.type) {
@@ -18,19 +19,22 @@ export function reviewPlan(saved: unknown, baseline: Design, requirement: string
   const plan = parseRequirements(JSON.stringify(saved.plan), baseline);
   const issues = [...plan.questions];
   const sources = plan.sources ?? [];
+  const normalizedSources = sources.map(normalizeSourceQuote);
+  const normalizedRequirement = normalizeSourceQuote(requirement);
   const rows = plan.checks.map((check, index) => {
     const source = sources[index];
-    const valid = !!source && requirement.includes(source);
+    const normalizedSource = normalizedSources[index];
+    const valid = !!normalizedSource && normalizedRequirement.includes(normalizedSource);
     if (!valid) issues.push(`检查项 ${index + 1} 缺少有效的逐字原文引用`);
     return { number: index + 1, description: describeCheck(check), source, valid,
       authorization: check.type === 'allow_material_replacement' || check.type === 'allow_renumber' };
   });
-  const sentences = (requirement.match(/[^。！？!?\r\n]+[。！？!?]?/g) ?? [])
-    .map(sentence => sentence.trim()).filter(Boolean).map(text => {
-      const checks = rows.filter(row => row.valid && row.source!.includes(text)).map(row => row.number);
-      if (!checks.length) issues.push(`尚无整句引用对应的原文「${text}」`);
-      return { text, checks };
-    });
+  const sentences = sourceSentences(requirement).map(text => {
+    const normalized = normalizeSourceQuote(text);
+    const checks = rows.filter(row => row.valid && normalizedSources[row.number - 1].includes(normalized)).map(row => row.number);
+    if (!checks.length) issues.push(`尚无整句引用对应的原文「${text}」`);
+    return { text, checks };
+  });
   if (!plan.checks.length) issues.push('尚无可执行的检查项');
   const stableBaseline = {
     pageId: baseline.pageId,

@@ -1,4 +1,5 @@
 import { parseCircuit } from './circuit.ts';
+import { modelJsonText } from '../eda-acceptance/agent.ts';
 import type { Complete, Message, ToolDefinition } from '../eda-acceptance/agent.ts';
 
 export type PartInfo = {
@@ -71,7 +72,7 @@ export async function planGeneration(requirement: string, library: LibraryTools,
       continue;
     }
     try {
-      const proposed = JSON.parse(reply.content ?? '');
+      const proposed = JSON.parse(modelJsonText(reply.content));
       if (Array.isArray(proposed.questions) && proposed.questions.length) {
         if (!proposed.questions.every(question => typeof question === 'string' && question.trim())) throw Error('澄清问题格式错误');
         return { status: 'indeterminate', requirement, plan: null, questions: proposed.questions as string[], parts: [...parts.values()], messages };

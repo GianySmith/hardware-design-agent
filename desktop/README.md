@@ -73,6 +73,29 @@ Preview.6 已完成同版本复跑。RC 板生成 21 段铜线，换料后逐段
 
 对已有记录重新导出原理图预览，可运行 `desktop/verification/reexport-replay-previews.ts`，传入回放目录和新输出目录。生成视频时用 `-SchematicPreviews` 指向该输出目录。
 
+## 多模型评测
+
+评测实时调用模型，用同一份嘉立创网表、BOM 和真实器件库查询记录作工具数据。用例覆盖新建 RC 板、缺参澄清、同封装换料、局部补线及超范围拦截。报告记录用例摘要、提交、首轮计划通过率、耗时、Token 用量和服务返回的模型标识。首轮通过表示模型第一次给出完整计划或澄清结果时就符合预期，期间可以调用工具。
+
+| 厂商 | 本机凭据环境变量 | 默认模型 |
+| --- | --- | --- |
+| DeepSeek | `DEEPSEEK_API_KEY` | `deepseek-flash` |
+| 通义千问 | `DASHSCOPE_API_KEY` | `qwen3.5-plus` |
+| 智谱 | `ZHIPUAI_API_KEY` | `glm-4.5-air` |
+
+如需替换模型或服务地址，可分别设置 `DEEPSEEK_MODEL`、`DASHSCOPE_MODEL`、`ZHIPUAI_MODEL`，或同前缀的 `_BASE_URL`。每次请求默认等待 90 秒，通过 `EDA_AGENT_TIMEOUT_MS` 配置。工具调用轮按厂商兼容格式发送，最终结果仍由本地规则校验。 [DeepSeek 接口](https://api-docs.deepseek.com/api/create-chat-completion/) · [通义千问接口](https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions) · [智谱接口](https://docs.bigmodel.cn/api-reference/模型-api/对话补全)
+
+```powershell
+node desktop/verification/benchmark-models.ts desktop/runs/model-smoke --providers deepseek
+```
+
+最终对照使用同一提交构建的安装版，并在该提交下执行全部厂商。工具会验证安装清单与用例提交的一致性，每次使用新报告目录。缺少某厂商的本机凭据时，该厂商在报告里标记为待配置。
+
+```powershell
+$app = (Resolve-Path 'desktop/runs/install-test').Path
+& (Join-Path $app 'runtime/node.exe') desktop/verification/benchmark-models.ts desktop/runs/final-model-benchmark --install $app
+```
+
 ## 开发测试
 
 开发测试可将配置与设计数据隔离在工作区：

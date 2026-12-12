@@ -1,5 +1,7 @@
 import type { Design } from '../eda-acceptance/exports.ts';
+import { modelJsonText } from '../eda-acceptance/agent.ts';
 import type { Complete, Message, ToolDefinition } from '../eda-acceptance/agent.ts';
+import { normalizeSourceQuote, sourceSentences } from '../eda-acceptance/source-quotes.ts';
 import type { CircuitPlan } from './circuit.ts';
 import { parseRevision } from './revision.ts';
 import type { RevisionRequest } from './revision.ts';
@@ -32,11 +34,16 @@ sources 必须覆盖原文每个完整句子，保留否定词和所有限制。
 不得补充用户未授权的换料。禁止输出代码，禁止给出通过/失败或生产可用结论。`;
 
 export function checkRevisionSources(requirement: string, sources: unknown): string[] {
+  const normalizedRequirement = normalizeSourceQuote(requirement);
   if (!Array.isArray(sources) || !sources.length || sources.length > 30 ||
-      sources.some(source => typeof source !== 'string' || !source.trim() || !requirement.includes(source)))
+      sources.some(source => typeof source !== 'string' || !source.trim()))
     throw Error('改版计划缺少有效的逐字原文引用');
-  for (const sentence of (requirement.match(/[^。！？!?\r\n]+[。！？!?]?/g) ?? []).map(text => text.trim()).filter(Boolean)) {
-    if (!sources.some(source => source.includes(sentence))) throw Error('改版计划漏掉完整需求句子：' + sentence);
+  const normalizedSources = sources.map(normalizeSourceQuote);
+  if (normalizedSources.some(source => !source || !normalizedRequirement.includes(source)))
+    throw Error('改版计划缺少有效的逐字原文引用');
+  for (const sentence of sourceSentences(requirement)) {
+    const normalized = normalizeSourceQuote(sentence);
+    if (!normalizedSources.some(source => source.includes(normalized))) throw Error('改版计划漏掉完整需求句子：' + sentence);
   }
   return sources;
 }
@@ -84,7 +91,7 @@ export async function planRevision(requirement: string, circuit: CircuitPlan, ba
       continue;
     }
     try {
-      const proposed = JSON.parse(reply.content ?? '');
+      const proposed = JSON.parse(modelJsonText(reply.content));
       if (!proposed || typeof proposed !== 'object' || Array.isArray(proposed) ||
           Object.keys(proposed).some(key => !['request', 'sources', 'questions'].includes(key))) throw Error('改版输出包含未支持字段');
       if (!Array.isArray(proposed.questions) || proposed.questions.some(question => typeof question !== 'string' || !question.trim()))
