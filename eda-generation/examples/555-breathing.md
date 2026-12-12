@@ -36,7 +36,7 @@ node eda-generation/revision-plan-cli.ts $baseline eda-generation/examples/555-r
 Get-Content "$plan/review.md" -Encoding utf8
 ```
 
-核对目标料号、阻值和保留条件后，将报告底部的摘要传给执行程序。
+规划退出码 3 表示待确认。核对目标料号、阻值和保留条件后，将报告底部的摘要传给执行程序。
 
 ```powershell
 node eda-generation/revision-apply-cli.ts $baseline $plan eda-generation/runs/555-r7 --confirm '从计划复制的确认摘要'
@@ -59,3 +59,5 @@ node eda-generation/revision-apply-cli.ts $baseline $plan eda-generation/runs/55
 2026 年 12 月 12 日从相同基准通过 DeepSeek Flash 规划 R7 同封装换料，执行时核对摘要，将 33 kΩ 换为 47 kΩ。重开后保留 320 段旧铜线和 26 个过孔，飞线和 DRC 违规均为 0。Gerber 同时包含焊盘和过孔钻孔文件。基于实际 BOM 的载波计算值为 2185.9 Hz → 1534.8 Hz，包络周期为 3.05 秒。 [模型规划记录](555-incremental-verified/r7/planning-record.json) · [改版复验](555-incremental-verified/r7/report.md) · [可编辑工程](555-incremental-verified/r7/pcb/project)
 
 同日从同一基准规划并新增 TP1。首次选位触发间距违规，原线保护检查检测到一段既有铜线被拆分。重新规划到 (22.5 mm, 15.5 mm) 后，TP1 接到 `SLOW_CTRL`，仅在该网络增加 5 段铜线和 1 个过孔。重开后全部 320 段旧铜线和 26 个旧过孔通过逐项核对，飞线和 DRC 违规均为 0，两份钻孔文件通过校验。 [模型规划记录](555-incremental-verified/testpoint/planning-record.json) · [改版复验](555-incremental-verified/testpoint/report.md) · [可编辑工程](555-incremental-verified/testpoint/pcb/project)
+
+安装版也从“选择已有设计”打开同一 555 基准，调用模型后在界面确认 TP1 计划，由嘉立创执行补线并重开复验。应用保存了 27 器件成品，报告复核了 325 段铜线、两份钻孔文件和名义电路参数。 [独立应用实测](../../desktop/examples/testpoint-ui/555-result.json)
