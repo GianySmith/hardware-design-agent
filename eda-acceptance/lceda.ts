@@ -8,6 +8,7 @@ import { parseDesignExports } from './exports.ts';
 const projectFolders = ['sch', 'pcb', 'panel'];
 
 class PageLookupTimeout extends Error {}
+export class LcedaExecutableNotFound extends Error {}
 
 export function runLceda(command: string, ...args: string[]): unknown {
   if (process.env.EDA_AGENT_CANCEL_FILE && existsSync(process.env.EDA_AGENT_CANCEL_FILE) &&
@@ -51,7 +52,7 @@ function executeLceda(command: string, args: string[]): unknown {
   });
   if (proc.error) {
     const code = 'code' in proc.error ? proc.error.code : undefined;
-    if (code === 'ENOENT') throw new Error('找不到 lceda-pro.exe。请把它加入 PATH，或用 LCEDA_CLI 指定完整路径。');
+    if (code === 'ENOENT') throw new LcedaExecutableNotFound('找不到 lceda-pro.exe。请把它加入 PATH，或用 LCEDA_CLI 指定完整路径。');
     throw new Error(`嘉立创 CLI ${command} 无法执行（${code ?? proc.error.message}）`);
   }
   let reply;

@@ -5,7 +5,7 @@
   <Style TargetType="Button"><Setter Property="Padding" Value="12,8"/><Setter Property="MinWidth" Value="95"/><Setter Property="Margin" Value="7,0,0,0"/></Style>
  </Window.Resources>
  <Grid Margin="25"><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-  <StackPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
    <TextBlock Text="连接模型与本机 EDA" FontSize="22" FontWeight="SemiBold" Foreground="#14213B" Margin="0,0,0,18"/>
    <TextBlock Text="模型服务"/><ComboBox x:Name="ProviderBox" SelectedIndex="0" Margin="0,5,0,12" Padding="7"><ComboBoxItem Content="DeepSeek"/><ComboBoxItem Content="兼容 OpenAI 协议的 API"/></ComboBox>
    <TextBlock Text="API 地址（HTTPS）"/><TextBox x:Name="BaseUrlBox" Text="https://api.deepseek.com"/>
@@ -15,11 +15,15 @@
    <TextBlock x:Name="CredentialHint" Text="不保存时，密钥只在本次应用会话中使用。" FontSize="10" Foreground="#748096" TextWrapping="Wrap" Margin="0,0,0,14"/>
    <TextBlock Text="嘉立创 EDA 客户端"/>
    <DockPanel><Button x:Name="BrowseEdaButton" DockPanel.Dock="Right" Content="选择程序" Margin="8,5,0,12"/><TextBox x:Name="EdaPathBox" ToolTip="留空时从 PATH 查找 lceda-pro.exe"/></DockPanel>
+   <DockPanel x:Name="EdaSuggestionPanel" Visibility="Collapsed" Margin="0,0,0,10">
+    <Button x:Name="UseDetectedEdaButton" DockPanel.Dock="Right" Content="选用此路径"/>
+    <TextBlock x:Name="EdaSuggestionPath" Foreground="#53627A" FontSize="11" TextWrapping="Wrap" VerticalAlignment="Center"/>
+   </DockPanel>
    <CheckBox x:Name="ShowEdaBox" Content="显示嘉立创执行窗口" FontSize="11" Margin="0,0,0,12"/>
    <TextBlock Text="设计保存位置"/>
    <DockPanel><Button x:Name="BrowseWorkspaceButton" DockPanel.Dock="Right" Content="选择位置" Margin="8,5,0,12"/><TextBox x:Name="WorkspaceBox" IsReadOnly="True"/></DockPanel>
    <TextBlock x:Name="SettingsMessage" Foreground="#748096" TextWrapping="Wrap" FontSize="11" Text="需要已安装支持 CLI 的嘉立创 EDA 专业版。模型规划使用你的 API 账户，本机执行工程操作。"/>
-  </StackPanel>
+  </StackPanel></ScrollViewer>
   <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right"><Button x:Name="SettingsCancelButton" Content="返回"/><Button x:Name="SaveSettingsButton" Content="保存配置" Background="#245BE3" Foreground="White"/></StackPanel>
  </Grid>
 </Window>

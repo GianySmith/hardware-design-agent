@@ -9,11 +9,15 @@ $replay = (Resolve-Path -LiteralPath $ReplayFolder).Path
 $output = [IO.Path]::GetFullPath($OutputFolder)
 if (Test-Path -LiteralPath $output) { throw '请选择新的输出目录' }
 $record = Get-Content -LiteralPath (Join-Path $replay 'release-replay.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if (-not $ReleaseLabel) { $ReleaseLabel = $record.sourceCommit.Substring(0, 7) }
+if (-not $ReleaseLabel) {
+  $ReleaseLabel = if ($record.version) { $record.version + ' · ' + $record.sourceCommit.Substring(0, 7) } else { $record.sourceCommit.Substring(0, 7) }
+}
 $cases = $record.cases
 if ($cases.new.status -ne 'pass' -or $cases.revision.status -ne 'pass' -or $cases.clarification.status -ne 'indeterminate') {
   throw '请先完成同版本的三个实测案例'
 }
+$has555 = $cases.'555-r7'.status -eq 'pass' -and $cases.'555-testpoint'.status -eq 'pass'
+if (($cases.'555-r7' -or $cases.'555-testpoint') -and -not $has555) { throw '请先完成同版本的两项 555 改版' }
 $ffmpeg = (Get-Command ffmpeg.exe -ErrorAction Stop).Source
 Add-Type -AssemblyName System.Drawing
 New-Item -ItemType Directory -Path $output | Out-Null
@@ -127,18 +131,47 @@ Add-Frame 5 '缺少参数时列出补充问题' {
   Paint-Text $g ($cases.clarification.questions -join "`n`n") 27 65 329 1470 422 $dark
   Paint-Text $g '任务状态为待确认，当前只保存规划记录。' 25 65 760 1460 61 $muted
 }
-Add-Frame 6 '三组案例与运行证据' {
+$endFrame = 6
+$duration = @(12,12,12,15,13,8)
+if ($has555) {
+  $basePreview = Join-Path $replay '555-baseline/pcb.png'
+  $replacement555 = Get-Content -LiteralPath (Join-Path $cases.'555-r7'.design 'verification.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+  $testpoint555 = Get-Content -LiteralPath (Join-Path $cases.'555-testpoint'.design 'verification.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+  Add-Frame 6 '555 呼吸灯板在原布局上换料' {
+    param($g)
+    $before = $replacement555.engineResult.breathingMetrics.before
+    $after = $replacement555.engineResult.breathingMetrics.after
+    Paint-Text $g 'R7 从 33 kΩ 换为同封装 47 kΩ' 32 65 220 1470 45 $dark
+    Paint-Text $g ('名义载波 {0:F1} → {1:F1} Hz' -f $before.pwmCarrierHz,$after.pwmCarrierHz) 42 65 295 705 120 $accent $true
+    Paint-Text $g "保留 $($cases.'555-r7'.copperPreserved) 段铜线、$($cases.'555-r7'.viasPreserved) 个过孔`n重开后飞线 0、DRC 违规 0" 28 65 529 670 170 $dark
+    Paint-Image $g (Join-Path $cases.'555-r7'.design 'pcb.png') 755 310 780 452
+  }
+  Add-Frame 7 '新增测试点，只在 SLOW_CTRL 局部布线' {
+    param($g)
+    Paint-Text $g '改版前' 31 65 213 665 55 $dark $true
+    Paint-Text $g 'TP1 接入后的 PCB' 31 814 213 720 55 $dark $true
+    Paint-Image $g $basePreview 65 266 700 382
+    Paint-Image $g (Join-Path $cases.'555-testpoint'.design 'pcb.png') 814 266 720 382
+    $final = $testpoint555.pcbResult.reopenedInspection
+    $drills = @($testpoint555.pcbResult.manufacturing.files | Where-Object name -Match '\.drl$').Count
+    Paint-Text $g "保留 $($cases.'555-testpoint'.copperPreserved) 段旧铜线及 $($cases.'555-testpoint'.viasPreserved) 个旧过孔，新增 $($cases.'555-testpoint'.addedCopper) 段铜线及 $($cases.'555-testpoint'.addedVias) 个过孔" 29 65 675 1470 58 $accent $true
+    Paint-Text $g "重开后飞线 $($final.ratlines.total)、DRC 违规 $($final.drc.totalCount)，已核对 $drills 份钻孔文件" 27 65 747 1470 65 $dark
+  }
+  $duration = @(12,12,12,15,13,14,15,8)
+  $endFrame = 8
+}
+Add-Frame $endFrame '案例与运行证据' {
   param($g)
-  Paint-Text $g '新建 RC 板、同板换料、缺参数处理' 46 65 250 1450 105 $accent $true
+  $subjects = if ($has555) { '新建 RC 板、缺参数处理、两块板的增量改版' } else { '新建 RC 板、同板换料、缺参数处理' }
+  Paint-Text $g $subjects 46 65 250 1450 105 $accent $true
   Paint-Text $g "Windows 独立应用、复跑命令、可编辑工程及检查记录见项目 README。`n`n#嘉立创EDA AI生态热身赛" 35 65 385 1455 360 $dark
 }
 
-$duration = @(12,12,12,15,13,8)
-$concat = foreach ($i in 1..6) {
+$concat = foreach ($i in 1..$endFrame) {
   "file 'frames/{0:00}.png'" -f $i
   "duration $($duration[$i-1])"
 }
-$concat += "file 'frames/06.png'"
+$concat += ("file 'frames/{0:00}.png'" -f $endFrame)
 $concat | Set-Content -LiteralPath (Join-Path $output 'frames.txt') -Encoding ascii
 $video = Join-Path $output 'hardware-agent-replay.mp4'
 $seconds = ($duration | Measure-Object -Sum).Sum

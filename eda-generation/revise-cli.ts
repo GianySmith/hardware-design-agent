@@ -114,6 +114,15 @@ async function main() {
   `);
   const originalPcb = invoke('记录改版前所有锁定 PCB 图元', pcbSnapshotCode) as PcbSnapshot;
   save('pcb-before.json', originalPcb);
+  try {
+    evidence.baselinePcbInspection = invoke('读取改版前 PCB 飞线和 DRC', `
+      const ratlines=await eda.pcb_Document.getRatlines({limit:1});
+      const drc=await eda.pcb_Drc.checkDetailed({includeGroups:true});
+      return { ratlines:ratlines.total,drc:drc.totalCount };
+    `);
+  } catch (error) {
+    evidence.baselinePcbInspection = { status: 'unavailable', reason: error instanceof Error ? error.message : String(error) };
+  }
   invoke('返回原理图', `return await eda.dmt_EditorControl.openDocument(${JSON.stringify(sheets[0])});`);
   type LibraryDevice = { libraryUuid: string; device: { name: string; otherProperty: Record<string, string>; footprint: { name: string } } };
   const catalog = new Map<string, LibraryDevice>();

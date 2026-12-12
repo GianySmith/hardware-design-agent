@@ -8,6 +8,8 @@
 
 输入新建设计需求，或选择已有设计填写改版需求。模型只读查询真实器件与工程，计划页列出器件、目标值、连接或保留约束。核对后勾选确认再执行，右侧显示实际步骤。完成后可预览图纸、打开嘉立创工程及制造文件。模型 API 按用户账户计费，程序在本机运行工程操作，不附带模型 Token。
 
+嘉立创程序路径留空时，应用先查找 PATH。没有命中时，它会在常见 Windows 安装目录查找客户端，并可在“模型与环境”点击“选用此路径”。已验证的改版会打开“改版对比”，列出前后铜线、过孔、飞线、DRC、制造文件和可计算的电路参数。打开已有工程时，若文件摘要已变化，界面将对比标为已保存的记录。
+
 每个完成的设计保存为独立 design 文件夹，包含 design.json、circuit.json、可编辑 project、图纸预览、BOM、Gerber 和 verification.json。后续在“选择已有设计”中打开 design.json。用户在 EDA 中改动文件后，原检查状态会显示为待核对，并明确标为上次检查记录。
 
 “打开计划”读取已保存的 desktop-plan.json。计划摘要覆盖展示的器件规格、原文、实际执行定义和基准工程。新建板执行中断后，重启应用，点击“打开生成任务”，选择执行目录中的 task.json，再点击“继续上次生成”。程序从当时确认的计划和草稿创建新副本，补齐缺失的原理图导线或网络标签。原任务保留在原目录。恢复后的 PCB 重新执行布局、布线和检查。改版任务保留独立的执行记录。
@@ -37,7 +39,7 @@
 在 Windows 开发环境安装 Node v24.18.0，系统须有 .NET Framework C# 编译器及 WPF 引用程序集。本仓库已保存该 Node 版本的完整许可，来源及组件说明见 [THIRD-PARTY.md](THIRD-PARTY.md)。更新运行时版本时需同步核对许可。
 
 ```powershell
-./desktop/build-desktop.ps1 -Output desktop/dist/my-build
+./desktop/build-desktop.ps1 -Output desktop/dist/my-build -Version 0.1.0-preview.7
 ./desktop/package-desktop.ps1 -ApplicationFolder desktop/dist/my-build
 ```
 
@@ -51,9 +53,9 @@ build-info.json 记录源码基准提交、工作区是否有未提交修改，�
 ./desktop/verify-package.ps1 -ApplicationFolder desktop/dist/my-build -Target desktop/runs/install-test -Report desktop/runs/install-test.json
 ```
 
-## 使用安装版复跑三个案例
+## 使用安装版复跑案例
 
-在源码根目录运行以下命令，路径指向已经解包的应用。示例使用嘉立创专业版 V4.1.117。三个案例运行同一安装版自带的 Node 和程序模块。
+在源码根目录运行以下命令，路径指向已经解包的应用。示例使用嘉立创专业版 V4.1.117。五个案例运行同一安装版自带的 Node 和程序模块。
 
 ```powershell
 $env:LCEDA_SHOW_WINDOWS = '1'
@@ -61,11 +63,11 @@ $app = (Resolve-Path 'desktop/runs/install-test').Path
 & (Join-Path $app 'runtime/node.exe') desktop/verification/replay-release.ts $app desktop/runs/release-replay
 ```
 
-脚本先把保存的真实 DeepSeek 回复交给安装版规划器，再用嘉立创生成可编辑的 RC 板。第二例就用这块新板换料，重新导出基准数据、核对原布线是否保留，并验证新 BOM 与截止频率。第三例重放缺参数的需求，确认只得到补充问题。结果保存在 `desktop/runs/release-replay/release-replay.json`，同目录还保存每次计划和执行的工程证据。运行无需模型密钥，适合核对同版本的执行结果。实时模型流程见[自然语言新建和改版命令](../eda-generation/README.md)。
+脚本把保存的真实 DeepSeek 回复交给安装版规划器，实跑新建 RC 板、用同一块新板换料，以及缺参澄清。两个 555 案例从同一标准基准分别执行 R7 换料与局部补线，复验既有铜线和过孔。结果保存在 `desktop/runs/release-replay/release-replay.json`，同目录还有每次计划和执行的工程证据。该流程无需模型密钥。 [实时模型流程](../eda-generation/README.md)
 
 Preview.6 已完成同版本复跑。RC 板生成 21 段铜线，换料后逐段保留铜线，缺参数案例停在待确认。两份原理图均由本次安装版直接导出，回放中的操作时间来自这次执行记录。 [三例记录](examples/release-replay/result.json) · [操作记录](examples/release-replay/execution.txt) · [72 秒实测回放](examples/release-replay/hardware-agent-replay.mp4)
 
-本机有 FFmpeg 时，可以把该次实际输入、工程预览和核对结果做成视频回放。命令读取已完成的三个案例。
+本机有 FFmpeg 时，可以把实际输入、工程预览和核对结果做成视频回放。
 
 ```powershell
 ./desktop/verification/render-replay-video.ps1 -ReplayFolder desktop/runs/release-replay -OutputFolder desktop/runs/replay-video

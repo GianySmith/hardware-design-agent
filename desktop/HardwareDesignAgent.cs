@@ -18,12 +18,13 @@ public sealed class AgentSettings {
  public bool ShowEdaWindows = false;
 }
 public sealed class PartRow { public string Reference { get; set; } public string Current { get; set; } public string Target { get; set; } }
+public sealed class RevisionRow { public string Label { get; set; } public string Before { get; set; } public string After { get; set; } public string Changes { get; set; } }
 
 public sealed class HardwareAgent {
  readonly JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = 16000000 };
  readonly string root, profile, settingsFile;
  AgentSettings settings;
- string sessionKey = "", baseline = "", planFolder = "", digest = "", currentDesign = "", currentFolder = "", resumeFolder = "", operation = "";
+ string sessionKey = "", baseline = "", planFolder = "", digest = "", currentDesign = "", currentFolder = "", resumeFolder = "", operation = "", edaSuggestion = "";
  Window window; Process worker; StreamWriter input;
  bool busy, receivedResult, settingInput, closeAfterStop;
  TextBox requirement, details, log; TextBlock stageTitle, stageText, summary, environment, baselineLabel;
@@ -107,6 +108,7 @@ public sealed class HardwareAgent {
   planFolder="";digest="";approval.IsChecked=false;approval.IsEnabled=false;
   resumeFolder="";Control<Button>("ResumeButton").Visibility=Visibility.Collapsed;
   parts.ItemsSource=null;Control<TextBlock>("PlanRequirement").Text="计划将在此列出器件、目标值、连接与保留约束。";details.Text="";
+  ShowRevisionComparison(null);
   UpdateButtons();
  }
  void UpdateButtons() {
@@ -195,6 +197,7 @@ public sealed class HardwareAgent {
    receivedResult=true;var data=item["data"] as Dictionary<string,object>;if(data==null)return;
    string status=Text(data,"status");AddLog("状态："+status);
    if(operation=="check") {
+    edaSuggestion=Text(data,"edaSuggestion");
     environment.Text=Text(data,"modelMessage")+"\n"+Text(data,"edaMessage");
     stageTitle.Text="从一个明确的需求开始";stageText.Text=Text(data,"edaMessage");return;
    }
@@ -226,7 +229,10 @@ public sealed class HardwareAgent {
     LoadImage("SchematicImage",Text(data,"schematicImage"));LoadImage("PcbImage",Text(data,"pcbImage"));
     stageTitle.Text=operation=="load"||operation=="inspect-run"?"已读取保存的设计":operation=="open"?"工程已在嘉立创打开":"本例检查通过";
     stageText.Text=status=="indeterminate"?"设计需要重新核对，以下为已保存的检查记录。":operation=="load"?"当前展示所选设计的已保存记录。":"可查看图纸、制造资料和逐项检查记录。";
-    Control<TabControl>("WorkTabs").SelectedIndex=2;Control<Button>("ResumeButton").Visibility=Visibility.Collapsed;
+    var comparison=data.ContainsKey("comparison")?data["comparison"] as Dictionary<string,object>:null;
+    ShowRevisionComparison(comparison);
+    if(comparison==null)Control<TabControl>("WorkTabs").SelectedIndex=2;
+    Control<Button>("ResumeButton").Visibility=Visibility.Collapsed;
     if(operation!="load"&&operation!="open"){baseline=currentDesign;baselineLabel.Text=baseline;digest="";planFolder="";approval.IsChecked=false;}
    } else {
     var questions=Array(data,"questions");var messages=new List<string>();foreach(var question in questions)messages.Add(Convert.ToString(question));
@@ -237,6 +243,27 @@ public sealed class HardwareAgent {
    }
   } catch(Exception error){AddLog("消息读取失败："+error.Message);}
  }
+ void ShowRevisionComparison(Dictionary<string,object> comparison) {
+  var tab=Control<TabItem>("RevisionComparisonTab");
+  var grid=Control<DataGrid>("RevisionComparisonGrid");
+  var tabs=Control<TabControl>("WorkTabs");
+  if(comparison==null){
+   if(tabs.SelectedItem==tab)tabs.SelectedIndex=0;
+   tab.Visibility=Visibility.Collapsed;grid.ItemsSource=null;return;
+  }
+  var rows=new List<RevisionRow>();
+  foreach(var value in Array(comparison,"rows")){
+   var row=value as Dictionary<string,object>;
+   if(row!=null)rows.Add(new RevisionRow{Label=Text(row,"label"),Before=Text(row,"before"),After=Text(row,"after"),Changes=Text(row,"changes")});
+  }
+  grid.ItemsSource=rows;
+  Control<TextBlock>("RevisionComparisonStatus").Text=Text(comparison,"status")=="verified"
+   ?"改版结果已保存并重新打开核对。":"已保存的对比记录。当前工程需要重新核对。";
+  var assumptions=new List<string>();
+  foreach(var value in Array(comparison,"assumptions"))assumptions.Add(Convert.ToString(value));
+  Control<TextBlock>("RevisionAssumptions").Text=String.Join("\n",assumptions);
+  tab.Visibility=Visibility.Visible;tabs.SelectedItem=tab;
+ }
  void LoadImage(string control,string path) {
   if(!File.Exists(path))return;
   using(var stream=File.OpenRead(path)) { var bitmap=new BitmapImage();bitmap.BeginInit();bitmap.CacheOption=BitmapCacheOption.OnLoad;bitmap.StreamSource=stream;bitmap.EndInit();bitmap.Freeze();Control<Image>(control).Source=bitmap; }
@@ -246,6 +273,10 @@ public sealed class HardwareAgent {
   var provider=(ComboBox)dialog.FindName("ProviderBox");var address=(TextBox)dialog.FindName("BaseUrlBox");var model=(TextBox)dialog.FindName("ModelBox");
   var key=(PasswordBox)dialog.FindName("ApiKeyBox");var remember=(CheckBox)dialog.FindName("RememberBox");
   var eda=(TextBox)dialog.FindName("EdaPathBox");var workspace=(TextBox)dialog.FindName("WorkspaceBox");var message=(TextBlock)dialog.FindName("SettingsMessage");
+  var suggestedEda=(DockPanel)dialog.FindName("EdaSuggestionPanel");
+  suggestedEda.Visibility=String.IsNullOrEmpty(edaSuggestion)?Visibility.Collapsed:Visibility.Visible;
+  ((TextBlock)dialog.FindName("EdaSuggestionPath")).Text=edaSuggestion;
+  ((Button)dialog.FindName("UseDetectedEdaButton")).Click+=(s,e)=>eda.Text=edaSuggestion;
   var showEda=(CheckBox)dialog.FindName("ShowEdaBox");showEda.IsChecked=settings.ShowEdaWindows;
   provider.SelectedIndex=settings.Provider=="DeepSeek"?0:1;address.Text=settings.BaseUrl;model.Text=settings.Model;key.Password=sessionKey;remember.IsChecked=settings.RememberKey;
   eda.Text=settings.EdaCli;workspace.Text=settings.Workspace;address.IsReadOnly=provider.SelectedIndex==0;model.IsReadOnly=provider.SelectedIndex==0;

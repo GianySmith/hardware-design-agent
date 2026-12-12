@@ -16,13 +16,14 @@ const fixtures = fileURLToPath(new URL('../../eda-generation/examples/', import.
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const save = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
 const load = (path: string) => import(pathToFileURL(join(install, 'app', path)).href);
-const { appAction, desktopPlanDigest } = await load('desktop/app-service.ts') as typeof import('../app-service.ts');
+const { appAction, desktopPlanDigest, promoteDesign } = await load('desktop/app-service.ts') as typeof import('../app-service.ts');
 const { planGeneration } = await load('eda-generation/generation-planner.ts') as typeof import('../../eda-generation/generation-planner.ts');
 const { planRevision } = await load('eda-generation/revision-planner.ts') as typeof import('../../eda-generation/revision-planner.ts');
 const { makeRevisionReview, renderRevisionReview, baselineFingerprint } = await load('eda-generation/revision-review.ts') as
   typeof import('../../eda-generation/revision-review.ts');
 const { exportLcedaProject } = await load('eda-acceptance/lceda.ts') as typeof import('../../eda-acceptance/lceda.ts');
 const { parseDesignExports } = await load('eda-acceptance/exports.ts') as typeof import('../../eda-acceptance/exports.ts');
+const { parseCircuit } = await load('eda-generation/circuit.ts') as typeof import('../../eda-generation/circuit.ts');
 const build = read(join(install, 'build-info.json'));
 mkdirSync(dirname(output), { recursive: true });
 mkdirSync(output);
@@ -32,7 +33,7 @@ const capture = (message: string) => {
   console.log(line);
 };
 const context = { progress: capture, cancelled: () => false, cancelFile: join(output, 'cancel') };
-const report = { sourceCommit: build.sourceBaseCommit, sourceDirty: build.sourceDirty, node: process.version,
+const report = { version: build.version, sourceCommit: build.sourceBaseCommit, sourceDirty: build.sourceDirty, node: process.version,
   planning: 'archived-model-replies', cases: {} as Record<string, unknown> };
 const recordProgress = () => save(join(output, 'release-replay.json'), report);
 recordProgress();
@@ -83,7 +84,8 @@ async function applyPlan(folder: string, kind: 'new' | 'revision', baseline?: st
   assert.equal(actual.pcbResult.manufacturing.status, 'pass');
   assert.equal(actual.pcbResult.reopenedInspection.ratlines.total, 0);
   assert.equal(actual.pcbResult.reopenedInspection.drc.totalCount, 0);
-  return { design, actual, projectFile: String(execution.projectFile) };
+  const comparison = execution.comparison as ReturnType<typeof import('../revision-comparison.ts').revisionComparison>;
+  return { design, actual, comparison, projectFile: String(execution.projectFile) };
 }
 
 capture('案例 1 重放 RC 新建需求');
@@ -148,4 +150,49 @@ save(join(clarification, 'planning-record.json'), { ...clarified, replySource: m
 assert.equal(existsSync(join(clarification, 'circuit.json')), false);
 report.cases.clarification = { status: 'indeterminate', questions: clarified.questions, replySource: missing.evidence };
 recordProgress();
-capture('三个案例均完成核对，结果位于 ' + output);
+
+capture('打开已复验的 555 基准板');
+const breathingSource = join(fixtures, '555-breathing-layout-verified');
+const breathingBase = promoteDesign(breathingSource, 'new', join(output, '555-baseline'));
+const breathingCircuit = parseCircuit(read(join(breathingBase, 'circuit.json')));
+const breathingBuild = read(join(breathingBase, 'verification.json'));
+assert.equal(breathingBuild.pcbResult.reopenedInspection.copper.length, 320);
+assert.equal(breathingBuild.pcbResult.reopenedInspection.viaCount, 26);
+const baseIdentity = baselineFingerprint(breathingBase);
+const index = baseIdentity.files.find(([path]) => path.endsWith('.eprj3'));
+assert.ok(index);
+const breathingExports = exportLcedaProject(pathToFileURL(join(breathingBase, index[0])));
+const breathingDesign = parseDesignExports(breathingExports);
+
+for (const test of [{ id: 'r7', copper: 0, vias: 0 }, { id: 'testpoint', copper: 5, vias: 1 }]) {
+  capture(test.id === 'r7' ? '案例 4 对 555 板换料并对比名义载波' : '案例 5 对 555 板新增测试点并局部补线');
+  const saved = replay('555-incremental-verified/' + test.id);
+  const planned = await planRevision(saved.archived.requirement, breathingCircuit, breathingDesign, saved.library, saved.complete);
+  saved.assertFinished();
+  assert.equal(planned.status, 'pending_review');
+  assert.deepEqual(planned.proposal, saved.archived.proposal);
+  const review = makeRevisionReview(baseIdentity.digest, planned.requirement, planned.proposal!, breathingCircuit);
+  const folder = join(output, '555-plan-' + test.id);
+  mkdirSync(folder);
+  save(join(folder, 'review.json'), review);
+  save(join(folder, 'planning-record.json'), { ...planned, replySource: saved.evidence });
+  save(join(folder, 'baseline-exports.json'), breathingExports);
+  save(join(folder, 'baseline-files.json'), baseIdentity);
+  writeFileSync(join(folder, 'review.md'), renderRevisionReview(review, breathingCircuit,
+    new Map([...breathingDesign.materials].map(([ref, value]) => [ref, value.displayedValue]))));
+  const execution = await applyPlan(folder, 'revision', breathingBase, review.digest);
+  const changed = execution.actual.engineResult;
+  const pcbEvidence = execution.actual.pcbResult;
+  assert.equal(changed.pcbPreservation.status, 'pass');
+  assert.equal(changed.pcbPreservation.copperCount, 320 + test.copper);
+  assert.equal(changed.pcbPreservation.viaCount, 26 + test.vias);
+  assert.equal(changed.breathingMetrics.after.status, 'calculated');
+  assert.equal(pcbEvidence.manufacturing.files.filter((file: { name: string }) => /\.drl$/i.test(file.name)).length, 2);
+  assert.equal(execution.comparison?.status, 'verified');
+  assert.equal(baselineFingerprint(breathingBase).digest, baseIdentity.digest);
+  report.cases['555-' + test.id] = { status: 'pass', design: execution.design, replySource: saved.evidence,
+    copperPreserved: 320, viasPreserved: 26, addedCopper: test.copper, addedVias: test.vias,
+    comparison: execution.comparison, beforePcbInspection: changed.baselinePcbInspection };
+  recordProgress();
+}
+capture('五个案例均完成核对，结果位于 ' + output);

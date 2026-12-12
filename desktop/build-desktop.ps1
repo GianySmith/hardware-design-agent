@@ -1,4 +1,5 @@
-param([string]$NodeExe = '', [string]$Output = '')
+param([string]$NodeExe = '', [string]$Output = '',
+ [ValidatePattern('^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$')][string]$Version = '0.1.0-preview')
 $ErrorActionPreference = 'Stop'
 $sourceRoot = Split-Path -Parent $PSScriptRoot
 if (-not $NodeExe) { $NodeExe = (Get-Command node.exe -ErrorAction Stop).Source }
@@ -57,7 +58,7 @@ $payload = @(Get-ChildItem -LiteralPath $outputPath -Recurse -File -Force | Sort
  @{ path=$_.FullName.Substring($outputPath.Length+1).Replace('\','/'); sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
 })
 $sourceStatus = @(& git -C $sourceRoot status --porcelain)
-$buildInfo = @{ schemaVersion=2; version='0.1.0-preview'; builtAt=(Get-Date).ToUniversalTime().ToString('o'); node=$runtimeVersion;
+$buildInfo = @{ schemaVersion=2; version=$Version; builtAt=(Get-Date).ToUniversalTime().ToString('o'); node=$runtimeVersion;
  nodeSha256=$nodeHash; platform='win-x64'; sourceBaseCommit=(& git -C $sourceRoot rev-parse HEAD); sourceDirty=($sourceStatus.Count -gt 0); files=$payload }
 $buildInfo | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $outputPath 'build-info.json') -Encoding utf8
 Write-Output $outputPath

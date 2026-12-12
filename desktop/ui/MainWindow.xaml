@@ -97,6 +97,20 @@
       </StackPanel></Grid></TabItem>
       <TabItem Header="原理图"><Grid Background="#FAFBFD"><Image x:Name="SchematicImage" Stretch="Uniform" Margin="8"/></Grid></TabItem>
       <TabItem Header="PCB"><Grid Background="#10151C"><Image x:Name="PcbImage" Stretch="Uniform" Margin="8"/></Grid></TabItem>
+      <TabItem x:Name="RevisionComparisonTab" Header="改版对比" Visibility="Collapsed">
+       <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="12,16">
+        <TextBlock x:Name="RevisionComparisonStatus" Foreground="#34435C" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,12"/>
+        <DataGrid x:Name="RevisionComparisonGrid" Margin="0,0,0,10">
+         <DataGrid.Columns>
+          <DataGridTextColumn Header="项目" Binding="{Binding Label}" Width="130"/>
+          <DataGridTextColumn Header="改版前" Binding="{Binding Before}" Width="105"/>
+          <DataGridTextColumn Header="改版后" Binding="{Binding After}" Width="*"/>
+          <DataGridTextColumn Header="本次变化" Binding="{Binding Changes}" Width="135"/>
+         </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock x:Name="RevisionAssumptions" Foreground="#53627A" FontSize="11" TextWrapping="Wrap"/>
+       </StackPanel></ScrollViewer>
+      </TabItem>
       <TabItem Header="运行记录"><TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" FontFamily="Consolas, Microsoft YaHei UI" FontSize="11" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" BorderThickness="0" Margin="8"/></TabItem>
      </TabControl>
     </Border>

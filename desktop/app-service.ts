@@ -4,7 +4,9 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { configureModel } from '../eda-acceptance/agent.ts';
-import { runLceda } from '../eda-acceptance/lceda.ts';
+import { LcedaExecutableNotFound, runLceda } from '../eda-acceptance/lceda.ts';
+import { windowsLcedaSuggestion } from './lceda-installation.ts';
+import { revisionComparison } from './revision-comparison.ts';
 import { describeTraceWidth, parseCircuit } from '../eda-generation/circuit.ts';
 import { parseDesignExports } from '../eda-acceptance/exports.ts';
 import { baselineFingerprint, makeRevisionReview } from '../eda-generation/revision-review.ts';
@@ -106,7 +108,8 @@ export function describeDesign(folder: string) {
   const metric = result.metrics?.after;
   const marker = existsSync(join(folder, 'design.json')) ? json(join(folder, 'design.json')) : null;
   const unchanged = marker?.fingerprint && marker.fingerprint === baselineFingerprint(folder).digest;
-  return { status: !marker ? 'saved' : unchanged && result.status === 'pass' && pcb.status === 'pass' ? 'pass' : 'indeterminate',
+  const status = !marker ? 'saved' : unchanged && result.status === 'pass' && pcb.status === 'pass' ? 'pass' : 'indeterminate';
+  return { status, comparison: revisionComparison(result, pcb, status === 'pass'),
     name: circuit.name, design: folder, projectFile: join(folder, 'project', readdirSync(join(folder, 'project')).find(name => name.endsWith('.eprj3'))!),
     schematicImage: join(folder, 'schematic.png'), pcbImage: join(folder, 'pcb.png'),
     summary: [...(marker && !unchanged ? ['设计文件已变化，以下为上次检查记录，当前状态需要重新核对。'] : []),
@@ -161,10 +164,15 @@ export async function appAction(request: AppRequest, context: AppContext): Promi
   if (!request || typeof request.workspace !== 'string' || !request.workspace.trim()) throw Error('请选择设计保存位置');
   if (request.operation === 'check') {
     let model = false, modelError = '', eda: unknown, edaError = '';
+    let edaSuggestion: string | undefined;
     try { configureModel(); model = true; } catch (error) { modelError = (error as Error).message; }
-    try { eda = runLceda('doctor'); } catch (error) { edaError = (error as Error).message; }
+    try { eda = runLceda('doctor'); } catch (error) {
+      edaError = (error as Error).message;
+      if (error instanceof LcedaExecutableNotFound) edaSuggestion = windowsLcedaSuggestion();
+    }
     return { status: edaError || !model ? 'indeterminate' : 'ready', node: process.version, modelConfigured: model,
-      modelMessage: model ? '模型凭据已配置，首次规划时验证服务' : modelError, eda, edaMessage: edaError || '嘉立创 CLI 已响应' };
+      modelMessage: model ? '模型凭据已配置，首次规划时验证服务' : modelError, eda, edaSuggestion,
+      edaMessage: edaSuggestion ? '发现嘉立创 EDA 客户端，可在「模型与环境」选用。' : edaError || '嘉立创 CLI 已响应' };
   }
   if (request.operation === 'example') {
     const file = request.example === 'missing' ? 'incomplete-filter.txt' : request.example === 'unsupported' ? 'unsupported-revision.txt'
